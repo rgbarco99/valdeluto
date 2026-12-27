@@ -55,7 +55,7 @@ La idea, la dirección creativa y las pruebas son de Rubén García Barco. El c�
 | Compilador de la historia | Node.js |
 | Ilustraciones | Python, Blender (`bpy`), OpenCV, NumPy y Cairo |
 | Pruebas | Playwright y Node.js |
-| Publicación | GitHub Pages |
+| Publicación | GitHub Pages, con un workflow que se lanza en cada push a `main` |
 
 ## Estructura
 
