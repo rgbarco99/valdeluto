@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Valdeluto</title>
+<meta name="description" content="Videojuego de misterio en español para jugar en el navegador. Una fotógrafa de difuntos llega a un balneario junto a un pantano en la Noche de Difuntos de 1964; se explora en vista cenital, se interroga, se retrata a los sospechosos con un flash que enseña lo oculto y se unen pruebas. Ilustrado como un manga en tinta negra con el rojo como único color. Tiene ocho finales. Aventura narrativa, detectives, terror gótico.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="src/fonts.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <canvas id="fx"></canvas>
+  <div id="ui">
+    <div id="hud">
+      <div id="goal"></div>
+      <div id="watch"><span id="clock">21:40</span><small id="limit"></small><em id="place"></em><i id="cost"></i></div>
+      <div id="tools"><button id="h-book" title="Cuaderno (Q)">Cuaderno</button><button id="h-map" title="Plano (P)">Plano</button><button id="h-opt" title="Ajustes (Esc)">Ajustes</button><button id="h-full" title="Pantalla completa">⛶</button></div>
+      <button id="bulbs" title="Disparar el flash (F)"><i></i><b>12</b><span>bombillas</span></button>
+      <div id="air"><span>Aire</span><b><i></i></b></div>
+    </div>
+    <div id="prompt"><kbd>E</kbd><span></span></div>
+    <div id="inset"><div></div></div>
+    <div id="balloon"><svg><path/><g></g></svg><div class="who"></div><div class="txt"></div><div class="nx">▼</div></div>
+    <div id="menu"></div>
+    <div id="toasts"></div>
+    <div id="touch"><div id="stick"><i></i></div><button id="t-act">E</button><button id="t-flash">Flash</button></div>
+    <div id="book"><div id="bookin"><header><nav id="booktabs"><button data-tab="pruebas">Pruebas</button><button data-tab="deds">Deducciones</button><button data-tab="sabe">Preguntas</button><button data-tab="gente">Quién es quién</button><button data-tab="plano">Plano</button><button data-tab="ajustes">Ajustes</button></nav><button id="bookclose" aria-label="Cerrar">Cerrar</button></header><div id="bookbody"></div></div></div>
+    <div id="title"><h1>Valdeluto</h1><p>Retrato de un ahogado</p><nav><button id="b-cont" hidden>Continuar</button><button id="b-new">Nueva noche</button><div><button id="b-album" hidden>Álbum de finales</button><button id="b-opt">Ajustes</button><button id="b-full">Pantalla completa</button></div><small id="album"></small></nav><footer>Mejor a oscuras y con auriculares. Dura alrededor de una hora y tiene ocho finales. Contiene destellos (se reducen en Ajustes) y muertes por ahogamiento.</footer></div>
+    <div id="panel"></div>
+  </div>
+  <div id="load">Revelando…</div>
+</div>
+<script src="src/data.js"></script>
+<script src="src/assets.js"></script>
+<script src="src/story.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/view.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

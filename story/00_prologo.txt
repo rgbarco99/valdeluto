@@ -1,0 +1,637 @@
+== inicio
+@music title
+@cg camino
+@sfx thunder
+> 1 de noviembre de 1964. Noche de Difuntos.
+> Me llamo Vera Salcedo, tengo veintiún años y fotografío muertos. Era el oficio de mi padre. Se murió en marzo y me dejó un estudio, una gabardina que me queda grande y una clientela que nunca se queja de cómo ha salido.
+> Hace una semana me llegó este encargo:
+>> «Señorita Salcedo: la necesito la noche del 1 de noviembre en el Balneario de Valdeluto. Le pago por adelantado el triple de su tarifa. Traiga el flash. — Anselmo Quiroga»
+>> «P. D.: No se preocupe por el difunto. Lo habrá.»
+@clue carta
+vera*: La carta es del 25 de octubre. ¿Quién sabe con una semana de antelación que va a tener un muerto en casa?
+@cg titulo
+> El balneario está a la orilla de un pantano. Debajo hay un pueblo entero, el viejo Valdeluto. Lo inundaron en noviembre de 1949 para llenar la presa. Solo asoma la punta del campanario.
+> Mi padre no quería ni oír ese nombre. Una vez se lo leí en voz alta de un mapa y apagó la radio.
+> La carretera se ha hundido detrás de mi coche. Hasta que amanezca, de aquí no sale nadie. Y tampoco entra nadie.
+@goto hall 0 1.2
+@bg hall
+candela.sonrie: ¡Ay, la fotógrafa! Pase, pase, que viene hecha una sopa. ...¿Usted es la fotógrafa? ¿Usted sola? Si parece que se haya escapado de un colegio.
+vera: Tengo veintiún años.
+candela.sonrie: Yo también, y mírenos: una de luto y la otra de cofia. Soy Candela, la doncella. Llevo aquí desde septiembre, o sea que todavía no me han enseñado a callarme. Aproveche.
+? ¿Dónde está el difunto? -> inicio.muerto
+? ¿Quién hay en la casa? -> inicio.seis
+? No digas nada. Mírala. -> inicio.callar
+
+== inicio.muerto
+vera: Me han llamado para retratar a un difunto. ¿Dónde lo tienen?
+candela.miedo: ¿Qué difunto? Aquí no se ha muerto nadie, señorita.
+vera: La noche es joven.
+-> inicio.fin
+
+== inicio.seis
+candela.duda: Don Anselmo, que es el dueño. Su hija. El médico, un guardia civil retirado, el cura, el ama de llaves y un buzo. Parece el principio de un chiste, ¿verdad? Pues todavía no se ha reído nadie.
+@trust candela 1
+-> inicio.fin
+
+== inicio.callar
+> Es un truco del oficio. Si te callas, la gente rellena el silencio con lo que más le pesa.
+candela.miedo~: ...Usted también lo nota, ¿no? Que aquí se habla muy bajito. Como cuando hay un enfermo. Y no hay ningún enfermo.
+@set candela_nerviosa
+@trust candela 1
+-> inicio.fin
+
+== inicio.fin
+candela: Le explico. Don Anselmo es el dueño del balneario, de la presa y del pantano. Cada 1 de noviembre invita a cenar a los mismos de siempre: los que estaban aquí en el 49, cuando inundaron el pueblo.
+candela.duda: Y ponen nueve platos de más. Por nueve vecinos que se quedaron ahí abajo. No quisieron marcharse. «*La gente se agarra a las paredes*», dicen. Cenan mirando los platos vacíos. Una fiesta.
+@set sabe_version
+@inc frase
+candela.miedo: Pero este año el señor ha dicho que *a las doce tiene que decirles una cosa*. No ha dicho cuál. Y se les ha quitado el hambre de golpe.
+@set sabe_anuncio
+candela: La espera arriba, en la biblioteca. Pero me ha dejado un recado: que antes *conozca a los siete* que hay en la casa. Y que los retrate, si se dejan. «Que los mire bien, que para eso la he hecho venir.»
+> Me da una lista escrita con letra temblona. Siete nombres. El primero es el suyo.
+@met candela
+> Muévete con WASD o las flechas. *E* para hablar, examinar y cruzar puertas. En el cuaderno (*Q*) se apunta lo que vas encontrando.
+> *F* dispara el flash. Gasta una bombilla y llevas doce. Sirve para dos cosas: *retratar* a la gente, y *ver lo que a simple vista no se ve*. Cuando haya algo escondido cerca, el flash empezará a zumbar.
+-> fin
+
+== p.candela
+@hub candela
+candela.sonrie: ¿Ya se ha perdido? El salón está a la izquierda, la capilla a la derecha, y el comedor y la cocina al fondo. El buzo está fuera, en el embarcadero. Yo no saldría, pero usted trabaja con muertos, así que un catarro le dará igual.
+? ¿Con quién debo tener cuidado? -> p.candela.cuidado
+? ¿Qué se cuenta del pueblo hundido? -> p.candela.campana
+? ¿Y tú de dónde sales? -> p.candela.ella
+? ¿Qué me miras? -> p.candela.tirita
+@endhub
+
+== p.candela.cuidado
+candela.duda: Con todos un poquito. El sargento grita. Doña Irene muerde. El buzo no habla, y eso es peor. Al padre Celso le pregunté la hora y se echó a llorar. Reme cuenta los cuchillos todas las noches, dos veces.
+vera: ¿Y el doctor?
+candela.duda: El doctor me arregló una muela.
+@trust candela 1
+-> p.candela
+
+== p.candela.campana
+candela: Que la noche de Difuntos toca la campana de la iglesia. La de *abajo*, la que está dentro del lago. Nueve campanadas, una por cada vecino.
+candela.duda~: Reme dice que son las cañerías. Pero se santigua cuando lo dice, y a las cañerías no las santigua nadie.
+@set sabe_campana
+-> p.candela
+
+== p.candela.ella
+candela.duda: ¿Yo? De ningún sitio interesante. Contesté a un anuncio.
+> Lleva una bufanda roja. Se la ha tocado al decirlo.
+vera*: No ha mentido exactamente. Ha contestado otra cosa.
+@set candela_miente
+-> p.candela
+
+== p.candela.tirita
+candela: La tirita. ¿Se ha cortado?
+vera: Es una marca vieja, de cuando era niña. La gente mira la marca y no mira a la cámara, así que la tapo.
+candela.sonrie: Yo haría lo contrario. Yo me la pintaría más grande.
+@set tirita
+-> p.candela
+
+== p.irene
+@hub irene
+@music irene
+if !met_irene
+@met irene
+irene.duda: Usted debe de ser la fotógrafa de cadáveres. Qué detalle el de papá. A otros padres les da por los sellos.
+irene.sonrie: Irene Quiroga. Heredera de un hotel sin clientes, una presa con grietas y un lago lleno de tejas.
+vera: Enhorabuena.
+irene.sonrie: Me cae usted bien. Pregunte.
+else
+irene: ¿Se le ha olvidado algo o viene a hacerme compañía?
+endif
+? ¿Qué recuerda de 1949? -> p.irene.49
+? ¿Cómo es su padre? -> p.irene.padre
+? ¿Qué cree que les va a decir a las doce? -> p.irene.noche
+@endhub
+
+== p.irene.49
+irene: Poco. Tenía siete años y estaba interna en las monjas. Cuando volví, en Navidad, había un lago donde antes había un pueblo.
+irene.duda: Y papá me abrazó y olía distinto. Es una tontería. Los niños se fijan en tonterías.
+vera: ¿Distinto a qué?
+irene: A él.
+@set irene_recuerdo
+@set past_irene
+-> p.irene
+
+== p.irene.padre
+irene.duda: Un hombre triste al que le da miedo el agua. Construyó un pantano y en quince años no se ha acercado a la orilla. No se deja hacer fotos, no escribe cartas y se corta el pan con una navaja.
+vera: A mí me ha escrito una carta.
+irene.miedo: ¿De su puño y letra?
+> Le cambia la cara. No es sorpresa. Es como si le hubieran cantado un número que llevaba apuntado.
+@set sabe_miedo
+@trust irene 1
+-> p.irene
+
+== p.irene.noche
+irene: Que no vende. Una compañía eléctrica nos compra todo esto, y yo tengo el contrato en el bolso desde agosto. Solo falta su firma. Me he pasado el verano pidiéndosela de rodillas.
+irene.sonrie: Si aparece muerto por la mañana, usted no ha oído nada.
+> Se ríe ella sola.
+@set irene_venta
+-> p.irene
+
+== p.eladio
+@hub eladio
+@music eladio
+if !met_eladio
+@met eladio
+eladio.enfado: Documentación.
+vera: ¿Está usted de servicio?
+eladio: Sargento Eladio Fuentes, Guardia Civil. Retirado. El uniforme se devuelve; la costumbre, no. ¿Qué lleva ahí?
+> Mira la cámara. Luego se queda mirando la *correa roja*. Más rato del que se mira una correa.
+eladio.duda: ...¿Y eso?
+vera: La trenzó mi padre, con lana vieja.
+eladio: Ya. Puede pasar. A mí no me haga fotos.
+@set eladio_correa
+else
+eladio: Sea breve.
+endif
+? ¿Dónde estaba usted en 1949? -> p.eladio.49
+? ¿Qué pasó con los nueve? -> p.eladio.nueve
+? ¿Le preocupa lo que diga don Anselmo? -> p.eladio.noche
+@endhub
+
+== p.eladio.49
+eladio: Aquí. Era el cabo del puesto. Diecinueve casas, dos tabernas y una cabra que se comía los bandos. Yo dirigí la evacuación.
+eladio.duda: Después me ascendieron.
+vera*: Eso último no se lo he preguntado.
+@set past_eladio
+-> p.eladio
+
+== p.eladio.nueve
+eladio.enfado: No quisieron marcharse. *La gente se agarra a las paredes.* Está en el atestado. Fin.
+@inc frase
+if frase>=3
+vera*: Es la tercera persona que me dice esa frase. No una parecida. *Esa.*
+@set frase_igual
+endif
+vera: ¿El atestado lo escribió usted?
+eladio.vacio: Lo firmé yo.
+@set eladio_firmo
+@trust eladio 1
+-> p.eladio
+
+== p.eladio.noche
+eladio.enfado: Un hombre tiene derecho a callarse. Es casi lo único a lo que tiene derecho. Si Anselmo ha aguantado quince años, podía haber aguantado dieciséis.
+vera: ¿Aguantado qué?
+eladio.miedo: La cena, señorita. La cena.
+@set eladio_teme
+-> p.eladio
+
+== p.lerma
+@hub lerma
+@music lerma
+if !met_lerma
+@met lerma
+lerma.sonrie: Está usted helada. Venga junto a las velas. Baltasar Lerma, médico; de los de antes, de los que se equivocan en persona. ¿Ha comido algo? No, claro. Reme, ¡un caldo para esta criatura!
+> Me echa su chaqueta por los hombros antes de que le diga mi nombre. Huele a jabón. Es la primera persona en esta casa que me pregunta algo a mí.
+else
+lerma.sonrie: ¿Mejor? Ya tiene color. Dígame.
+endif
+? ¿Qué hacía usted en 1949? -> p.lerma.49
+? ¿Para quién son los nueve platos? -> p.lerma.nueve
+? ¿Está enfermo don Anselmo? -> p.lerma.enf
+@endhub
+
+== p.lerma.49
+lerma.triste: El médico del valle. Traje al mundo a media iglesia y no pude sacar a nueve. Le doy vueltas todos los noviembres. Si hubiera ido yo casa por casa, a lo mejor a mí me abrían.
+vera: ¿No fue?
+lerma.triste: Estaba cenando.
+@set past_lerma
+@trust lerma 1
+-> p.lerma
+
+== p.lerma.nueve
+lerma.triste: Por nueve que no quisieron marcharse. *La gente se agarra a las paredes*, Vera. Como si las paredes la quisieran.
+@inc frase
+if frase>=3
+vera*: Otra vez. *Las mismas palabras.* Como se las sabe uno de un rezo.
+@set frase_igual
+endif
+lerma: Las velas las pago yo. Es lo menos.
+@set lerma_mentira
+-> p.lerma
+
+== p.lerma.enf
+lerma: De pena, sobre todo. Y de no dormir, como todos aquí. Yo les preparo unas gotas: al padre Celso, a Irene, al sargento. Anselmo es el único que se niega. Dice que se ha ganado estar despierto.
+vera: ¿Y el vaso que hay en la mesa?
+lerma.sonrie: Un tónico amargo, para el estómago. Se lo hago yo, se lo sube Candela y se lo riñe Irene. Es la única familia que hemos sabido montar.
+@set sabe_tonico
+-> p.lerma
+
+== p.celso
+@hub celso
+@music celso
+if !met_celso
+@met celso
+celso: ¿Quién anda? No, no me lo diga. Botas de hombre, paso de niña y un cacharro que tintinea. O es usted la fotógrafa o nos invade el circo.
+vera: Vera Salcedo, padre.
+celso.duda: ¿Salcedo? ...Hubo un Salcedo que venía por las ferias.
+vera: Hay muchos.
+celso.sonrie: Celso, el cura. Lo que queda de él. No le doy la mano porque igual le doy a una vela.
+@set celso_salcedo
+else
+celso.sonrie: Otra vez las botas. Siéntese, hija.
+endif
+? ¿Qué hacía usted en 1949? -> p.celso.49
+? ¿Por quién reza? -> p.celso.reza
+? ¿Qué les va a decir don Anselmo? -> p.celso.noche
+@endhub
+
+== p.celso.49
+celso: Era el párroco. Bautizaba, casaba y enterraba, por ese orden, menos una vez que me lié.
+celso.vacio: Me quedé ciego ese mismo noviembre. A los tres días. Ningún médico me encuentra nada.
+vera: ¿Y usted qué cree?
+celso.miedo: Que hay quien pide una cosa y se la dan.
+@set celso_ciego
+@set past_celso
+@trust celso 1
+-> p.celso
+
+== p.celso.reza
+celso.triste: Se me olvida el Padrenuestro a la mitad, pero esos nombres los digo del tirón: Justa, Fermín, Hilario, Engracia, Socorro, Damián, Rosa... y los dos pequeños. Mateo y Blanca. Seis años. Los mellizos de Remedios.
+vera: ¿Remedios, el ama de llaves?
+celso.triste: Pregúntele a ella. O mejor no le pregunte.
+vera: ¿Y por qué no quisieron salir?
+celso.vacio: La gente se agarra a las paredes.
+@inc frase
+if frase>=3
+vera*: Lo ha dicho sin entonación. Como quien *contesta en misa*.
+@set frase_igual
+endif
+@set celso_nombres
+@set sabe_mellizos
+@trust celso 1
+-> p.celso
+
+== p.celso.noche
+celso.miedo: Yo no sé nada, hija. Yo soy ciego.
+> No le he preguntado si había visto algo.
+@set celso_duda_version
+-> p.celso
+
+== p.reme
+@hub reme
+@music reme
+if !met_reme
+@met reme
+reme: No se pise lo fregado.
+> Una mujer alta y seca, con los puños abotonados. Corta pan mientras canturrea con la boca cerrada.
+reme: Remedios Ocaña. Su cuarto es el segundo del pasillo de arriba. Le he puesto una manta más. ¿Ha cenado?
+vera: Estoy bien, gracias.
+reme: No le he preguntado eso.
+> Me pone delante un plato de caldo y no se va hasta que empiezo.
+@set reme_caldo
+@set reme_canta
+else
+reme: Se le va a enfriar.
+endif
+? ¿Estaba usted aquí en 1949? -> p.reme.49
+? ¿Qué canción es esa? -> p.reme.canta
+? ¿Qué piensa de don Anselmo? -> p.reme.noche
+@endhub
+
+== p.reme.49
+reme: Era la cocinera del ingeniero. Servía la cena.
+reme.vacio: Dos de los platos de esa mesa son de mis hijos. Mateo y Blanca. Tenían seis años.
+vera: Lo siento.
+reme: Se equivocarían de camino. Con tanta gente. Eso me dijeron.
+vera*: «Eso me dijeron.» Es la única que no ha dicho lo de las paredes.
+@set past_reme
+@set sabe_mellizos
+@trust reme 1
+-> p.reme
+
+== p.reme.canta
+reme.miedo: ¿Yo? Yo no canto.
+> Se seca las manos en el delantal. Ya las tenía secas.
+-> p.reme
+
+== p.reme.noche
+reme: Que le pongo la cena. Quince años poniéndole la cena.
+vera: No es lo que le he preguntado.
+reme.sonrie: Es un señor muy educado. Siempre se acaba el plato. ¿Quiere más pan?
+@set reme_fria
+@trust reme 1
+-> p.reme
+
+== p.tomas
+@hub tomas
+@music tomas
+if !met_tomas
+@met tomas
+tomas: Cuidado con la tercera tabla. Está podrida.
+> Un hombre grande enrolla un cabo sin mirarlo. Detrás tiene colgado un traje de buzo que chorrea, como un segundo cuerpo secándose.
+tomas: Tomás Arrieta. Buzo.
+vera: Vera Salcedo. Fotógrafa.
+tomas: Ya.
+vera*: Me gusta. No sobra ninguna palabra.
+else
+tomas: Diga.
+endif
+? ¿Qué hacía en 1949? -> p.tomas.49
+? ¿Para qué necesita un buzo don Anselmo? -> p.tomas.buzo
+? ¿Por qué está usted aquí fuera, con la que cae? -> p.tomas.noche
+@endhub
+
+== p.tomas.49
+tomas: Vivía ahí abajo. Tenía trece años. Estaba en el monte con las cabras. Bajé por la mañana y había un lago.
+vera: ¿Y su familia?
+tomas.enfado: Mi padre es uno de los platos.
+> Aprieta el nudo hasta que el cabo cruje.
+@set past_tomas
+@trust tomas 1
+-> p.tomas
+
+== p.tomas.buzo
+tomas: Para mirar las grietas de la presa por debajo. Eso me paga él.
+vera: ¿Le cae bien?
+tomas.vacio: Le cobro el doble.
+@set tomas_iglesia
+-> p.tomas
+
+== p.tomas.noche
+tomas.duda: Trabajo.
+vera: ¿De noche?
+tomas: Abajo siempre es de noche.
+> A sus pies, junto a las botas de plomo, hay un *martillo* de minero recién engrasado. Ve que lo miro y le echa una lona por encima.
+@set tomas_martillo
+-> p.tomas
+
+== p.anselmo_no
+if met<7
+> La biblioteca está cerrada. Detrás de la puerta, alguien camina de un lado a otro.
+anselmo~: Todavía no, señorita Salcedo. Conózcalos primero. A los siete. Luego me dirá qué ha visto.
+-> fin
+endif
+vera*: Ya los conozco a todos. Detrás de esta puerta me espera don Anselmo. Cuando entre empezará la cena y *ya no podré pasear por la casa*.
+? Llamar a la puerta. -> p.anselmo
++ Todavía no. Quiero mirar algo más. -> fin
+
+== p.anselmo
+@sfx door
+@fade
+@goto biblioteca 4.8 1.6
+@bg biblioteca
+@music anselmo
+anselmo: Cierre la puerta. Siéntese ahí, donde le dé la luz.
+> Me mira como miro yo a mis clientes: despacio y por la izquierda.
+anselmo.triste: Se parece usted a su padre.
+vera: Eso no me lo había dicho nadie.
+anselmo.sonrie: En la manera de sentarse, digo. ¿Y bien? ¿Qué ha visto, usted que sabe mirar?
+? Que todos tienen miedo de algo. -> p.anselmo.miedo
+? {frase_igual} Que todos dicen la misma frase. -> p.anselmo.mentira
+? Que aquí el que tiene cara de despedirse es usted. -> p.anselmo.hija
+
+== p.anselmo.miedo
+anselmo.sonrie: Es lo único que tenemos en común. Ni el cariño, ni la presa. Eso.
+-> p.anselmo2
+
+== p.anselmo.mentira
+anselmo.vacio: ...
+anselmo.triste: La escribimos entre todos. Tardamos un cuarto de hora. A mí la palabra «paredes» me pareció excesiva.
+vera: ¿Quiénes son «todos»?
+anselmo: Los que cenábamos.
+@set anselmo_reconoce
+-> p.anselmo2
+
+== p.anselmo.hija
+anselmo.triste: Usted distingue. Claro. Es su oficio.
+anselmo.sonrie: Yo me despedí hace quince años, señorita. Lo de esta noche es papeleo.
+@set anselmo_hija
+-> p.anselmo2
+
+== p.anselmo2
+vera: En su carta decía que habría un difunto.
+anselmo: Lo tiene delante.
+vera.duda: ¿Se encuentra mal?
+anselmo.sonrie: No, no. Me explico fatal. A las doce quiero que haga una fotografía. Todos juntos, alrededor de esa mesa, mirando a la cámara. *Que se les vea bien la cara mientras me escuchan.* Luego la revela y me dice cuál de ellos sale movido.
+vera: ¿Y qué van a escuchar?
+anselmo.triste: Una cosa que todos saben y que nadie ha oído nunca.
+@set encargo_nueve
+> Me tiende un sobre lacrado. Le falta la punta del dedo meñique.
+@set manos_obrero
+anselmo: Esto es suyo. Siempre ha sido suyo. Ábralo a medianoche, conmigo delante. Por favor.
+? Guardarlo sin abrir. -> p.sobre.guardar
+? Abrirlo ahora mismo. -> p.sobre.abrir
+? Devolvérselo. «No acepto secretos por adelantado.» -> p.sobre.devolver
+
+== p.sobre.guardar
+@set sobre_guardado
+anselmo.sonrie: Gracias. Es usted mejor persona de lo que yo me merecía.
+-> p.cena
+
+== p.sobre.abrir
+@set sobre_abierto
+@cg foto
+> Media fotografía, rota por el centro. Un niño con una bufanda roja delante de una iglesia. Le da la mano a alguien que se ha quedado en la otra mitad.
+> Detrás, a lápiz: «Mateo y Bl—»
+@clue foto
+@bg biblioteca
+if sabe_mellizos
+vera: Mateo. El hijo del ama de llaves. ¿Y esto por qué es mío?
+else
+vera: ¿Quién es Mateo? ¿Y por qué es mío esto?
+endif
+anselmo.miedo: Le dije a las doce... Da igual. Déjelo. A las doce.
+@set anselmo_ella
+-> p.cena
+
+== p.sobre.devolver
+@set sobre_devuelto
+anselmo.triste: Orgullosa. ...Está bien.
+> Mete el sobre entre las páginas de un libro grande, al fondo de la estantería. No comprueba si lo veo. Quiere que lo vea.
+-> p.cena
+
+== p.cena
+@fade
+@until -120
+@cg mesa
+@music cena
+@sfx clock
+> A las diez nos sentamos a cenar. Nueve platos vacíos, con su vela, y nosotros al fondo, como si fuéramos las sobras.
+> Los repaso, que es lo que hago con la gente cuando no me hablan. *Irene* no come. *Eladio* corta la carne en trozos muy pequeños y no se los lleva a la boca. *Celso* reza. *Reme* sirve. *Tomás* mira el reloj. *Lerma* llena las copas de todos menos la suya. *Candela* me guiña un ojo y se le cae una bandeja.
+> Don Anselmo se pone de pie.
+anselmo: Quince años brindando por ellos. Esta noche, a las doce, arriba, en la biblioteca. Es un minuto. Llevo quince años ensayándolo y dura un minuto.
+> Nadie contesta. Se oye masticar a alguien que ya no tiene nada en la boca.
+> Irene le acerca el *vaso del tónico*. Lerma lo ha preparado, Candela lo ha traído, Irene se lo da. Él lo mira al trasluz.
+anselmo.sonrie: Mira que está malo.
+> Se lo bebe de un trago. Es la primera vez en toda la noche que alguien se termina algo. Y sube.
+@clear
+@until -90
+> Son las diez y media. Falta hora y media para las doce. Todos se buscan un rincón.
+vera*: ¿Con quién paso este rato? Lo que vea aquí no lo podré ver en otro sitio.
+@timer 25
+? Con Irene, que se ha sentado al piano. -> ph.irene
+? Con Candela, que quiere echarme las cartas. -> ph.candela
+? Con el padre Celso, que me pide el brazo hasta la capilla. -> ph.celso
+? Sola. Quiero ver esta casa sin que nadie me la enseñe. -> ph.sola
+
+== ph.irene
+@set hora_irene
+@set coartada
+@bg salon
+@music irene
+> Toca bien y con desgana, como quien habla un idioma que le obligaron a aprender.
+irene: ¿Usted cómo sabe que su padre era su padre?
+vera.duda: Porque me lo dijo él.
+irene.sonrie: Claro. A mí también.
+> Cambia de pieza sin terminar la otra.
+@set irene_duda_padre
+@trust irene 1
+> A eso de las once menos cuarto sale a por tabaco. Tarda diez minutos y vuelve sin tabaco. A las once y cuarto entra el doctor Lerma, se sienta con nosotras y pide un vals.
+@set lerma_2315
+@set irene_sale
+-> p.campana
+
+== ph.candela
+@set hora_candela
+@set coartada
+@bg cocina
+@music candela
+candela.sonrie: Corte con la izquierda. ¡Con la izquierda! ...El Colgado, la Luna y... uy. Esta no es de mi baraja.
+> Una carta mojada. El dibujo se ha corrido, pero se distingue un campanario boca abajo.
+candela.miedo: Yo la buenaventura me la invento, ¿sabe? Pero esta carta no la he puesto yo.
+candela.triste~: Señorita, ¿usted cree que está mal darle a alguien lo que ha perdido... si en el fondo es *una copia*?
+vera: Yo vivo de eso.
+> Se queda pensándolo. Se agarra a la bufanda roja.
+@set candela_copia
+@trust candela 1
+> El caldo hierve solo. Reme ha bajado a mirar la caldera y vuelve a las once y veinte, con las sienes mojadas. Un poco antes el sargento ha entrado a por un vaso de agua y se ha lavado las manos dos veces.
+@set reme_ausente
+@set eladio_manos
+-> p.campana
+
+== ph.celso
+@set hora_celso
+@set coartada
+@bg capilla
+@music celso
+> Lo llevo del brazo. Esquiva un reclinatorio que yo no había visto.
+celso.triste: ¿Usted ha callado alguna vez algo tanto rato que ya no sabe si es verdad?
+? Empiece por el final, padre. -> ph.celso2
+? Esperar en silencio. -> ph.celso3
+
+== ph.celso2
+celso.miedo: El final no me lo sé. Me fui antes.
+> Se lleva la mano al pecho. Debajo de la sotana cuelga algo grande y pesado. Lo aprieta hasta que se le ponen blancos los nudillos.
+@set celso_llave
+-> ph.celso4
+
+== ph.celso3
+> No digo nada. Las velas chascan. Pasa un minuto entero.
+celso.triste~: Me pidieron una cosa, por favor. Con mucha educación. Y yo la di. ¿Qué es una cosa, dada por favor?
+> Se lleva la mano al pecho. Debajo de la sotana cuelga algo grande y pesado.
+@set celso_llave
+@trust celso 1
+-> ph.celso4
+
+== ph.celso4
+> Hacia las once, algo zumba dentro de la pared. Un ruido de poleas, lento y cargado.
+celso.duda: El montacargas de la ropa.
+vera: ¿A estas horas?
+> No contesta. Ha girado la cara hacia la puerta. Hay alguien ahí un segundo. Cuando miro, ya no.
+@set oido_montacargas
+-> p.campana
+
+== ph.sola
+@set hora_sola
+@bg hall
+@music tension1
+> La casa, sin gente, respira de otra manera. Ando por donde no cruje.
+> Desde la ventana del pasillo veo el embarcadero. Tomás se está poniendo el traje de buzo. De noche. Solo.
+@set visto_tomas
+@bg banos
+> Bajo hasta los baños del sótano. Al fondo, alguien cruza con un cubo en cada mano. Va encorvado, con una manta por la cabeza. No sé si es un hombre o una mujer. El agua que lleva es *negra*.
+> Sale vacío. Vuelve a entrar cargado. Tres viajes, en una casa con grifos.
+@set visto_cubos
+vera*: Debería haber preguntado. Pero a mis clientes no les pregunto nunca, y me he acostumbrado.
+> Nadie me ha visto en toda la hora. Es decir: nadie podrá decir dónde estaba yo.
+-> p.campana
+
+== p.campana
+@until -20
+@clear
+@music none
+> Las doce menos veinte.
+@cg campana
+@sfx bell
+@fx ゴォォン|DOOONG
+@shake
+> Una campana. No suena arriba ni fuera. Suena *debajo*. Debajo del agua.
+@sfx bell
+@fx ゴォォン|DOOONG
+> Dos. Tres. Tiemblan los cristales.
+@sfx bell
+@shake
+> Seis. Siete. Alguien está rezando y alguien está contando.
+@sfx bell
+@fx ゴォォン|DOOONG
+> Ocho.
+> ...
+@sfx bell
+@shake
+> Nueve.
+@sfx blackout
+@set apagon
+@cg negro
+> Y se va la luz.
+eladio!: ¡Quieto todo el mundo! ¿Dónde está Anselmo?
+> Arriba. En la biblioteca. Cerrada por dentro, con la llave puesta. El sargento necesita tres patadas.
+@sfx kick
+@fx ドカッ|CRAC
+@cg cuerpo
+@music muerte
+@sfx sting
+> Está sentado en su butaca. Peinado. El traje, seco. La alfombra, seca.
+> De la boca le cae un hilo de agua negra.
+@sfx drip
+@fx ポタ…|plic
+vera*: «No se preocupe por el difunto. Lo habrá.»
+@act 1
+@bg biblioteca
+@music tension1
+eladio.enfado: Nadie toca nada. El teléfono no funciona y la carretera está cortada. Hasta que venga el juez, aquí mando yo.
+> Lerma se arrodilla. Le busca el pulso mucho rato, como si pudiera convencerlo.
+lerma.triste: El corazón. Se ha ido con la campana, hace nada. Todavía está templado. ...Lo siento, Irene.
+irene.vacio: ¿Y el corazón echa agua por la boca?
+lerma.triste: A veces los cuerpos hacen cosas feas, hija. Sáquenla de aquí.
+> Reme cruza la habitación y le cierra los ojos con dos dedos. El padre Celso pregunta quién es. Nadie se lo dice.
+if sobre_guardado
+> El reloj del pasillo da las doce. Me pesa el sobre en el bolsillo.
+? Abrirlo aquí, delante de todos. -> p.sobre.todos
+? Esperar a estar sola. -> p.sobre.sola
+endif
+-> p.fin
+
+== p.sobre.todos
+@set sobre_abierto
+@set sobre_publico
+@cg foto
+> Rompo el lacre. Media fotografía. Un niño con una bufanda roja delante de una iglesia, de la mano de alguien que falta.
+> Detrás, a lápiz: «Mateo y Bl—»
+@clue foto
+@bg biblioteca
+reme.miedo!: ¡Mi Mateo! ¿De dónde ha sacado eso?
+vera: Me lo dio don Anselmo. Dijo que era mío.
+> Se miran unos a otros. El sargento mira la correa de mi cámara. Irene me mira a mí. El doctor recoge el sello de lacre del suelo y lo tira a la papelera, porque es un hombre ordenado.
+@set lerma_sabe_vera
+@trust reme 1
+@trust celso 1
+-> p.fin
+
+== p.sobre.sola
+> No. Un muerto me pidió que lo abriera con él delante, y ya no puede ser. Lo abriré en mi cuarto.
+@set sobre_pendiente
+-> p.fin
+
+== p.fin
+eladio: A la una y media los quiero a todos en el vestíbulo. Para entonces habré decidido qué hago con ustedes.
+> Me quedo la última, con el muerto. Pienso mejor con ellos.
+vera*: A ver. Quería hacerles una foto a las doce, mientras escuchaban. A las doce menos veinte está muerto, sentado y peinado. El que sale movido en la foto es él.
+vera*: ¿Qué iba a decir? ¿Y quién de los siete no quería oírlo?
+@goal Tienes hasta la 01:30. Cada charla y cada hallazgo cuestan minutos. Las preguntas que te vayas haciendo están en el cuaderno: *las respuestas las pones tú*.
+@tick
+-> fin

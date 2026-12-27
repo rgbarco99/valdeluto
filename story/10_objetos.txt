@@ -1,0 +1,1060 @@
+== o.cuerpo
+if act==3
+@cg mesa10
+if !visto_mesa10
+@set visto_mesa10
+@sfx sting
+> Alguien lo ha sentado a cenar. En la cabecera, con el agua por las rodillas, delante de los nueve platos. Le han puesto la servilleta.
+if k_reme
+vera*: Reme. Quería que los mirara a la cara. Una noche entera.
+else
+vera*: Esto no lo ha hecho alguien que quiera esconder un cadáver. Lo ha hecho alguien que quiere que *cene con ellos*.
+endif
+else
+> Sigue ahí, presidiendo.
+endif
+else
+@cg cuerpo
+if !visto_cuerpo
+@set visto_cuerpo
+> Le pongo la luz por la izquierda, por costumbre. A los muertos siempre se les ve mejor por la izquierda.
+vera*: Usted me contrató para esto, don Anselmo. Vamos a ver qué me cuenta.
+else
+> Sigue sentado, esperando su retrato.
+endif
+endif
+? Mirarle la boca. -> o.cuerpo.boca
+? Mirarle los zapatos. -> o.cuerpo.pies
+? Mirarle las manos. -> o.cuerpo.manos
+? {act==1 && sobre_devuelto && !has('foto')} Buscar el libro donde escondió mi sobre. -> o.libro
++ Dejarlo descansar. -> fin
+
+== o.cuerpo.boca
+@zoom cuerpo_boca
+> Agua oscura, con arenilla y un hilo de alga. Le aprieto el pecho y sale más.
+if has('reloj') || has('cubos')
+vera*: Tiene los pulmones llenos de lago. Encaja con lo del sótano.
+else
+vera*: Los corazones no crían algas. Este hombre tiene los pulmones llenos de *lago*. Y aquí no hay ni una gota.
+endif
+@clue agua
+-> o.cuerpo
+
+== o.cuerpo.pies
+@zoom cuerpo_pies
+> Los cordones están atados con un nudo raro: dos orejas iguales y una vuelta de más.
+if has('nudo')
+vera*: *Este nudo ya lo he visto esta noche.* En la cocina.
+else
+vera*: Me agacho y me miro los míos. Yo me los ato igual, me lo enseñó no sé quién. Pero él esta tarde los llevaba con un nudo corriente.
+@set zapatos_vera
+endif
+@clue lazo
+-> o.cuerpo
+
+== o.cuerpo.manos
+@zoom cuerpo_manos
+> A la derecha le falta la punta del meñique. Tiene callos viejos, de los que no se van. Y debajo de las uñas, jabón.
+if k_julian
+vera*: Manos de capataz. Quince años firmando con el nombre de otro y nadie le miró las manos.
+else
+vera*: Un ingeniero con callos. Y muy limpio, para ser un muerto. ¿Y el reloj? Lleva la cadena, pero *no lleva reloj*.
+endif
+@set falta_reloj
+@set manos_obrero
+-> o.cuerpo
+
+== o.libro
+@zoom estanteria
+> El sobre sigue donde lo dejó, entre dos mapas del valle.
+@set sobre_abierto
+@cg foto
+> Media fotografía, rota por el centro. Un niño con una bufanda roja ante una iglesia, de la mano de alguien que falta. Detrás: «Mateo y Bl—»
+@clue foto
+@bg biblioteca
+if k_yo
+vera*: Mateo. Y la mano que falta es la mía.
+else
+vera*: Mateo, el hijo de Reme. «Siempre ha sido suyo», dijo. Se equivocaría de sobre.
+endif
+-> fin
+
+== o.vaso
+@zoom vaso
+> El vaso del tónico. Queda un dedo. Huele a almendra y, por debajo, a hospital.
+if k_sedado
+vera*: Aquí iba lo que lo durmió.
+else
+vera*: Lo preparó el doctor, lo subió Candela y se lo dio Irene. *Tres manos*. Cualquiera de las tres pudo echarle algo. O ninguna.
+endif
+@clue tonico
+-> fin
+
+== o.nota
+@zoom nota
+> En la mesita, una jarra vacía con el fondo de barro. Debajo de la jarra, un papel.
+>> «No puedo más con los nueve. Perdón.»
+if has('tira')
+vera*: El mismo papel y la misma tinta que la tira de la caldera. *Esto no es una despedida: es un trozo de una carta.*
+else
+vera*: Su letra. La misma de mi carta. ¿Un hombre puede ahogarse solo, en una butaca, con una jarra? ...El papel es más corto que ancho. Raro, para una despedida.
+endif
+@clue nota
+@set visto_nota
+-> fin
+
+== o.estanteria
+@zoom estanteria
+@flash
+> El fogonazo enciende unas *manos rojas* sobre los lomos de los libros. Por un segundo pienso en sangre. Es barro, y todavía gotea.
+vera*: Alguien ha empujado esta estantería. ¿Para qué se empuja una estantería?
+@sfx creak
+@zoom hueco
+> Tiro. Gira entera. Detrás hay un hueco con dos cuerdas y olor a jabón.
+@clue montacargas
+@set lift
+vera*: Un montacargas de la ropa. La puerta estaba cerrada por dentro, sí. *Pero esta habitación tiene dos puertas.*
+-> fin
+
+== o.lift.arriba
+@zoom hueco
+> El montacargas. Quepo si me encojo.
++ Bajar a los baños. -> o.lift.baja
++ Dejarlo. -> fin
+
+== o.lift.baja
+@sfx creak
+if act==3
+> La cuerda baja y entra en el agua. Ahí abajo ya no hay baños. Solo hay lago.
+-> fin
+endif
+@fade
+@goto banos 1.9 8.2
+-> fin
+
+== o.lift.abajo
+@zoom lift_banos
+if !lift
+> Una portezuela de madera. Dentro, cuerdas y oscuridad. Meto la cabeza y miro hacia arriba: una raya de luz de vela y olor a libro viejo.
+vera*: Eso de arriba es la *biblioteca*.
+@clue montacargas
+@set lift
+endif
++ Subir a la biblioteca. -> o.lift.sube
++ Dejarlo. -> fin
+
+== o.lift.sube
+@sfx creak
+@fade
+@goto biblioteca 3.0 6.7
+-> fin
+
+== o.butaca
+@zoom butaca
+if !sin_cuerpo
+@set sin_cuerpo
+@sfx sting
+@music tension2
+> La butaca está vacía.
+> El cojín, empapado. Y desde las patas hasta la estantería, un rastro ancho y brillante, como si hubiera pasado un caracol enorme.
+vera*: Los muertos no se levantan. *Alguien se lo ha llevado mientras el sargento nos tenía en fila.* ¿Quién roba un cadáver que ya hemos visto todos?
+@set robo_cuerpo
+else
+> Sigue vacía. No sé qué esperaba.
+endif
+-> fin
+
+== o.pisadas
+@flash
+@zoom pisadas
+> El fogonazo enciende el suelo del pasillo. *Pisadas mojadas.* Suela lisa, de zapato de ciudad, talla grande. Van y vuelven.
+vera*: No son de bota, así que el buzo no es. Ni alpargatas, así que Reme tampoco. Se pierden en la alfombra, entre la puerta de Irene y la consulta del doctor.
+@set pisadas
+-> fin
+
+== o.album
+@zoom album
+> Un álbum de las obras de la presa. Falta una página: la han cortado con cuchilla. Al lado queda el título: «Septiembre de 1949».
+if has('capataz')
+vera*: La foto que ya he visto. Alguien la quitó de aquí para no tenerla delante.
+else
+vera*: Se corta una foto para guardarla o para que no la vea nadie. ¿Habrá otra copia?
+endif
+@set album_cortado
+-> fin
+
+== o.banera
+if act>=2
+@bg banos
+> El agua ha subido hasta el borde. La bañera es ahora un agujero dentro de otro.
+-> fin
+endif
+@zoom banera
+> Una bañera de hierro. La han fregado hace un rato: huele a lejía, y el resto del sótano huele a moho.
+if !has('reloj')
+> En el desagüe brilla algo.
+? Meter la mano. -> o.banera.reloj
++ Dejarlo. -> fin
+endif
+-> fin
+
+== o.banera.reloj
+> No me gustan las bañeras. No me ha gustado nunca meter la mano donde no veo el fondo. La meto.
+@sfx drip
+> Un reloj de bolsillo lleno de agua negra. Parado a las *22:41*.
+if falta_reloj
+vera*: El reloj que le faltaba.
+else
+vera*: Un reloj bueno, de caballero. ¿Quién se deja esto en un desagüe?
+endif
+@clue reloj
+-> fin
+
+== o.cubos
+if act>=2
+@bg banos
+> Los cubos flotan. Dan vueltas despacio, uno detrás de otro, como si bailaran.
+-> fin
+endif
+@zoom cubos
+> Dos cubos puestos a escurrir. En el borde les queda un cerco de *barro rojo* y una concha del tamaño de una uña.
+vera*: Agua del lago, traída a cubos hasta una bañera que tiene grifo. Eso no es por necesidad. *Es por algo.*
+if visto_cubos
+vera*: El de la manta. Tres viajes.
+endif
+@clue cubos
+-> fin
+
+== o.caldera
+@zoom caldera
+> En la ceniza, un puño de camisa a medio quemar y una tira de papel. Se lee la última línea:
+>> «...por eso esta noche voy a decir quién hizo la llamada.»
+if has('nota')
+vera*: La letra de don Anselmo. *Y el borde de arriba casa con la nota de la jarra.* Era una sola carta. Alguien se quedó con la frase que le convenía y quemó el resto.
+else
+vera*: La letra de don Anselmo, y le falta la mitad de arriba. ¿Qué llamada? En esta casa no hay más teléfono que el del vestíbulo.
+endif
+@clue tira
+@set camisa_quemada
+-> fin
+
+== o.hatillo
+@zoom hatillo
+> Un hatillo de ropa blanca para el lavadero. Atado con un nudo de los de Reme: dos orejas iguales y una vuelta de más.
+if has('lazo')
+vera*: *El nudo de los zapatos.*
+else
+vera*: Anda. Como el que hago yo.
+endif
+@clue nudo
+-> fin
+
+== o.calendario
+@zoom calendario
+> Con el flash, algo brilla al lado del calendario. Un clavo, y del clavo cuelga una llave.
+@set llave_maestra
+@item La llave maestra del balneario.
+> En el calendario hay un día marcado con una cruz. No es hoy: es el *2 de noviembre*, mañana. Debajo, en lápiz: «Ya está».
+@set calendario_cruz
+-> fin
+
+== o.caldo
+@zoom caldo
+> Caldo. Todavía caliente. En esta casa pueden matar a alguien, pero no dejan que se enfríe la cena.
+-> fin
+
+== o.lift.cocina
+@zoom lift_cocina
+> El montacargas de la ropa. Pasa por aquí sin pararse: une el sótano con el primer piso.
+if act>=2 && robo_cuerpo
+vera*: La portezuela está mojada. *Por aquí ha salido algo pesado.*
+@set cuerpo_cocina
+else
+vera*: Tiene la cuerda gastada, y no de subir sábanas.
+endif
+@set oido_montacargas
+-> fin
+
+== o.costurero
+@zoom costurero
+> Debajo de la cama de Reme hay una caja de galletas. Dentro, una bufanda roja a medio tejer, con las agujas puestas. La lana está tiesa de los años.
+> Y un papel: «Para la niña. Que la suya se la comió la cabra».
+if k_yo
+vera*: Era para mí.
+else
+vera*: No le dio tiempo a terminarla. El punto es muy raro: espigas al revés, como si lo hubiera hecho una zurda.
+endif
+@clue labor
+if !trozo_r
+> En el fondo, boca abajo, hay una tira de fotografía.
+-> o.trozo.r
+endif
+-> fin
+
+== o.trozo.r
+@zoom trozo4
+@set trozo_r
+@inc trozos
+@clue cena
+> Reme, más joven, de pie junto a una mesa, con una sopera en las manos. No mira a la cámara: mira hacia una ventana. A su lado hay *una silla vacía*, apartada, y una copa llena.
+if has('cena') && trozos>1
+-> o.cena.mas
+endif
+vera*: Una foto cortada en tiras. Ella guardó la suya.
+-> fin
+
+== o.trozo.c
+@zoom trozo1
+@set trozo_c
+@inc trozos
+@clue cena
+> Dentro del misal hay una tira de fotografía. Un cura joven sentado a una mesa. En la ventana, detrás, un campanario. En el regazo lleva *un abrigo doblado*.
+if trozos>1
+-> o.cena.mas
+endif
+vera*: ¿De qué sirve una foto escondida en el libro de un ciego?
+-> fin
+
+== o.trozo.e
+@zoom trozo2
+@set trozo_e
+@inc trozos
+@clue cena
+> Entre las cenizas, sin quemar del todo, una tira de fotografía. Un guardia civil con el tricornio puesto, a la mesa. Tiene el cuchillo en la mano y mira el plato.
+if trozos>1
+-> o.cena.mas
+endif
+vera*: La echó al fuego y luego la sacó. Los bordes están chamuscados y tiene marcas de dedos.
+-> fin
+
+== o.trozo.j
+@zoom trozo3
+@set trozo_j
+@inc trozos
+@clue cena
+> Entre los papeles hay una tira de fotografía. Un hombre de bigote negro, solo, muy tieso. Encima de su cabeza, un reloj de pared: *las once y cinco*.
+if k_julian
+vera*: Julián Roca, con un traje que no es suyo.
+endif
+if trozos>1
+-> o.cena.mas
+endif
+vera*: Guardada bajo llave, como un pagaré.
+-> fin
+
+== o.cena.mas
+if trozos<4
+vera*: Es la misma mesa y el mismo mantel. *Las tiras encajan.* Cada uno se quedó con la suya. Todavía falta gente.
+-> fin
+endif
+@cg cena49
+@music tension2
+@sfx sting
+> Con las cuatro tiras juntas, la foto se entiende. Una cena. Un cura, un guardia, un hombre de bigote y la cocinera. En la ventana, el campanario. En el reloj, las once y cinco.
+> Detrás, a máquina: «*1-XI-49. Foto Salcedo, ambulante.*»
+@set cena_entera
+if k_yo
+vera*: Mi padre estaba allí esa noche. Hizo esta foto. Y a la mañana siguiente tenía una hija.
+else
+vera*: Foto Salcedo. *Mi padre hizo esta foto.* Mi padre, que apagaba la radio.
+endif
+vera*: La silla vacía tiene la copa llena. El cura guarda un abrigo que no es de cura. Y cada uno escondió el trozo donde salía él. *El que falta no tenía nada que esconder. O eso creía.*
+-> fin
+
+== o.maleta
+@zoom maleta
+> La maleta de Candela. Tres novelas de amor, una barra de labios que cuesta más que su sueldo y un programa de teatro. Subrayado: «C. Montes, en el papel de *la hija pródiga*».
+if k_actriz
+vera*: Lo que ya me ha contado. Aquí está, impreso.
+else
+vera*: Una doncella que salía en los programas. ¿O una actriz que sirve mesas?
+endif
+@set programa_teatro
+-> fin
+
+== o.camara
+@zoom camara
+> Mi cámara. La he limpiado mil veces y no la había *mirado* nunca.
+> La correa la hizo mi padre con un retal de lana roja, cuando yo era pequeña. «Para que no se te caiga», me dijo. Nunca me contó de dónde había sacado la lana.
+if k_yo
+vera*: Ahora ya lo sé.
+else
+if has('labor')
+vera*: Espigas al revés. Le doy la vuelta. Le doy la vuelta otra vez. *No puede ser.*
+else
+vera*: Es un punto muy raro. Espigas al revés. No lo he visto en ninguna otra parte.
+endif
+endif
+@clue correa
+-> fin
+
+== o.bombillas
+@bg cuarto_vera
+> Mi maleta. Dos mudas, un bocadillo que ya no es de hoy y una caja de *cuatro bombillas* de repuesto.
+@set bombillas1
+@bulbs 4
+-> fin
+
+== o.bombillas2
+@bg despacho
+> Una caja de bombillas de flash, sin abrir, con el recibo de la tienda. Las compró él hace una semana. «Para la srta. Salcedo».
+vera*: No sabía usar ni la cafetera, y se fue a comprar bombillas de magnesio. De verdad quería esa foto.
+@set bombillas2
+@bulbs 5
+-> fin
+
+== o.revelar
+@zoom revelado
+if (ret_reme && !r_reme) || (ret_lerma && !r_lerma) || (ret_eladio && !r_eladio) || (ret_celso && !r_celso) || (ret_irene && !r_irene) || (ret_tomas && !r_tomas) || (ret_candela && !r_candela)
+> Tres cubetas, una bombilla roja y una cuerda de tender. Con esto, el cuarto de baño de cualquiera es un laboratorio. Revelar lo que llevo son *diez minutos*.
+? Revelar los retratos. -> o.revelar.si
++ Más tarde. -> fin
+endif
+if r_reme && r_lerma && r_eladio && r_celso && r_irene && r_tomas && r_candela
+if has('lamina')
+> Siete negativos en la cuerda. Y el que no hice yo.
+-> fin
+endif
+-> o.lamina
+endif
+> Las cubetas están listas. Me faltan retratos que revelar.
+vera*: El flash no es amable. Saca lo que la gente lleva encima y no sabe que se ve.
+-> fin
+
+== o.revelar.si
+@t 10
+@sfx drip
+> Apago la vela. En la cubeta, la gente aparece al revés: primero lo negro, que era blanco. Luego lo que no querían enseñar.
+if ret_reme && !r_reme
+@zoom neg_reme
+@set r_reme
+@clue neg_reme
+> *Reme.* Se subió las mangas sin darse cuenta. Los antebrazos.
+if k_reme
+vera*: Ahí está. Él se agarró.
+else
+vera*: Arañazos. Recientes. Podría ser un gato. En esta casa no hay gato.
+endif
+endif
+if ret_lerma && !r_lerma
+@zoom neg_lerma
+@set r_lerma
+@clue neg_lerma
+> *El doctor Lerma.* En la pechera, un bordado que a simple vista era blanco sobre blanco: «A. Q.»
+if k_lerma
+vera*: La camisa del muerto. La suya acabó en la caldera.
+else
+vera*: Le han prestado una camisa. O se la ha prestado él.
+endif
+endif
+if ret_eladio && !r_eladio
+@zoom neg_eladio
+@set r_eladio
+@clue neg_eladio
+> *El sargento.* El llavero de cuando estaba de servicio, con los ganchos numerados. En el *17* no hay llave.
+endif
+if ret_celso && !r_celso
+@zoom neg_celso
+@set r_celso
+@clue neg_celso
+> *El padre Celso.* Los ojos rojos del flash.
+if celso_ve
+vera*: Un ojo ciego no se cierra a la luz. Ya me lo dijo él. Verlo es otra cosa.
+else
+vera*: ...Me está mirando. *No mira hacia mí: me mira a mí.* Y tiene las pupilas pequeñas.
+endif
+endif
+if ret_irene && !r_irene
+@zoom neg_irene
+@set r_irene
+@clue neg_irene
+> *Irene.* Tapaba algo con el pañuelo. Un frasquito, de los de farmacia.
+vera*: ¿Para dormir ella?
+endif
+if ret_tomas && !r_tomas
+@zoom neg_tomas
+@set r_tomas
+@clue neg_tomas
+> *Tomás.* El martillo. En la cabeza del martillo hay algo que salta con la luz.
+if tomas_campana
+vera*: Verdín de campana. Como me dijo.
+else
+vera*: Manchas. No sé de qué. Del color no me puedo fiar.
+endif
+endif
+if ret_candela && !r_candela
+@zoom neg_candela
+@set r_candela
+@clue neg_candela
+> *Candela.* De la bufanda le cuelga una etiqueta: «Nueva, 195 ptas.»
+if k_actriz
+vera*: Atrezo.
+else
+vera*: Pues será de su madre, pero su madre no le quitó el precio.
+endif
+endif
+@zoom revelado
+> Los cuelgo a secar.
+if r_reme && r_lerma && r_eladio && r_celso && r_irene && r_tomas && r_candela
+-> o.lamina
+endif
+-> fin
+
+== o.lamina
+@zoom revelado
+> Siete negativos en la cuerda. Los siete que me pidió don Anselmo. Saco la hoja de contactos, los pongo en fila y cuento.
+> Cuento otra vez.
+@zoom lamina
+@sfx sting
+@music nana
+> *Hay ocho.*
+> En el último hay un niño. Está empapado. Lleva una bufanda y mira a la cámara con mucha paciencia, como quien lleva rato esperando turno.
+if k_yo
+vera*: Hola, Mateo.
+else
+vera*: Yo no he retratado a ningún niño. Y sin embargo me duele la mano derecha, como si alguien me la acabara de soltar.
+endif
+@clue lamina
+@clue recuerdo
+-> fin
+
+== o.sobre
+@zoom tocador
+if !sobre_pendiente || has('foto')
+> Una mesa, un espejo y una vela. En el espejo hay una chica con la gabardina de su padre.
+> Me despego la tirita. Debajo, donde siempre, la *media luna*: una marca blanca y pequeña, como un mordisco. «De nacimiento», decía mi padre. Y cambiaba de tema.
+if reme_marca
+vera*: Una cabra. Dios mío. *Una cabra.*
+endif
+@set media_luna
+-> fin
+endif
+> Rompo el lacre a la luz de la vela.
+@cg foto
+@set sobre_abierto
+> Media fotografía, rota por el centro. Un niño con una bufanda roja delante de una iglesia, de la mano de alguien que se ha quedado en la otra mitad.
+> Detrás, a lápiz: «Mateo y Bl—»
+@clue foto
+@zoom tocador
+if sabe_mellizos
+vera*: Mateo, el hijo de Reme. Vengo a retratar a un muerto y me regalan la foto de otro.
+else
+vera*: No conozco a ningún Mateo.
+endif
+-> fin
+
+== o.placa
+@zoom placa
+> «El 2 de noviembre de 1949, evacuada felizmente toda la población, comenzó el llenado de la presa. SIN VÍCTIMAS.»
+vera*: *Sin víctimas.* Y luego ponen nueve platos en la mesa. Alguien no se ha leído su propia placa.
+@set sabe_placa
+-> fin
+
+== o.reloj
+@zoom reloj
+if act==0
+> El reloj de pie marca las *doce menos veinte*. No son las doce menos veinte. Lleva años parado y nadie lo arregla.
+-> fin
+endif
+> El reloj de pie sigue en las doce menos veinte. Esta noche, por una vez, acertó. Si me siento un rato en el banco, la noche vendrá a buscarme.
++ {act==1} Esperar hasta la 01:30. Dejaré de investigar y nos reunirá el sargento. -> o.reloj.uno
++ {act==2} Esperar hasta las 03:15. Dejaré de investigar y pasará lo que tenga que pasar. -> o.reloj.dos
++ {act==3} Esperar hasta las 05:00. Dejaré de investigar y empezará la asamblea. -> o.reloj.tres
++ Seguir buscando. -> fin
+
+== o.reloj.uno
+@until 90
+-> fin
+
+== o.reloj.dos
+@until 195
+-> fin
+
+== o.reloj.tres
+@until 300
+-> fin
+
+== o.telefono
+@zoom telefono
+if act==0
+> Descuelgo. Tono. De momento, seguimos teniendo mundo exterior.
+-> fin
+endif
+> Descuelgo. No hay línea. Hay algo peor: agua. Se oye el agua dentro del cable.
+-> fin
+
+== o.cuadro
+@zoom cuadro
+> Don Anselmo al óleo, 1951. Las manos no salen: mira al pintor como quien esconde algo detrás de la espalda.
+vera*: Cuando alguien no quiere que le saque una parte del cuerpo, es ahí donde hay que mirar.
+@set manos_obrero
+-> fin
+
+== o.mesa
+if act>=2
+-> o.mesa.cosas
+endif
+@zoom mesa
+> Nueve platos vacíos y nueve velas encendidas. En cada servilleta hay una inicial bordada en rojo.
+> *J, F, H, E, S, D, R.* Y dos servilletas más pequeñas, de niño: *M* y *B*.
+@set iniciales
+-> fin
+
+== o.mesa.cosas
+@zoom cosas
+if !vistas_cosas
+@set vistas_cosas
+@sfx clock
+> Los platos ya no están vacíos.
+> En el de Fermín hay un reloj sin cristal. En el de Justa, un dedal y un carrete rojo. En el de Mateo, cuatro canicas. Un peine al que le faltan púas. Unas gafas. Un zapato de niña.
+vera*: Alguien los ha guardado quince años. Y esta noche los ha puesto a la mesa.
+> Es *horrible*. Y lo que lo hace horrible es lo bien colocado que está todo.
+@set peso
+else
+> El reloj, el dedal, las canicas, el peine, las gafas. El zapato de niña es de mi número de entonces. De cualquier niña, quiero decir.
+endif
+-> fin
+
+== o.libromuertos
+@zoom libromuertos
+> El libro de difuntos de la parroquia. La última página es del *1 de noviembre de 1949*. Nueve nombres y una frase al lado, con letra de quien no se fía de su letra:
+>> «Que Dios perdone a los que cenábamos.»
+if k_encierro
+vera*: Los oyeron. Mientras cenaban, los oyeron.
+else
+vera*: No «que Dios los tenga en su gloria». *Que perdone a los que cenábamos.* ¿Qué tiene de malo cenar?
+endif
+> Los dos últimos nombres: Mateo Ocaña, 6 años. Blanca Ocaña, 6 años.
+@set sabe_mellizos
+@set libro_cena
+@clue nueve
+-> fin
+
+== o.misal
+@zoom misal
+if !trozo_c
+-> o.trozo.c
+endif
+> El misal del padre Celso. Está abierto por los difuntos, y lo está siempre.
+-> fin
+
+== o.hiedra
+@zoom lapida
+> Aparto la hiedra. Una lápida sin cruz, con nueve nombres picados a mano por alguien que no es cantero. Torcidos. Uno por noche, diría yo.
+> Los adultos llevan apellido. Los dos últimos, no: solo *Mateo* y *Blanca*, muy juntos.
+if celso_nombres
+vera*: Son los nombres que reza el cura, en el mismo orden.
+endif
+@set sabe_mellizos
+@clue nueve
+-> fin
+
+== o.tumbas
+@zoom tumbas
+> Trasladaron el cementerio antes de llenar el pantano. A los muertos los avisaron con tiempo.
+-> fin
+
+== o.traje
+@zoom traje
+> El traje de buzo gotea.
+if act>=1 && !tomas_campana
+vera*: Tomás ha estado abajo esta noche. Y no hace mucho.
+@set traje_mojado
+endif
+-> fin
+
+== o.lago
+@zoom lago
+> El agua no refleja nada. A cien metros asoma la punta del campanario, como un dedo que pide permiso para hablar.
+-> fin
+
+== o.capataz
+@zoom capataz
+> Una foto clavada en la pared de la caseta. Abajo, a máquina: «El ingeniero, el capataz y su cuadrilla, septiembre de 1949». Nadie ha apuntado quién es quién.
+> A un lado, los dos que llevan chaqueta: uno delgado, con gafas y pipa. Otro de bigote negro. Los demás son boinas.
+if k_julian
+vera*: El de la pipa, el ingeniero. El del bigote, Julián Roca.
+else
+vera*: Al del bigote lo reconozco: *esta noche estaba sentado en una butaca.* Don Anselmo, de joven. Entonces el de la pipa será el capataz. Pues tiene unas manos finísimas, para ser capataz.
+endif
+@clue capataz
+-> fin
+
+== o.parte
+-> o.parte.lee
+
+== o.parte.lee
+@zoom parte
+> El libro de guardia de la presa. Busco 1949.
+>> «1-XI-1949, 23:05. Orden de cierre por teléfono, en nombre de D. Anselmo. Le advierto de que la evacuación es mañana. Me contesta que ya no queda nadie, querido amigo. No es la voz de D. Anselmo.»
+if k_orden
+vera*: Ahí está, con su hora y su «querido amigo».
+else
+vera*: Soltaron el agua *una noche antes*. Con el pueblo a medio vaciar. Y el que llamó no era quien decía ser.
+if cena_entera
+vera*: Las once y cinco. *La hora del reloj de la foto.* La hora de la silla vacía.
+endif
+endif
+@set sabe_llamada
+@clue parte
+-> fin
+
+== o.compuerta
+@zoom compuerta
+if compuertas
+> El lago ruge debajo de mis pies. Ya no hay quien lo pare.
+-> fin
+endif
+if act<3
+> Dos volantes de hierro. Son las compuertas: si se abren, el lago se vacía. Tienen un candado con una placa: «Prohibido por orden de D. A. Quiroga».
+@set visto_compuerta
+-> fin
+endif
+@set visto_compuerta
+> Dos volantes de hierro. Si los giro, el pantano se vacía. Tardará hasta el amanecer, pero *lo que haya ahí abajo saldrá a la luz*, delante de quien quiera mirar.
+> También se quedará sin valor lo único que Irene podía vender.
+? {tomas_libre && !tomas_herido} Pedirle a Tomás que gire conmigo. -> o.compuerta.tomas
+? {llave_presa} Quitar el candado y girar sola. -> o.compuerta.sola
+? {(!tomas_libre || tomas_herido) && !llave_presa} Intentar romper el candado. -> o.compuerta.no
++ Dejar el agua donde está. -> fin
+
+== o.compuerta.tomas
+@bg presa
+tomas.duda: ¿Sabe lo que va a salir de ahí?
+vera: Sí. ¿Y usted?
+tomas.triste: Mi padre.
+> Parte el candado de un martillazo. Giramos los dos. El hierro chilla como si lo despertaran.
+-> o.compuerta.abre
+
+== o.compuerta.sola
+> El candado cede con la llave. El volante no. Me cuelgo de él con todo mi peso, y algo, en alguna parte, decide ayudarme.
+@set manos_heridas
+-> o.compuerta.abre
+
+== o.compuerta.no
+> Golpeo el candado con una piedra hasta abrirme los nudillos. No cede. Necesito su llave, o a alguien con más brazos que yo.
+vera*: La llave tiene que estar en el despacho de don Anselmo. O que me la dé Irene.
+-> fin
+
+== o.compuerta.abre
+@zoom compuerta
+@set compuertas
+@t 20
+@sfx flood
+@shake
+@fx ゴゴゴゴ|RRRUUMM
+> El agua empieza a irse. Al principio no se nota. Luego el lago entero hace un ruido de garganta.
+> Todas las luces que quedaban en el balneario se apagan a la vez. La presa ha dado su última corriente.
+vera*: Al amanecer se verá el fondo. Y ya nadie podrá decir «sin víctimas».
+@trust irene -1
+@trust tomas 2
+-> fin
+
+== o.despacho.puerta
+if llave_maestra || llave_despacho
+@set despacho_abierto
+@sfx key
+> El despacho de don Anselmo. La llave gira. Dentro huele a tabaco de pipa, y en esta casa no fuma nadie en pipa.
+-> fin
+endif
+> El despacho de don Anselmo. Cerrado con llave.
+vera*: Irene debe de tener una copia. Y una llave maestra lo abriría.
+-> fin
+
+== o.testamento
+@zoom testamento
+> Un testamento de hace un mes. Lo deja todo, el hotel, la presa y el dinero, «a las familias de los ocho, *y a la novena, si vive, que vive*».
+if k_yo
+vera*: La novena soy yo. Me dejaba un pantano.
+else
+if k_super
+vera*: *Que vive.* Él lo sabía.
+else
+vera*: Nueve platos, nueve velas, nueve nombres. Y aquí pone *ocho*.
+endif
+endif
+> Más abajo: «A Irene, que no me debe nada, le dejo la verdad».
+@set sabe_ocho
+@clue testamento
+-> fin
+
+== o.anonimo
+@zoom anonimo
+> Una carpeta. Tres anónimos con letras recortadas de revista. Los tres dicen lo mismo: «*FALTA UNA NIÑA*».
+if candela_confiesa
+vera*: Los de Candela. Malísima delincuente.
+else
+vera*: Las letras son de una revista de teatro. ¿Falta dónde? ¿En la mesa? ¿En la lista?
+endif
+@clue anonimo
+if !trozo_j
+-> o.trozo.j
+endif
+-> fin
+
+== o.firmas
+@flash
+@zoom firmas
+> El secante de la mesa parece limpio. Con el fogonazo salen los surcos: *Anselmo Quiroga, Anselmo Quiroga, Anselmo Quiroga*. Veinte veces. Las primeras, torpes. Las últimas, perfectas.
+if k_julian
+vera*: Julián Roca, aprendiendo a llamarse de otra manera.
+else
+if irene_venta
+vera*: Un contrato en el bolso al que solo le faltaba una firma. ...*¿Ha ensayado Irene la de su padre?*
+else
+vera*: Alguien ha practicado esta firma hasta que le salió. ¿Para qué se practica la firma de otro?
+endif
+endif
+@clue firmas
+-> fin
+
+== o.libreta
+@zoom libreta
+> Una libreta de cuentas de 1949, de la junta de las casas. Lo que pagó el Estado por cada una, lo que recibió cada familia. *Falta más de la mitad.* En la última hoja, una suma partida en dos:
+>> «J. — 312.000»
+>> «El otro — 312.000»
+if k_dinero
+vera*: A medias, como buenos amigos.
+else
+vera*: Ni siquiera aquí escribe el nombre del otro. Hasta a su libreta le daba miedo.
+endif
+@set sabe_falta
+@clue libreta
+-> fin
+
+== o.llavepresa
+@zoom maqueta
+> Una maqueta del valle. Al lado, en una cajita de terciopelo, una llave de hierro: «*Compuertas*». La guardaba como quien guarda un anillo de boda.
+@set llave_presa
+@item La llave de las compuertas de la presa.
+-> fin
+
+== o.caja
+@zoom caja
+if has('cinta')
+> La caja está abierta y vacía. Don Anselmo ya ha dicho lo que tenía que decir.
+-> fin
+endif
+> Una caja fuerte con tres ruedas: *día, mes y hora*. Tiene las ruedas gastadas de tanto pasar por encima. Un hombre como él no pondría un cumpleaños. Pondría lo que no lo deja dormir.
+if !sabe_tres
+vera*: Ninguna de las horas que se me ocurren es la suya. Tendría que preguntar qué pasó aquella noche, y a qué hora dejó de pasar.
+endif
++ 1 · XI · a las 22, la cena -> o.caja.mal
++ {sabe_llamada} 1 · XI · a las 23, la llamada -> o.caja.mal
++ {sabe_tres} 2 · XI · a las 3, cuando paró la campana -> o.caja.bien
++ 2 · XI · a las 12, la fecha de la placa -> o.caja.mal
++ Dejarlo. -> fin
+
+== o.caja.mal
+@t 10
+> Las ruedas giran en falso. Diez minutos perdidos y los dedos fríos.
+-> fin
+
+== o.caja.bien
+@sfx key
+> *Clac*.
+> Dentro hay un magnetófono con una cinta puesta. En la etiqueta: «Para Vera, por si no llego a las doce».
+@clue cinta
+@music anselmo
+@bg despacho
+anselmo: «¿Se oye? Bueno. Si lo está escuchando es que no he llegado. No me llamo Anselmo Quiroga. Me llamo *Julián Roca* y era el capataz.»
+anselmo.triste: «La noche del 1 de noviembre maté a un hombre. Un golpe. No quería, pero eso lo dicen todos. Fue en la sacristía, por dinero, y al darme la vuelta había nueve personas en los bancos. Estaban velando a los difuntos. No gritaron. *Me miraban.*»
+anselmo.vacio: «Luego fue todo muy fácil. Yo había puesto el golpe. Otro puso la llave. Otro, el candado. Otro hizo una llamada. Cada uno puso una cosa pequeña, señorita. Ninguno los mató. *Pregunte y ya verá: ninguno.*»
+anselmo.triste: «Nos sentamos a cenar, porque era la hora. Y tocaron la campana. La tocaron hasta las tres. Nadie se levantó. Yo tampoco. Comimos de postre membrillo.»
+anselmo.miedo: «Cuando paró, cogí la barca. Había un niño en el hueco del campanario, empujando a su hermana hacia arriba. Me llegaba el brazo para uno. Me llegó para uno.»
+anselmo: «La niña no hablaba. Se la di a un hombre que se iba esa noche del valle y que no iba a hacer preguntas. Hacía retratos.»
+@set sabe_encierro
+@set sabe_motivo49
+@set sabe_julian
+@set sabe_superviviente
+@clue_ded superviviente
+@clue_ded impostor
+> La cinta sigue girando. Se oye a un hombre que respira y no encuentra la palabra.
+anselmo.triste: «Los nombres de los otros no los voy a decir aquí. Se los quiero decir a ellos, a la cara. A las doce. Perdone el membrillo. No sé por qué lo he contado.»
+if has('foto') || cena_entera || has('correa')
+vera.miedo*: *Hacía retratos.*
+> Me he sentado en el suelo. No recuerdo haberlo decidido.
+endif
+-> fin
+
+== o.pagina
+@zoom pagina
+if irene_libre && here('irene')
+irene.enfado: Los cajones de una señora no se abren sin permiso.
+-> fin
+endif
+> En el tocador de Irene está la página que falta del álbum. La cuadrilla, y debajo, a tinta: «De izda. a dcha.: el ingeniero Quiroga, el capataz Roca y su cuadrilla».
+> Irene ha rodeado dos caras con lápiz. «*¿Cuál de los dos?*»
+if k_julian
+vera*: Ella también lo sabía.
+else
+vera*: De izquierda a derecha. Cuento con el dedo. El de la pipa es Quiroga. El del bigote es Roca. *Y el que se ha muerto esta noche tenía bigote.*
+@set sabe_julian
+endif
+@clue capataz
+@set irene_sabe
+-> fin
+
+== o.recetario
+@zoom recetario
+> El cuaderno de gotas del doctor. Letra redonda, paciente.
+>> «P. Celso, 30. Srta. Irene, 20. Sgto. Fuentes, 15. D. Anselmo: no quiere.»
+>> «31 oct. Frasco nuevo.»
+if k_sedado
+vera*: Y dos días después, a don Anselmo le tocó la dosis de todos.
+else
+vera*: Media casa toma lo mismo para dormir. *Media casa tiene un frasco en la mesilla.*
+endif
+@clue recetario
+-> fin
+
+== o.escritura
+@zoom escritura
+> Entre los títulos de la pared, una escritura enmarcada: «Consultorio en la calle de Serrano, Madrid. Marzo de 1950. Al contado. *312.000 pesetas*».
+if has('libreta')
+vera*: Trescientas doce mil. *Esa cifra la he leído yo esta noche.*
+else
+vera*: Un médico de pueblo que se compra un piso en Serrano. Al contado. Le iría muy bien con las toses.
+endif
+@clue escritura
+-> fin
+
+== o.maletin
+if here('lerma')
+@bg consulta
+lerma.sonrie: ¿Le duele algo? No toque eso, que hay agujas.
+-> fin
+endif
+@zoom maletin
+> El maletín de Lerma. Un frasco de *cloral*, para dormir. La etiqueta es de anteayer y faltan dos tercios.
+if k_sedado
+vera*: De aquí salió.
+else
+vera*: ¿Tanta gente duerme mal en esta casa? ¿O alguien ha dormido demasiado?
+endif
+@clue cloral
+-> fin
+
+== o.cajon
+if here('lerma')
+@bg consulta
+> Lerma sigue mi mano con la mirada, amable, como quien ve a un niño acercarse a un enchufe. Con él delante, no.
+-> fin
+endif
+if !llave_maestra
+@bg consulta
+> El cajón del escritorio está cerrado. Con una llave maestra lo abriría.
+-> fin
+endif
+@zoom cajon
+> Entre las facturas de la luz hay un recibo:
+>> «He recibido tres mil pesetas a cuenta de la representación. — C. Montes, actriz. Septiembre de 1964.»
+if candela_confiesa
+vera*: *Es lo que me contó Candela.* Tres mil pesetas. Y él lo guarda con las facturas, porque es un hombre ordenado.
+else
+if programa_teatro
+vera*: C. Montes. La del programa de la maleta. ¿Qué representación? Aquí no hay teatro.
+else
+vera*: ¿Una actriz? ¿Aquí? El único teatro que hay en este valle es la cena.
+endif
+endif
+@clue recibo
+if act==3 && !has('reloj')
+> Y envuelto en un pañuelo, un reloj de bolsillo lleno de agua negra. Parado a las 22:41.
+@clue reloj
+endif
+-> fin
+
+== o.piano
+@zoom piano_
+@sfx piano
+> Toco cuatro notas. Las primeras que me salen.
+@set piano_nana
+if reme_canta || has('nana')
+vera*: Es lo que canturrea Reme en la cocina. Se me habrá pegado.
+endif
+-> fin
+
+== o.chimenea
+@zoom chimenea
+> En las brasas quedan trozos de una carta. Se lee: «...si uno habla, caemos los cuatro. Tú el primero, que fuiste *el del candado*».
+if k_cadena
+vera*: Para el sargento, entonces.
+else
+vera*: «Los cuatro.» Sin firma. Y un candado.
+endif
+@set carta_quemada
+if !trozo_e
+-> o.trozo.e
+endif
+-> fin
+
+== o.confesionario
+@flash
+@zoom confesionario
+> El fogonazo saca una palabra rayada en la rejilla, con la uña: «LA OÍMOS».
+vera*: Está escrito *desde el lado del cura*.
+@set la_oimos
+-> fin
+
+== o.mateo1
+@cg nino
+@sfx drip
+> En el fogonazo hay alguien más en el pasillo. Un niño. Empapado. Con una *bufanda roja*. Señala el zócalo.
+> Cuando se me pasa el deslumbramiento ya no hay nadie. Hay agua en el suelo, y dos pies pequeños marcados.
+@set mateo1
+> Detrás del zócalo hay un caballito de madera con una M. Le falta una pata.
+vera*: Se la comió la cabra.
+if k_yo
+vera*: Me acuerdo. *Me acuerdo de esa cabra.*
+else
+vera*: ...¿Por qué he pensado eso?
+endif
+@item Un caballito de madera con una M.
+-> fin
+
+== o.mateo2
+@cg nino
+@sfx drip
+> Otra vez él. Debajo del altar, abrazado a sus rodillas, como si jugara al escondite y le hubiera tocado ganar.
+> Señala el misal.
+@set mateo2
+@cg fotoentera
+> Entre las páginas está la otra mitad de la fotografía. Una niña. Vestido claro, bufanda roja y, en la mejilla, una marca pequeña. *Una media luna.*
+> «—anca, 1949».
+@set foto_entera
+@music nana
+if k_yo
+vera*: Aquí estamos los dos.
+else
+vera*: Me toco la cara. La tirita. No me la quito. Prefiero no quitármela todavía.
+endif
+-> fin
+
+== o.mateo3
+@cg nino
+@sfx drip
+> Está de pie delante de la lápida, mojado por una lluvia de hace quince años.
+> Esta vez no señala nada. Me tiende la mano. La derecha.
+? Dársela. -> o.mateo3.si
+? No puedo. -> o.mateo3.no
+
+== o.mateo3.si
+@set mateo3
+@music nana
+@cg recuerdo
+> Está fría. Me aprieta como se aprieta para cruzar la calle.
+mateo~: Tú sube, que yo aguanto la cuerda.
+if k_yo
+vera*: Eso fue lo último que me dijo. Mi hermano.
+else
+vera*: Yo eso ya lo he oído. *Yo ya he estado aquí.*
+endif
+> Cuando vuelvo a mirar, lo que tengo en la mano es una bufanda mojada. Ya no está. Pero la he tenido.
+@clue recuerdo
+-> fin
+
+== o.mateo3.no
+> Baja la mano. No parece enfadado. Parece acostumbrado.
+@set mateo3no
+-> fin

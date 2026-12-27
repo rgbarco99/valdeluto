@@ -1,0 +1,6 @@
+shots/
+__pycache__/
+*.pyc
+art/exr/
+art/png/
+art/makehuman/

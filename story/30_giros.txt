@@ -1,0 +1,662 @@
+== ev.junta
+@clear
+@bg hall
+@music eladio
+@sfx clock
+> La una y media. El sargento nos ha puesto en fila sin tocar a nadie. Es un don.
+eladio.enfado: Hay un muerto arriba y la carretera está cortada. Uno de ustedes va a dormir en la bodega, con llave. Así los demás dormimos.
+if visto_nota
+lerma.triste: Eladio, por favor. Delante de la chica no. Hay una nota. Lo sabes tan bien como yo.
+eladio.vacio: Una nota no se peina sola.
+else
+lerma.triste: Eladio, por Dios. Ha sido el corazón.
+endif
+celso.miedo: No... Señorita Vera. Usted es de fuera. Usted no lo sabe, y tiene que saberlo. Esos nueve no...
+> Se le corta la voz. Lerma se le acerca, le pone la mano en el hombro y lo sienta con mucho cuidado, como se sienta a un padre.
+lerma.triste: Padre. Está temblando. Dígale a la señorita. *¿Por qué no salieron?*
+celso.vacio: ...No quisieron marcharse. *La gente se agarra a las paredes.*
+> Y el sargento mueve los labios a la vez. Y Reme mira al suelo. Se oye el reloj.
+vera*: Iba a decir otra cosa.
+@set celso_atasco
+tomas.enfado: Mi padre tenía la maleta hecha.
+@set tomas_maleta
+eladio.enfado: ¡Silencio! Esto se aclarará con el juez. Yo ahora necesito un nombre. Fotógrafa: usted mira por oficio. ¿A quién encierro?
+if !coartada
+irene.sonrie: Y a ella tampoco la vio nadie en la última hora, sargento. Se lo digo por si le sirve.
+endif
+@timer 30
+? A Tomás. Volvió empapado. -> jun.tomas
+? A Candela. No es quien dice ser. -> jun.candela
+? A Irene. Es la que hereda. -> jun.irene
+? {knows('subido') || eladio_duda || has('montacargas')} A nadie. La puerta cerrada no significa nada. -> jun.nadie
+? Enciérreme a mí. -> jun.vera
+?… (El silencio decide por ti.) -> jun.silencio
+
+== jun.silencio
+> Abro la boca y no sale nada. El sargento está acostumbrado a los silencios: los rellena él.
+eladio: Pues el buzo.
+-> jun.tomas
+
+== jun.tomas
+@set preso tomas
+@trust tomas -2
+@trust irene -2
+@move tomas bodega
+tomas.vacio: Claro. El que no estaba.
+irene.enfado!: ¡No ha hecho nada!
+> Tomás se deja llevar. En la puerta del sótano se para un segundo, como quien mide la profundidad.
+-> jun.fin
+
+== jun.candela
+@set preso candela
+@trust candela -2
+@trust reme -2
+@move candela bodega
+candela.miedo!: ¡¿Yo?! ¡Pero si yo soy la que friega!
+reme.miedo!: ¡No! ¡A ella no! ¡A ella no la encierran!
+> A Reme se le ha caído la voz de ama de llaves. Debajo había otra. Una que grita.
+eladio.duda: Señora, haga el favor.
+reme.vacio~: Con llave no. *Otra vez con llave no.*
+vera*: Nadie grita así por una compañera de trabajo.
+@set reme_nerviosa
+@set reme_grita
+-> jun.fin
+
+== jun.irene
+@set preso irene
+@trust irene -2
+@trust tomas -1
+@move irene bodega
+irene.sonrie: Fantástico. Siempre he querido conocer la bodega de mi casa.
+> Se quita los pendientes y se los da a Candela, como si fuera a bañarse.
+tomas.enfado: Si le pasa algo, sargento, no va a hacer falta que venga ningún juez.
+-> jun.fin
+
+== jun.nadie
+@set preso nadie
+@trust eladio 1
+vera: A don Anselmo lo subieron muerto por el montacargas. Cualquiera pudo salir de esa biblioteca sin tocar la puerta. Si encierra a uno, se equivocará, y el que lo hizo dormirá de maravilla.
+eladio.duda: ...
+lerma.vacio: Qué observadora.
+eladio: Nadie, entonces. Pero que nadie se quede solo.
+lerma.triste: Bien dicho. Ya está bien de encerrar gente en esta casa.
+> Todos respiran. Candela, no. Candela se ha puesto a contar las puertas.
+vera*: Si lo mató alguien y no hay culpable, ese alguien tendrá que buscarse otro. *Candela tiene miedo de algo muy concreto.*
+-> jun.fin
+
+== jun.vera
+@set preso vera
+@trust eladio 2
+@trust reme 1
+@trust celso 1
+@trust candela 1
+@trust tomas 1
+eladio.duda: ¿Cómo dice?
+vera: A mí no me conoce nadie. Si se equivoca conmigo, no se pelea nadie. Y así se calman.
+reme.triste: Señorita, ahí abajo hace frío.
+> El sargento me mira por primera vez como si yo tuviera una cara.
+-> jun.bodega
+
+== jun.bodega
+@goto bodega 2.4 4.6
+@bg bodega
+@music agua
+@t 15
+> La llave gira por fuera. Es un ruido pequeño. Me lo sé.
+> Pasa el tiempo. Luego el tiempo empieza a mojarme los zapatos.
+@sfx drip
+if k_yo
+vera*: Una puerta cerrada y agua que sube. *Yo ya he estado aquí. Tenía seis años.*
+else
+vera*: No me dan miedo los muertos ni los sargentos. Me da miedo *esto*. Una puerta cerrada y agua que sube. ¿Por qué me acuerdo de algo que no me ha pasado?
+endif
+@cg recuerdo
+@music nana
+mateo~: Tú sube, que yo aguanto la cuerda.
+> Una campana. Mis manos en una soga. Sus manos en mis pies. Arriba, un hombre con una linterna y un dedo de menos.
+vera*: Los sueños no saben a barro.
+@clue recuerdo
+@bg bodega
+> El agua me llega a la cintura cuando lo veo. Un niño con una bufanda roja, sentado en un barril, balanceando las piernas. Señala el desagüe de la pared.
+> Es estrecho. Quepo.
+@sfx splash
+@t 40
+@set mateo_bodega
+@set eladio_respeto
+@goto banos 4.6 2.0
+@bg banos
+> Salgo por los baños, negra de barro. La puerta de la bodega sigue cerrada. Para los demás, sigo dentro.
+@act 2
+@set tomas_libre
+@set irene_libre
+@goal El agua está subiendo. Todos creen que sigues encerrada: aprovéchalo. A las 03:15 pasará algo.
+@tick
+-> fin
+
+== jun.fin
+@t 15
+@act 2
+if preso!='tomas'
+@set tomas_libre
+endif
+if preso!='irene'
+@set irene_libre
+endif
+> Ya se oye el agua. Viene de abajo, por las cañerías. La presa tiene grietas y el lago está entrando en el sótano.
+if trust.eladio<=-1
+eladio.enfado: Y la cámara me la quedo yo. Aquí no se retrata a nadie más.
+@set camara_quitada
+endif
+vera*: El cura iba a decir algo y le han puesto otra frase en la boca. *Nueve no quisieron marcharse*, y uno tenía la maleta hecha. Aquí hay dos muertes distintas y una sola mentira.
+@goal El sótano se inunda. Hasta las 03:15 puedes seguir investigando. ¿Qué pasó de verdad aquella noche de 1949?
+@tick
+-> fin
+
+== ev.crecida
+@clear
+@sfx flood
+@fx ゴゴゴゴ|RRRUUM
+@shake
+@music tension3
+> Las tres y cuarto. Algo se rompe debajo de la casa. El lago entra de golpe en el sótano.
+if preso=='tomas'
+-> cr.tomas
+endif
+if preso=='candela'
+-> cr.candela
+endif
+if preso=='irene'
+-> cr.irene
+endif
+-> cr.nadie
+
+== cr.tomas
+@bg hall
+irene.miedo!: ¡Tomás está abajo! ¡La llave! ¡¿Quién tiene la llave?!
+@timer 16
+? {llave_maestra} Bajar ya. Tengo la llave maestra. -> cr.tomas.yo
+? Correr a por Reme. -> cr.tomas.reme
+? Quitarle la llave al sargento. -> cr.tomas.eladio
+?… (No puedes moverte.) -> cr.tomas.nada
+
+== cr.tomas.yo
+@cg reja_tomas
+> El agua me llega al pecho. Al otro lado de la reja hay una mano. La llave no entra. Entra.
+@sfx key
+-> cr.tomas.salvo
+
+== cr.tomas.reme
+@bg cocina
+vera!: ¡Hay un hombre encerrado y sube el agua!
+> Reme no pregunta nada. Suelta lo que tiene en las manos, y lo que tiene en las manos se rompe.
+@cg reja_tomas
+reme.miedo!: ¡Otra vez no! ¡Otra vez no!
+> Mete el brazo entero en el agua negra, a ciegas, y encuentra la cerradura a la primera. Como si llevase quince años practicando.
+@sfx key
+@trust reme 2
+@set reme_salvo
+-> cr.tomas.salvo
+
+== cr.tomas.eladio
+if trust.eladio>=1 || eladio_doctor || eladio_duda
+eladio.miedo: La llave... La llave la tengo yo...
+> Se queda mirándola. Se le ha puesto cara de otra noche.
+eladio!: ¡Aparte!
+@cg reja_tomas
+> Baja él. Con el capote puesto. Se hunde, sale, se hunde. Cuando vuelve, trae a Tomás agarrado del jersey.
+@trust eladio 2
+@set eladio_salvo
+-> cr.tomas.salvo
+else
+eladio.enfado: De ahí no sale nadie sin orden.
+irene!: ¡Se está ahogando!
+eladio.vacio: Sin orden.
+> Son cuarenta segundos de discusión. Cuarenta segundos es mucho rato.
+-> cr.tomas.nada
+endif
+
+== cr.tomas.salvo
+@set tomas_libre
+@set preso nadie
+@trust tomas 3
+@trust irene 2
+@move tomas salon
+@bg hall
+tomas.triste: Se tarda más de lo que parece. En llenarse. Da tiempo a pensar.
+> Irene lo tapa con el abrigo de piel. El abrigo ya no sirve para nada. No parece importarle.
+-> cr.eladio
+
+== cr.tomas.nada
+@cg reja_tomas
+@music muerte
+> Cuando por fin se abre la puerta, el agua sale primero.
+@cg escafandra
+@kill tomas
+@trust irene -3
+@set irene_rota
+> Tomás Arrieta, veintiocho años, hijo de Fermín, el campanero. Ahogado detrás de una puerta cerrada por fuera un 2 de noviembre.
+if k_encierro
+> *Igual que su padre.*
+endif
+vera*: Yo di su nombre. O me callé. Es lo mismo: ha bastado con una cosa pequeña
+irene.vacio: Díganme que ha sido el corazón. Ande. Díganmelo.
+> Nadie dice nada. Se nos da muy bien.
+-> cr.eladio
+
+== cr.candela
+@bg hall
+candela.miedo!: ¡¡Señorita!! ¡¡Que me llega al cuello!!
+> Reme ya está corriendo. Ha empezado a correr antes del grito.
+@cg reja_candela
+reme!: ¡Hija! ¡Hija, agárrate a mí! ¡Esta vez estoy aquí!
+@timer 14
+? {llave_maestra} Darle la llave a Reme. -> cr.candela.si
+? Tirar de la reja con ella. -> cr.candela.si
+? ¡Sargento! ¡Abra! -> cr.candela.si
+?… (Te quedas mirando. Esto ya lo has soñado.) -> cr.candela.si
+
+== cr.candela.si
+@sfx key
+> La puerta cede. Reme saca a Candela en brazos, y Candela le saca una cabeza.
+@bg hall
+@move candela servicio
+@set preso nadie
+reme.vacio: Suéltenla. No ha sido ella. *He sido yo.*
+eladio.duda: Señora, no diga...
+reme.vacio: Lo ahogué yo, en la bañera de abajo. Lo vestí yo y lo subí yo por el montacargas. Ya la pueden soltar.
+> Es verdad. Se le nota que es verdad. El sargento baja la cabeza, Celso se santigua, y al doctor Lerma se le relajan los hombros, muy poco, como a quien le quitan un abrigo mojado.
+if k_lerma || candela_confiesa
+vera*: Es verdad, y no es toda. *Yo sé quién le dio el nombre.*
+else
+vera*: ¿Y ya está? ¿Así, de golpe? *¿Y de dónde ha sacado ella que fue él?*
+endif
+@set reme_confiesa
+@set reme_cree
+@clue_ded mano
+@trust candela 2
+@trust reme 1
+candela.triste~: Me ha llamado hija. Delante de todos. Ay, Señor, qué he hecho.
+-> cr.eladio
+
+== cr.irene
+@bg hall
+@sfx chop
+@fx バキッ|CHAC
+tomas.enfado!: ¡Aparte de la puerta!
+> Tomás tiene el hacha de la leña. La puerta del sótano ya no tiene cerradura. Detrás se oye a Irene toser.
+eladio.enfado!: ¡Suelte eso o disparo!
+> El sargento ha sacado una pistola tan vieja como él. Le tiembla.
+@timer 9
+? Ponerme en medio. -> cr.irene.medio
+? {!camara_quitada} Disparar el flash. -> cr.irene.flash
+?… (Cierras los ojos.) -> cr.irene.nada
+
+== cr.irene.medio
+if trust.eladio>=0
+> Doy dos pasos. Tengo el cañón a la altura del pecho y la correa roja justo encima.
+eladio.miedo: ...Esa correa.
+> Baja el arma. La mira como si pesara más que antes.
+@set eladio_correa
+@trust eladio 1
+@trust tomas 2
+-> cr.irene.salvo
+else
+@sfx shot
+@fx バンッ|BANG
+> El tiro da en la lámpara. Llueven cristales. Uno me abre la ceja.
+@set vera_herida
+@trust tomas 3
+-> cr.irene.salvo
+endif
+
+== cr.irene.flash
+@flash
+@sfx shot
+@fx バンッ|BANG
+> Blanco. El tiro se va al techo. Cuando el sargento vuelve a ver, Tomás ya está dentro del agua.
+@trust tomas 2
+@trust eladio -1
+-> cr.irene.salvo
+
+== cr.irene.nada
+@sfx shot
+@fx バンッ|BANG
+tomas.vacio: ...Ah.
+> Se mira el costado, sorprendido, como quien descubre una mancha. Aun así baja. Aun así la sube.
+@set tomas_herido
+@set tomas_libre
+@trust tomas -1
+@trust irene 1
+irene.miedo!: ¡Baltasar! ¡Haga algo, sea médico por una vez!
+lerma: Vivirá. Pero que no se mueva.
+-> cr.irene.fin
+
+== cr.irene.salvo
+> Irene sale empapada, con el rímel por la barbilla, y le da una bofetada a Tomás por haber tardado. Luego lo besa.
+@trust irene 2
+-> cr.irene.fin
+
+== cr.irene.fin
+@set irene_libre
+@set preso nadie
+@move irene salon
+@move tomas salon
+-> cr.eladio
+
+== cr.nadie
+@bg hall
+if candela_oculta
+> Nadie grita. Eso es lo raro. El doctor Lerma sale del pasillo de arriba, muy tranquilo, secándose las manos.
+lerma.vacio: Buscaba a la doncella. Para que hiciera café.
+vera: No la he visto.
+> Se mira los zapatos. Yo también. Están *mojados*.
+@set lerma_busca
+@trust candela 2
+@bg cuarto_vera
+candela.miedo~: Ha llamado a la puerta. Muy amable. Tres veces. Muy, muy amable. *Venía a matarme.*
+if candela_confiesa
+candela.triste: Ya se lo dije. Me sé el texto. Por eso venía.
+else
+candela.triste: Me paga él. Tres mil pesetas para ser Blanca, la hija de Reme, y decirle una frase: «Madre, yo vi quién cerraba la puerta. Era don Anselmo». Se lo digo a usted, y si hace falta se lo digo a un juez.
+endif
+@set candela_confiesa
+@set testigo_lerma_c
+@set reme_cree
+@set lerma_guion
+@clue_ded actriz
+@bg hall
+-> cr.eladio
+endif
+if eladio_vigila
+> Un grito en los baños. Cuando llego, el sargento tiene al doctor Lerma agarrado por el cuello del abrigo. Candela está en el suelo, empapada, tosiendo.
+eladio.enfado: Le dije que no lo perdía de vista. Bajaba detrás de ella con una toalla.
+lerma.sonrie: Se había resbalado. Iba a ayudarla.
+candela.miedo!: ¡Me ha empujado! ¡Me ha empujado él!
+@trust eladio 1
+@trust candela 2
+@move candela salon
+if candela_confiesa
+candela.triste: Lo que le conté. El papel. *Se ha acabado la función y yo me sé el texto.*
+else
+candela.triste: Me paga él. Tres mil pesetas para ser Blanca, la hija de Reme, y decirle una frase: «Madre, yo vi quién cerraba la puerta. Era don Anselmo». *Y ahora sobro.*
+endif
+@set lerma_busca
+@set candela_confiesa
+@set testigo_lerma_c
+@set reme_cree
+@set lerma_guion
+@clue_ded actriz
+vera*: Si no le hubiera enseñado el pañuelo al sargento, Candela estaría muerta.
+-> cr.eladio
+endif
+reme.miedo!: ¡¿Dónde está la niña?! ¡¿Alguien ha visto a Candela?!
+@cg cofia
+@music muerte
+> Está en los baños. O lo que queda de los baños. Flota boca abajo la cofia y, detrás, desenrollándose despacio, una *bufanda roja*.
+lerma.triste: Habrá bajado a por sus cosas. Con lo resbaladizo que está. Pobre criatura.
+@kill candela
+@bg hall
+> Reme no llora. Se sienta en el primer escalón y se pone a deshacer un nudo que no existe.
+reme.vacio: Dos veces. *Se me ha ahogado dos veces.*
+if k_actriz
+vera*: Lloraba a una actriz. Y no sabe que lo era.
+else
+vera*: *¿Dos veces?* ¿Cuántas hijas ha tenido esta mujer?
+endif
+> El doctor le pone una manta por encima. Tiene los zapatos mojados.
+@set reme_rota
+@set reme_cree
+@set lerma_busca
+@trust reme -1
+-> cr.eladio
+
+== cr.eladio
+@t 15
+@act 3
+@music eladio
+> El agua cubre ya la planta baja. Subimos lo que podemos al primer piso. Al pasar por el comedor, el sargento se para en la puerta.
+eladio.miedo: ...¿Quién ha encendido las velas?
+@cg mesa10
+@sfx sting
+> Don Anselmo está sentado a la cabecera de la mesa. Con la servilleta puesta y el agua por las rodillas. Delante, los nueve platos.
+@set visto_mesa10
+> Nadie grita. Es peor. El padre Celso dice, bajito: «Qué bien. Ya estamos todos». Y se tapa la boca.
+@bg hall
+eladio.vacio: *La puse yo.* La cadena.
+if k_cadena || has('cadena')
+vera: Ya lo sé, sargento. Lleva su número.
+eladio.triste: Entonces déjeme decirlo.
+else
+vera: ¿Qué cadena?
+endif
+@set sabe_cadena
+if k_encierro
+eladio.triste: La de la iglesia. Quince años sin decir la palabra. *Cadena.*
+else
+eladio.triste: La de la iglesia. Nueve personas dentro y una cadena por fuera. No se agarraron a ninguna pared. *Se agarraron a la puerta.*
+endif
+@set sabe_encierro
+@set peso
+> Tomás está dos escalones más arriba. Se sienta, muy despacio, como si le hubieran dado la noticia a sus piernas antes que a él.
+? ¿Por qué lo hizo? -> cr.eladio2
+? ¿Quién soltó el agua? -> cr.eladio2b
+
+== cr.eladio2
+eladio.triste: Porque me lo pidieron. «Que no salgan hasta mañana, que hay que hablar con ellos.» Un candado. Un ratito. Yo no sabía lo del agua. *Le juro por mi madre que no sabía lo del agua.*
+-> cr.eladio3
+
+== cr.eladio2b
+eladio.miedo: No lo sé. Le juro por mi madre que no lo sé. A mí me dijeron que era hasta mañana. Que había que hablar con ellos.
+-> cr.eladio3
+
+== cr.eladio3
+vera: ¿Hablar de qué? ¿Qué habían hecho?
+eladio.vacio: Nada. Habían *visto*.
+> Mira hacia el comedor. Hacia la cabecera.
+if k_julian
+vera: Habían visto a Julián Roca matar al ingeniero. Y el que está sentado ahí es Julián Roca.
+eladio.vacio: ...Un golpe. En la sacristía. Por el dinero de las casas, que faltaba la mitad. A la semana ya le llamábamos don Anselmo. No crea que costó.
+@set sabe_motivo49
+@set sabe_falta
+@trust eladio 1
+> Irene está arriba del todo. Lo ha oído.
+if irene_sabe || irene_aliada
+irene.triste: Ya lo sabía, Eladio. Pero gracias. Ha tardado usted quince años.
+else
+irene.vacio: ...A pipa. Mi padre olía a pipa.
+@set irene_sabe
+@set irene_aliada
+endif
+else
+vera.duda: ¿Qué habían visto?
+eladio.miedo: Pregúntese quién está sentado en esa silla.
+vera: Don Anselmo.
+eladio.vacio: *Pregúnteselo otra vez.*
+> Y no dice nada más. Irene, desde lo alto de la escalera, se ha dado la vuelta.
+@set eladio_ella
+endif
+if k_orden
+vera: Y el agua la soltó Lerma. Se levantó de la mesa a las once y cinco y llamó a la presa.
+eladio.miedo: ...*¿Baltasar?* A mí me dijo que había sido cosa de Anselmo.
+> Quince años cenando con él. Se le ve repasarlos, plato por plato.
+@set eladio_doctor
+@set lerma_tabaco
+@trust eladio 1
+else
+if sabe_llamada
+vera: Alguien llamó a la presa a las once y cinco.
+eladio.duda: A las once y cinco estábamos cenando. *Todos.* ...Todos, ¿no?
+@set eladio_doctor
+else
+eladio.duda: En la caseta de la presa apuntaban las llamadas. Yo nunca he querido mirarlo.
+endif
+endif
+-> cr.fin
+
+== cr.fin
+@bg pasillo
+eladio: A las cinco, todos en la biblioteca. Y de ahí sale un culpable, aunque sea a voto.
+vera*: Un candado. «Un ratito.» Lo ha dicho así. Y seguro que el que dio la llave dio *solo* una llave, y el que llamó hizo *solo* una llamada. *Nueve personas, y nadie hizo nada.*
+@goal Es la última hora y media. A las 05:00 será la asamblea. Junta pruebas, repasa las preguntas del cuaderno y decide a quién vas a acusar.
+@tick
+-> fin
+
+== buceo.inicio
+@bg embarcadero
+@set buceo
+@t 10
+> El traje huele a caucho y a otro hombre. Tomás me atornilla el casco. A partir de aquí, el mundo es mi respiración.
+tomas: Aire para cinco minutos. Si tiro dos veces de la cuerda, sube. No es una sugerencia.
+if !llave_sacristia
+tomas.duda: La sacristía tiene otra cerradura. Dicen que el cura guarda la llave.
+endif
+@sfx splash
+@cg escafandra
+@music agua
+> Abajo no hay luna.
+@fade
+@goto pueblo 0 1.2
+@air 300
+-> fin
+
+== b.puerta
+@zoom puerta
+> La iglesia. La puerta está cerrada con una *cadena por fuera*, cruzada tres veces, y un candado con un número: *17*.
+if k_encierro
+vera*: Aquí está. No es una historia: pesa, y tiene óxido.
+else
+vera*: Nadie se encierra a sí mismo por fuera.
+endif
+@set sabe_encierro
+@clue cadena
+> El campanario está abierto por arriba. Una soga podrida baja hasta la oscuridad. Quepo.
+@fade
+@goto templo 0 1.0
+-> fin
+
+== b.aranazos
+@zoom aranazos
+> La puerta, por dentro.
+> Hay marcas de herramienta, de hebilla, de llave. Las más bajas son de uñas. Hay una uña.
+vera*: No voy a hacer una foto de esto.
+@set peso
+@clue aranazos
+-> fin
+
+== b.marcas
+@zoom marcas
+> En la pared de la nave, alguien fue haciendo rayas. Una por cada vez que miraba el reloj.
+>> «las 12 · la 1 · la 1 y media · las 2 · las 2 y media»
+> La primera me llega por la rodilla. La última me pasa de la cabeza. Al lado, más grande, en rojo: «*hay niños*».
+vera*: Lo escribieron por si alguien abría. Por si alguien, al abrir, dudaba.
+@set peso
+@set sabe_campana3
+-> fin
+
+== b.lata
+@zoom lata
+> Debajo de un banco hay una lata de galletas, sellada con cera. Dentro, seco, un papel:
+>> «A quien nos encuentre: estamos los nueve. No nos hemos perdido. Hemos dicho los nombres en voz alta para no olvidar a nadie. Los niños están tranquilos. Les hemos dicho que es un juego.»
+vera*: *Les hemos dicho que es un juego.*
+> Me doy cuenta de que estoy conteniendo la respiración. Aquí abajo es una idea malísima.
+@set peso
+@clue lata
+-> fin
+
+== b.pozo
+@zoom pozo
+> El pozo del pueblo. Un pozo debajo de un lago. Alguien tendrá que explicarle algún día a esta gente lo que es la sed.
+-> fin
+
+== b.carro
+@zoom carro
+> Un carro cargado. Colchones, mantas, una cuna.
+vera*: La cuna está atada con doble cuerda, para el viaje. Nadie ata así una cuna si piensa quedarse.
+@set visto_carro
+-> fin
+
+== b.bancos
+@zoom bancos
+> Están sentados. No sé qué esperaba. No esperaba que estuvieran *sentados*, en orden, como en misa.
+> Cuento. Siete grandes. Uno pequeño, con una bufanda roja. Cuento otra vez, porque siempre se cuenta otra vez.
+> *Ocho.*
+if k_yo
+vera*: El hueco del banco, al lado de Mateo, es mío.
+else
+if has('nueve') || has('lata')
+vera*: Nueve platos. Nueve velas. Nueve nombres. Y a la derecha del niño, un hueco.
+else
+vera*: En la mesa hay nueve platos.
+endif
+endif
+@set sabe_superviviente
+@set peso
+@clue cuerpos
+vera*: Hola, Mateo.
+-> fin
+
+== b.soga
+@zoom soga
+> La soga de la campana. El tramo de abajo está pulido por manos grandes. El de arriba, por manos pequeñas.
+> Al pie hay un barril puesto de pie. Alguien se subió encima.
+if has('recuerdo')
+vera*: «Tú sube, que yo aguanto la cuerda.»
+endif
+@set visto_soga
+-> fin
+
+== b.sacristia
+if !llave_sacristia
+@zoom sacristia
+> La sacristía. Cerrada con llave.
+if celso_llave
+vera*: El cura lleva una llave colgada al cuello.
+endif
+-> fin
+endif
+if has('anillo')
+@bg templo
+> La puerta está abierta. Ya no hay nada más que preguntarle.
+-> fin
+endif
+@zoom sacristia
+@sfx key
+> La llave de Celso entra como si fuera ayer.
+@bg templo
+> Dentro hay un hombre solo. No está sentado como los otros. Está tirado en el suelo, con el cráneo hundido. En el bolsillo tiene una pipa. En el dedo, un *anillo*: «A. Q., 1944».
+@clue anillo
+if k_julian
+vera*: Don Anselmo Quiroga, el de verdad. Encantada. Llevo toda la noche con el que le quitó el sitio.
+else
+vera*: *A. Q.* Yo he dejado a un A. Q. sentado en una butaca. ...No puede haber dos.
+endif
+@set sabe_ingeniero
+-> fin
+
+== b.sube
+@fade
+@goto embarcadero 0 3
+@bg embarcadero
+@airoff
+@t 25
+@music tomas
+> Tomás me quita el casco. El aire sabe a todo.
+if has('cuerpos')
+tomas.miedo: ¿Los ha visto?
+vera: Están sentados. Su padre está el primero, al lado de la soga.
+tomas.triste: ...Claro. El campanero.
+if has('lata')
+vera: Dijeron los nombres en voz alta. Para no olvidar a nadie.
+endif
+> Se queda enrollando la cuerda mucho después de que se haya acabado la cuerda.
+@trust tomas 2
+else
+tomas: Otra vez será. El lago no se va a ningún sitio.
+endif
+-> fin
+
+== b.sinaire
+@sfx heart
+@cg negro
+> Dos tirones. No es una sugerencia.
+-> b.sube

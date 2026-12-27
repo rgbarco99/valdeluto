@@ -1,0 +1,1895 @@
+== reme
+@hub reme
+if act==1
+@music reme
+> Friega una olla que ya está limpia. Canturrea con la boca cerrada.
+reme: No se quede en la puerta, que hay corriente.
+endif
+if act==2
+if cafe_finge || cafe_bebido
+reme.miedo: Tiene usted mala cara. ¿Qué le han dado?
+else
+reme.triste: Está subiendo el agua. Yo siempre la oigo antes que los demás.
+endif
+endif
+if act==3
+if reme_confiesa
+reme.vacio: Ya me han encontrado. Siéntese, que está usted helada.
+else
+if !vive('candela')
+> Tiene la cofia de Candela en el regazo. La alisa con la mano una y otra vez.
+reme.vacio: No sé qué hacer con las manos.
+else
+> Está sola con las velas. Reza deprisa, como quien recoge.
+reme: ¿Usted tampoco duerme?
+endif
+endif
+endif
+? {act==1} ¿Dónde estaba usted cuando murió don Anselmo? -> reme.donde
+? {act==1} Esa canción que canta. Yo la conozco. -> reme.nana
+? {act==1} No preguntar nada. Sentarme a mirarla. -> reme.silencio
+? {act>=1 && sabe_mellizos} Hábleme de Mateo y de Blanca. -> reme.hijos
+? {act>=1 && cena_entera && !k_orden} ¿De quién es la silla vacía de esta foto? -> reme.silla
+? {act==2} El agua está entrando en el sótano. -> reme.bodega
+? {act>=2 && vistas_cosas} Las cosas de los platos las guardaba usted. -> reme.cosas
+? {act>=2 && trust.reme>=2 && !llave_maestra} Necesito entrar en sitios cerrados. -> reme.llave
+? {act>=2 && trust.reme>=2 && vive('candela') && !reme_actriz} Quiere usted mucho a Candela. -> reme.candela
+? {act==3 && k_reme && !reme_confiesa && !reme_confesion} Los zapatos de don Anselmo los ató usted. -> reme.zapatos
+? {act==3 && k_yo && !reme_sabe} Tengo que enseñarle la correa de mi cámara. -> reme.reconoce
+? {act==3 && k_actriz && !reme_actriz} Candela no es su hija. -> reme.actriz
+? {act==3 && reme_confiesa && !reme_confesion} ¿Por qué lo hizo? -> reme.porque
+@endhub
+
+== reme.donde
+reme: Sirviendo el café en el salón. Pregunte a quien quiera.
+if hora_irene
+vera*: Yo estaba en el salón. No hubo café.
+@set reme_nerviosa
+else
+vera*: Me lo dice mirando la olla.
+endif
+if reme_ausente
+vera: Volvió del sótano a las once y veinte. Con el pelo mojado.
+reme: Hay goteras.
+@set reme_nerviosa
+endif
+-> reme
+
+== reme.nana
+reme: No creo. Es de aquí.
+> La tarareo. Tres notas más de las que ella ha cantado. Reme suelta la olla.
+@sfx clang
+@fx ガシャン|CLANG
+reme.miedo~: ¿Quién le ha enseñado eso?
+if k_yo
+vera.triste: ...La sé desde siempre.
+else
+vera.duda: No lo sé. La sé desde siempre.
+endif
+> Recoge la olla. Le da la espalda a la olla, a mí y a la cocina entera.
+reme: La cantaría alguna criada.
+@clue nana
+@trust reme 1
+-> reme
+
+== reme.silencio
+> Me siento. Ella friega, seca, cuelga. Le tiemblan los brazos, y no es de fregar.
+> Se ata otra vez el delantal. Dos orejas iguales y una vuelta de más.
+if has('lazo')
+vera*: *El nudo de los zapatos.* No digo nada. Ella tampoco.
+else
+vera*: Me miro los cordones. Nos los atamos igual.
+endif
+@clue nudo
+reme.triste: Es usted la primera que se sienta en esta cocina sin pedir nada.
+@trust reme 1
+-> reme
+
+== reme.hijos
+if k_yo
+> Quiero decírselo. Abro la boca y lo que me sale es una pregunta.
+endif
+reme.sonrie: Eran iguales y no se parecían. Él hablaba por los dos. Ella lo miraba todo, y si le preguntabas se escondía detrás del hermano. La cabra le comió la bufanda y le dio un mordisco, aquí, en la cara. Lloró por la bufanda.
+@set reme_marca
+if act==1
+reme.vacio: Esa noche los dejé en la iglesia con la Justa, que había velatorio, porque yo tenía que servir la cena. Nada más. No hay más.
+@set reme_sopa
+@trust reme 1
+-> reme
+endif
+reme.vacio: Los dejé en la iglesia, con la Justa. Yo tenía que servir la cena. Y desde la cocina oí la campana. Dije: «Está tocando la campana de la iglesia». Y me dijeron: «Son las ánimas, mujer. Siga usted». *Y seguí.*
+vera: ¿Quién se lo dijo?
+reme.vacio: Todos. Lo dijeron todos, uno detrás de otro. Estaban cenando el señor, el doctor, el sargento y el cura.
+> Se queda un rato con el trapo en la mano.
+reme: Serví el segundo. Ternera. A las tres de la mañana paró, y dije: «Mira, ya se han callado las ánimas».
+@set reme_sopa
+@set sabe_tres
+@set sabe_cena
+@set peso
+@trust reme 1
+-> reme
+
+== reme.silla
+> Le pongo la foto delante. Mira su propia cara con la sopera en las manos.
+reme.miedo: Ese retratista. Nos hizo ponernos y se fue corriendo, que tenía el carro cargado.
+vera: Aquí falta alguien.
+reme.vacio: Se había levantado al teléfono. A preguntar por una parturienta, dijo. Volvió frotándose las manos y se acabó el plato.
+vera: ¿Quién?
+reme: *Don Baltasar.* Siempre fue muy bueno con las parturientas.
+> Lo dice y se queda quieta. Quince años contándolo así, y acaba de oírlo.
+@set sabe_silla
+@set sabe_cena
+@trust reme 1
+-> reme
+
+== reme.cosas
+reme.triste: El reloj de Fermín se lo iba a arreglar yo a escondidas, por su santo. El dedal me lo prestó Justa. Las canicas estaban debajo de la cama.
+vera: ¿Y por qué hoy?
+reme.vacio: Porque hoy ya podían sentarse.
+vera*: *Hoy ya podían.* Qué manera de decirlo.
+@set peso
+@set reme_nerviosa
+@trust reme 1
+-> reme
+
+== reme.candela
+reme.sonrie: Es buena chica. Le doy el pan sin corteza.
+vera: ¿Le gusta así?
+reme~: De pequeña le gustaba.
+if k_actriz
+vera*: Le encanta la corteza. Se la come a escondidas. Y no puedo decírselo así.
+else
+vera*: Candela llegó en septiembre. *¿De pequeña, cuándo?*
+endif
+@set reme_cree
+@trust reme 1
+-> reme
+
+== reme.bodega
+if preso=='tomas' || preso=='candela' || preso=='irene'
+reme.miedo: Y hay una persona ahí abajo. Encerrada con llave. Con el agua subiendo.
+> Se ha agarrado al borde de la mesa. Mira la puerta como si detrás hubiera otra puerta.
+@set reme_alerta
+else
+reme.vacio: En la bodega no hay nadie. Lo he mirado tres veces. No hay nadie.
+endif
+-> reme
+
+== reme.llave
+> Saca una llave del manojo. Me la pone en la palma y me cierra los dedos.
+reme.triste: Abre todo lo de esta casa. Que no la vean con ella.
+@set llave_maestra
+@item La llave maestra del balneario.
+-> reme
+
+== reme.zapatos
+> No se sorprende. Cierra el misal.
+reme.vacio: No sé hacerlo de otra manera. Me di cuenta después y pensé: «Por ahí te van a coger, Remedios». Y me dio igual.
+vera: Lo ahogó usted.
+reme.vacio: En la bañera de abajo. Con agua del lago. Quería que fuera *la misma agua*.
+@set reme_confesion
+@clue_ded mano
+? ¿Por qué? -> reme.porque
+? No decir nada. Sentarme a su lado. -> reme.sentarse
+
+== reme.porque
+@set reme_confesion
+@clue_ded mano
+reme.enfado: Porque los cerró él. Con mis hijos dentro. Se levantó de la mesa, cerró, volvió y se comió la ternera que le puse yo.
+if candela_confiesa
+vera: Eso se lo dijo Candela.
+reme.triste: Me lo dijo mi hija. *Mi Blanca volvió*, señorita. En septiembre. «Madre, yo vi quién cerraba la puerta. Era don Anselmo.»
+else
+vera: ¿Quién le dijo que fue él?
+reme.triste: Mi hija. *Mi Blanca volvió*, señorita. En septiembre, con una bufanda roja. Me dijo: «Madre, yo vi quién cerraba la puerta. Era don Anselmo».
+vera: Candela.
+endif
+reme.triste: No lo sabía nadie más que el doctor. Le pedí consejo. Me dijo que a un hombre así no lo iba a juzgar ningún juez. Y que esa noche *le pondría algo en el vaso para que no sufriera*. Vino a avisarme a la cocina cuando ya estaba dormido. Hasta me ayudó con las piernas.
+if candela_confiesa || k_actriz
+vera*: Y su hija es una actriz que cobra tres mil pesetas. No se lo puedo decir así.
+else
+vera*: Le dio un motivo, un vaso y le sujetó las piernas. *Y ella cree que fue un favor.*
+endif
+@set sabe_lerma_vaso
+@set reme_cree
+-> reme.promesa
+
+== reme.sentarse
+> Pasa un rato largo. Las velas bajan un dedo.
+reme.triste: Creí que no se despertaría. Al final abrió los ojos y dijo una cosa: «Espere a las doce, Remedios. Por favor». Creí que pedía tiempo.
+vera*: No pedía tiempo.
+@set reme_doce
+@trust reme 1
+reme.vacio: Luego lo senté a la mesa. Quería que los mirara. Una noche. Yo llevo quince años.
+reme: El doctor me dijo que estaría dormido. Que él se encargaba del vaso. Que era lo justo.
+@set sabe_lerma_vaso
+-> reme.promesa
+
+== reme.promesa
+reme: ¿Me va a denunciar?
+? Todavía no lo sé. -> reme.prom1
+? No. -> reme.prom2
+? Tiene que decirlo usted. Delante de todos. -> reme.prom3
+
+== reme.prom1
+reme.sonrie: Eso es lo más honrado que me han dicho en esta casa.
+@trust reme 1
+-> reme
+
+== reme.prom2
+@set prometi_reme
+reme.triste: No prometa. Las promesas pesan, y usted está muy delgada.
+-> reme
+
+== reme.prom3
+@set reme_hablara
+reme.vacio: Delante de todos... Sí. Que se callen todos y me oigan a mí. Una vez.
+@trust reme 1
+-> reme
+
+== reme.actriz
+> Se lo cuento. Que Candela se llama Montes. Que es actriz. Que le pagaron tres mil pesetas en septiembre para que fuera Blanca.
+if has('recibo')
+> Le doy el recibo. Lo lee despacio, moviendo los labios. Lo lee otra vez.
+endif
+@set reme_actriz
+@music tension2
+reme.vacio: ...Representación.
+reme.miedo: Entonces no vio a nadie cerrar ninguna puerta. Entonces... Y yo bajé a ese hombre y lo...
+> Dobla el papel en dos, en cuatro, en ocho. Cuando ya no se puede doblar más, sigue intentándolo.
+@trust reme -1
+if k_yo && !reme_sabe
+? Enseñarle la correa de mi cámara. -> reme.reconoce
+? Dejarla sola con eso. -> fin
+endif
+-> fin
+
+== reme.reconoce
+@set reme_sabe
+@music nana
+> Me quito la cámara del cuello y le pongo la correa en las manos.
+vera: La hizo mi padre con la lana de una bufanda. La que yo llevaba puesta cuando me encontró.
+> Reme no la mira. La *toca*. Las yemas de los dedos la leen de un lado a otro. Espigas al revés.
+reme.miedo~: Esto lo hice yo.
+> Entonces levanta la mano y me despega la tirita. Muy despacio, para que no me duela. Debajo está la media luna.
+> Se le olvida respirar.
+@cg fotoentera
+vera~: Mateo me empujó por el hueco del campanario. Me dijo: «Tú sube, que yo aguanto la cuerda».
+@bg capilla
+reme.triste: Mateo.
+reme.sonrie: ...La cabra. *Blanca.* La cabra.
+@trust reme 3
+> No nos abrazamos. No sabemos. Nos quedamos cogidas de la correa, una de cada punta, como quien cruza una calle.
+if act==3 && !reme_confesion
+reme.vacio: Hija. He matado a un hombre esta noche. Me dijeron que era él quien cerró la puerta, y yo...
+@set reme_confesion
+@set sabe_lerma_vaso
+@clue_ded mano
+vera: ¿Quién se lo dijo?
+reme.vacio: El doctor me puso el vaso. Tú... Candela me puso el nombre.
+else
+reme.vacio: Te he encontrado la misma noche que he hecho lo que he hecho. Dios lleva mal las cuentas.
+endif
+vera*: Él también iba a decírselo. A las doce.
+@goal Tu madre mató a don Anselmo, pero alguien se lo puso en las manos. Antes de las 05:00 decide qué vas a contar.
+-> fin
+
+== reme:_
+reme: No sé qué es eso. Yo sé de sábanas.
+-> reme
+
+== reme:lazo
+> Le hablo del nudo doble de los zapatos.
+reme.vacio: Así se atan para que no se suelten corriendo.
+> Se calla demasiado tarde.
+@set reme_nerviosa
+-> reme
+
+== reme:nudo
+> Miro su delantal. Ella mira cómo lo miro. Luego me mira los zapatos.
+reme.miedo: ...¿Quién le enseñó a usted a atarse los cordones?
+@set reme_nerviosa
+-> reme
+
+== reme:neg_reme
+> Se mira los brazos en el negativo. Se baja los puños de verdad, los de fuera, y se los abotona.
+reme: Las zarzas. Hay muchas zarzas en el jardín.
+vera*: En el jardín hay cipreses.
+@set reme_nerviosa
+-> reme
+
+== reme:lamina
+> Le doy la hoja. Va pasando el dedo: ella, el doctor, el sargento. Llega al octavo.
+> No pregunta quién es. Me pregunta otra cosa.
+reme.miedo~: ¿Tenía frío?
+@trust reme 2
+-> reme
+
+== reme:foto
+reme.miedo!: ¡Mateo!
+> Me la quita de las manos. Le pasa el pulgar por la cara al niño, como quien limpia chocolate.
+reme.triste: ¿Y la otra mitad? Aquí al lado estaba mi niña.
+> Me toco la tirita sin querer. Ella sigue mirando la foto y no me ve.
+@set reme_foto
+@trust reme 2
+-> reme
+
+== reme:cena
+if cena_entera
+-> reme.silla
+endif
+reme.vacio: Rompieron la foto. Yo recogí mi trozo de la basura. Era la única que me habían hecho en la vida.
+-> reme
+
+== reme:cubos
+reme.vacio: Los cubos son para llevar agua.
+vera: ¿De dónde?
+reme.vacio: De donde la hay.
+@set reme_nerviosa
+-> reme
+
+== reme:reloj
+reme.miedo: ¿Dónde estaba?
+vera*: No ha preguntado *de quién* es.
+@set reme_nerviosa
+-> reme
+
+== reme:labor
+> Se la tiendo. La mira como se mira una puerta que alguien ha dejado abierta.
+reme.triste: Era para Blanca. La primera se la comió la cabra y lloró dos días. Le dije: «Te hago otra igual». Me faltaban cuatro dedos para acabarla.
+@set reme_marca
+@trust reme 1
+-> reme
+
+== reme:nueve
+reme.triste: La lápida del jardín la piqué yo. De noche, para que no me vieran. Los nombres salieron torcidos, pero salieron.
+@trust reme 1
+@set reme_lapida
+-> reme
+
+== reme:correa
+if act==3
+-> reme.reconoce
+endif
+> Le tiendo la cámara. Pero entra el sargento a por agua, y Reme se vuelve hacia el fregadero sin llegar a mirarla.
+vera*: Otro día. A solas.
+-> reme
+
+== reme:cinta
+if act==3
+> Escucha la voz de don Anselmo con las manos en el regazo. Cuando dice «me llegó para uno», se levanta. Cuando dice «hacía retratos», se vuelve a sentar y me mira.
+reme.miedo~: Me dijo «espere a las doce».
+reme.vacio: Me iba a devolver a mi hija. Y yo empujé.
+@set reme_doce
+@set reme_confesion
+@clue_ded mano
+@clue_ded yo
+@trust reme 1
+if !reme_sabe
+-> reme.reconoce
+endif
+-> reme
+endif
+vera*: No. Todavía no. Con la casa llena y el sargento en la puerta, no.
+-> reme
+
+== reme:recibo
+if reme_actriz
+reme.vacio: Ya lo he leído. No me haga leerlo más.
+-> reme
+endif
+if !reme_cree
+reme: ¿Una actriz? Aquí no viene el teatro desde la República.
+-> reme
+endif
+-> reme.actriz
+
+== reme:bufanda
+reme.sonrie: La traía ella puesta. En septiembre. Es la que yo le hice, ¿sabe usted?
+vera*: No lo es. Es de tienda. Pero la mira como se mira una estufa en enero.
+@set reme_cree
+-> reme
+
+== reme:panuelo
+> Lo huele y lo tira al fregadero como si quemara. Luego lo recoge, lo escurre y me lo devuelve.
+reme.miedo: Almendra. Es lo mismo que...
+> Se tapa la boca.
+reme.enfado: No coma ni beba nada que no le ponga yo. ¿Me oye? *Nada.*
+@set reme_nerviosa
+@trust reme 1
+-> reme
+
+== lerma
+@hub lerma
+@music lerma
+if act==1
+if !lerma_admite
+lerma.triste: Pase, Vera. Cierre. Prefiero que me pregunte usted antes que el sargento.
+else
+lerma: Siga preguntando. Alguien tiene que hacerlo bien.
+endif
+endif
+if act>=2
+if lerma_enfrentado
+> No se levanta. Ha cerrado el maletín con llave y ha puesto la mano encima.
+lerma.vacio: Usted y yo ya nos lo hemos dicho todo. No vuelva sin un juez.
+else
+if cafe_finge
+> Se queda quieto a mitad de un gesto. Me hacía dormida para varias horas.
+lerma.vacio: Vera. *Qué pronto se ha despertado.*
+else
+if cafe_bebido
+lerma.sonrie: ¡Ya está en pie! Dormía usted como una niña.
+vera*: Lo sabe él, lo sé yo, y me sonríe.
+else
+if cafe_no
+lerma.triste: No quiere mi café, pero sí mi conversación. Me conformo.
+else
+if act==2
+lerma.sonrie: Siéntese, está agotada. Lleva toda la noche de pie por gente que no conoce. Le he guardado café. Es lo único que funciona en esta casa.
+> Una taza, un platito, dos terrones. Ha pensado hasta en los terrones.
+else
+lerma.vacio: Va a amanecer. Qué pena. De noche todo tiene más arreglo.
+endif
+endif
+endif
+endif
+endif
+endif
+? {act==1 && has('agua')} El corazón no llena los pulmones de agua, doctor. -> lerma.autopsia
+? {act==1 && !has('agua')} ¿De qué ha muerto don Anselmo? -> lerma.causa
+? {act==1} ¿A qué hora murió? -> lerma.hora
+? {act==1} ¿Dónde estaba usted a última hora? -> lerma.quien
+? {act>=1 && k_encierro && !lerma_enfrentado} A los nueve los encerraron. -> lerma.nueve
+? {act>=1 && sabe_llamada && !lerma_enfrentado} Alguien llamó a la presa para que soltaran el agua. -> lerma.orden
+? {act>=1 && has('libreta') && has('escritura') && !lerma_enfrentado} Trescientas doce mil pesetas. -> lerma.dinero
+? {act==2 && !cafe_hecho} Beberme el café. -> lerma.cafe
+? {act==2 && !cafe_hecho} No, gracias. -> lerma.nocafe
+? {act==2 && !cafe_hecho && (has('tonico') || has('cloral') || reme_nerviosa)} Huele a almendra. Fingir que me lo bebo. -> lerma.finge
+? {(cafe_finge || cafe_bebido) && !lerma_enfrentado} Ha intentado dormirme. -> lerma.acusa
+? {act>=2 && has('neg_lerma') && camisa_quemada && !lerma_enfrentado} Lleva usted la camisa de don Anselmo. -> lerma.camisa
+? {act==3 && k_lerma && k_actriz && !lerma_trato} Sé lo que ha hecho. Y sé cómo. -> lerma.careo
+@endhub
+
+== lerma.autopsia
+> Mira la puerta. Baja la voz.
+lerma.triste: No. Tiene razón. Se ha ahogado. Lo he sabido en cuanto le he abierto la boca.
+vera: Ha dicho que era el corazón.
+lerma.triste: Porque su hija estaba delante. Hay una nota, Vera. En la mesita, debajo de la jarra. *Se ha matado él.* A un suicida no lo entierran en sagrado, y a una hija no se le quita eso de la cabeza en la vida. Lo del corazón es una mentira. Es la única que sé decir bien.
+@set lerma_admite
+@trust lerma 1
+if has('tira')
+vera*: Me lo creería. Pero la otra mitad de esa nota estaba en la caldera.
+else
+if k_como
+vera*: Me ha pedido perdón con los ojos. Pero los suicidas no suben muertos en un montacargas.
+else
+vera*: Me ha pedido perdón con los ojos. Y es verdad que tiene sentido. ¿Tiene sentido?
+endif
+endif
+-> lerma
+
+== lerma.causa
+lerma.triste: El corazón. Se lo venía avisando.
+vera*: He retratado a doscientos muertos. Esa cara no está serena. Está *recolocada*.
+-> lerma
+
+== lerma.hora
+lerma: A las doce menos veinte, con la campana. Minuto arriba, minuto abajo.
+@set lerma_hora
+if has('reloj')
+vera: Su reloj se paró a las once menos veinte.
+lerma.vacio~: ¿Lleno de agua? ...Entonces me he equivocado yo. No sería la primera vez que me equivoco de hora en esta casa.
+@inc lerma_sabe
+vera*: Lo admite todo, enseguida, y siempre se queda uno un poco peor por haber preguntado.
+endif
+-> lerma
+
+== lerma.quien
+lerma: Con Eladio, en la puerta. Le hago compañía mientras fuma. Luego bajé a que Irene me tocara algo.
+@set lerma_coartada
+if hora_irene
+vera*: Entró a las once y cuarto. Antes, que lo diga el sargento.
+endif
+lerma.triste: Le voy a pedir un favor. Si encuentra algo que le haga daño a alguien de aquí, dígamelo a mí antes que a Eladio. Eladio solo sabe encerrar.
+-> lerma
+
+== lerma.nueve
+@inc lerma_sabe
+> Se quita las gafas. Sin ellas parece más viejo y más bueno.
+lerma.triste: ¿Quién se lo ha contado? ...Da igual. Sí. Alguien puso una cadena. Yo me enteré al día siguiente, con el lago hecho. ¿Qué habría hecho usted? ¿Contárselo a Reme?
+vera: Sí.
+lerma.triste: Tiene veintiún años. Es la respuesta correcta.
+vera*: «Alguien.» No dice quién, y me deja que piense en quién llevaba cadenas.
+-> lerma
+
+== lerma.orden
+@inc lerma_sabe
+@set lerma_peligro
+if k_orden
+vera: A las once y cinco se levantó usted de la mesa.
+lerma.vacio: ¿Me levanté? ...Qué memoria tiene la gente. A mí se me había olvidado.
+@trust lerma -2
+else
+lerma.vacio~: ¿En el libro de la presa? Creía que se lo habían llevado. ¿Y qué pone?
+vera: Que la voz no era la del ingeniero.
+lerma: Hay muchas voces en un pueblo, querida amiga. Que yo sepa, teléfonos había tres.
+if has('parte')
+vera*: *Querida amiga.* En el libro ponía «querido amigo».
+@set querido
+endif
+endif
+-> lerma
+
+== lerma.dinero
+@inc lerma_sabe
+@set lerma_peligro
+@trust lerma -2
+@set sabe_dinero
+vera: Están en una libreta, a nombre de «el otro». Y están en esa pared, a nombre de usted.
+> Se vuelve a mirar el marco. Tarda.
+lerma.sonrie: Qué vanidad la mía, enmarcarlo. ¿Sabe lo que habría hecho aquella gente con ese dinero? Vino y santos. Yo hice un consultorio. He curado a muchos niños en esa calle.
+vera: ¿Cuántos?
+lerma.vacio: Más de dos, desde luego.
+-> lerma
+
+== lerma.cafe
+@set cafe_bebido
+@set cafe_hecho
+@t 45
+> Está bueno. Amargo. Tiene un fondo de almendra.
+if has('tonico')
+vera*: Almendra. *El vaso de don Anselmo.* Seré idiota.
+else
+vera*: Almendra. ¿Dónde he olido yo...?
+endif
+lerma.sonrie~: Descanse, Vera. Ha visto usted demasiado para una sola noche.
+@music none
+@cg negro
+@sfx heart
+if lerma_sabe>=4
+-> fin.silla
+endif
+@cg recuerdo
+@music nana
+> Agua. Una cuerda. Una campana que pesa más que yo. Alguien me empuja los pies desde abajo.
+mateo~: Tú sube, que yo aguanto la cuerda.
+> Hay un hombre arriba con una linterna. Le falta un trozo de dedo. Me coge a mí. Solo a mí.
+@clue recuerdo
+@cg negro
+@clear
+@goto cuarto_vera 0.4 3.2
+@bg cuarto_vera
+> Me despierto en mi cama. Vestida. Con los zapatos puestos y mi maleta revuelta.
+if has('foto') && !foto_entera
+@unclue foto
+> La media fotografía ya no está.
+endif
+vera*: *El hombre más amable de esta casa me ha drogado y me ha registrado.*
+@set lerma_amable
+-> fin
+
+== lerma.nocafe
+@set cafe_no
+@set cafe_hecho
+vera: Me quita el sueño.
+lerma: Como quiera. Una taza menos que fregar.
+> Lo tira por el fregadero. Se queda mirando cómo baja, hasta el final, como si le costase despedirse.
+-> lerma
+
+== lerma.finge
+@set cafe_finge
+@set cafe_hecho
+> Me mojo los labios. Mientras miro el esqueleto, dejo caer el café en el pañuelo.
+@clue panuelo
+vera*: Será una tontería. Seguro que es una tontería.
+lerma.sonrie: ¿Mejor?
+vera: Me pesan los ojos...
+> Los cierro y dejo caer la cabeza. Le oigo levantarse. Me coloca una manta. *Me registra la bolsa.* Y le oigo decir, muy bajito, muy cerca, con la misma voz con la que pidió el caldo:
+lerma.vacio~: Una más. Qué más da una más.
+@sfx heart
+@set lerma_unamas
+@t 10
+> Sale al pasillo a ver si viene alguien. Tengo unos segundos.
+? Abrir su maletín. -> lerma.finge.maletin
+? Esperarlo de pie. -> lerma.finge.pie
+? Irme antes de que vuelva. -> lerma.finge.huir
+
+== lerma.finge.maletin
+@zoom maletin
+> Un frasco de *cloral*, para dormir. La etiqueta es de anteayer. Faltan dos tercios.
+@clue cloral
+vera*: ¿Cuánto lleva mi pañuelo? ¿Y cuánto llevaba aquel vaso?
+-> lerma.finge.huir
+
+== lerma.finge.huir
+@goto pasillo 3.2 3.0
+@bg pasillo
+> Salgo al pasillo con el corazón en la garganta. Oigo su voz detrás, muy amable: «¿Vera? ¿Dónde está, querida?».
+vera*: Me ha puesto una manta. *Primero la manta.* No puedo quedarme sola con él. Alguien tiene que oler este pañuelo.
+@goal El doctor ha intentado dormirte. Enséñale el pañuelo a alguien de confianza.
+-> fin
+
+== lerma.finge.pie
+> Cuando vuelve me encuentra de pie, con la cámara en la mano.
+@flash
+lerma.miedo: ...
+-> lerma.acusa
+
+== lerma.acusa
+if cafe_finge
+vera: Su café ha acabado en mi pañuelo. Huele igual que el vaso de don Anselmo.
+else
+vera: Llevaba algo ese café.
+endif
+@set lerma_enfrentado
+@trust lerma -3
+@music tension3
+> Deja de sonreír. Es la primera vez en toda la noche, y se le queda cara de nadie.
+lerma.vacio: Es usted una chiquilla que llegó con una carta que nadie más ha visto. El sargento está buscando a quién encerrar. Imagínese que el médico de la casa le dice que está usted *desequilibrada*. Yo no quiero decirlo. Me daría muchísima pena.
+? Se lo voy a contar al sargento. -> lerma.acusa.si
+? ¿Le dio pena la otra vez? -> lerma.acusa.49
+
+== lerma.acusa.si
+lerma.sonrie: Cuénteselo. Lleva quince años creyéndome a mí.
+@goal El doctor ha intentado dormirte y te ha amenazado. Busca a alguien que te crea.
+-> fin
+
+== lerma.acusa.49
+lerma.enfado: ...Salga de mi consulta.
+vera*: No sabía lo que preguntaba. *Él sí ha sabido lo que contestaba.*
+@goal El doctor ha intentado dormirte y te ha amenazado. Busca a alguien que te crea.
+-> fin
+
+== lerma.camisa
+lerma.vacio: Me la prestó.
+vera: ¿Antes o después de morirse?
+> Se cierra la chaqueta. Botón a botón.
+lerma.sonrie: Se me mojó la mía. Le hice compañía a un amigo, y se me mojó.
+@inc lerma_sabe
+@set lerma_mojado
+@trust lerma -1
+-> lerma
+
+== lerma.careo
+@music tension3
+vera: Usted durmió a don Anselmo con el tónico. Le pagó a una actriz para que Reme creyera que era su hija. Y le escribió la frase. *Usted fabricó un asesinato y dejó que lo hiciera otra.*
+lerma.vacio: Siéntese.
+lerma: No la voy a insultar negándolo. Es usted la única persona interesante que ha venido a esta casa en quince años.
+? ¿Por qué? -> lerma.careo.por
+? Usó a una madre. -> lerma.careo2
+
+== lerma.careo.por
+lerma.vacio: Porque Julián quería dormir tranquilo. Fíjese qué capricho. Él contaba lo del 49, él descansaba, y a mí *me descansaban veinte años* en Ocaña.
+lerma.sonrie: Se lo expliqué con mucha calma. No atendió a razones. Y yo no iba a mancharme las manos a mi edad.
+@set sabe_motivo_lerma
+-> lerma.careo2
+
+== lerma.careo2
+lerma.sonrie: Yo no he tocado a nadie. Ni hoy ni entonces. Entonces hice una llamada. Hoy he preparado un vaso. Nadie va a la cárcel por una llamada y un vaso.
+@set sabe_orden
+lerma.vacio: Además, *si caigo yo, cae Remedios*. Y a su edad, en la cárcel, no se dura.
+if k_yo
+lerma.sonrie~: Se le parece mucho, por cierto. En la barbilla. Sería una pena quedarse huérfana dos veces.
+endif
+@set lerma_trato
+? Trato hecho. No diré nada de usted. -> lerma.trato.si
+? No. -> lerma.trato.no
+? {!k_yo} ¿Y por qué iba a importarme a mí Remedios? -> lerma.trato.que
+
+== lerma.trato.si
+@set trato
+lerma: Sensata. Como su padre, el de las fotos. A él tampoco le costó mucho callarse.
+-> fin
+
+== lerma.trato.no
+@set trato_no
+@set lerma_enfrentado
+lerma.enfado: Entonces nos veremos en la biblioteca, delante de todos. Traiga pruebas, Vera. La van a necesitar más a usted que a mí.
+-> fin
+
+== lerma.trato.que
+lerma: ...No lo sabe.
+lerma.sonrie: *No lo sabe.* Dios mío, qué delicia. Vaya, vaya a hacer su fotografía. Y quítese un rato esa tirita.
+@set lerma_rie
+@set lerma_enfrentado
+-> fin
+
+== lerma:_
+lerma: Interesante. Guárdelo bien. O mejor, déjemelo y se lo guardo yo, que aquí las cosas se pierden.
+@inc lerma_sabe
+-> lerma
+
+== lerma:nota
+lerma.triste: Sí. Es eso. Quémela, Vera. O démela y la quemo yo.
+if has('tira')
+vera: Está cortada. El resto estaba en la caldera.
+lerma.vacio~: ¿Cortada? ...Entonces no entiendo nada.
+vera*: Lo ha dicho muy bien. Casi demasiado bien.
+@inc lerma_sabe
+endif
+@inc lerma_sabe
+-> lerma
+
+== lerma:lazo
+lerma.triste: Lo calzaron. Entonces... entonces a lo mejor no estaba solo. Pobre mujer. ¿Usted sabe de quién es ese nudo?
+if has('nudo')
+vera*: Yo no he dicho «mujer».
+@set lerma_mujer
+endif
+@inc lerma_sabe
+-> lerma
+
+== lerma:montacargas
+lerma: ¿Detrás de la estantería? Quince inviernos leyendo en esa butaca y no lo sabía.
+if oido_montacargas
+vera*: El cura lo oye desde la capilla. Él no lo sabía.
+endif
+@inc lerma_sabe
+-> lerma
+
+== lerma:tonico
+lerma: Mi tónico, sí. Lleva almendra amarga, para el sabor. Candela lo dejó diez minutos en el pasillo, como siempre. Cualquiera pasa por un pasillo.
+@inc lerma_sabe
+-> lerma
+
+== lerma:reloj
+-> lerma.hora
+
+== lerma:recetario
+lerma.triste: Mis niños. Ninguno duerme. ¿Quiere que le ponga una línea a usted?
+-> lerma
+
+== lerma:foto
+lerma: ¿Dónde estaba esto?
+> Mira al niño. Mira el sitio donde falta la niña. Luego me mira a mí. La tirita. Otra vez la foto.
+lerma.sonrie: Qué monos.
+@inc lerma_sabe
+@set lerma_sabe_vera
+-> lerma
+
+== lerma:cena
+if cena_entera
+lerma.triste: Mírelos. Qué jóvenes.
+vera: Usted no sale.
+lerma.sonrie: Yo nunca salgo en las fotos.
+@inc lerma_sabe
+-> lerma
+endif
+lerma.vacio~: Esa foto estaba rota. ¿Quién guarda una foto rota?
+@inc lerma_sabe
+-> lerma
+
+== lerma:libreta
+if has('escritura')
+-> lerma.dinero
+endif
+lerma: La junta. La presidía yo, y firmaba lo que me ponían delante. Las cuentas las llevaba el capataz. Era un hombre muy listo con las cuentas.
+@set sabe_junta
+@inc lerma_sabe
+-> lerma
+
+== lerma:escritura
+if has('libreta')
+-> lerma.dinero
+endif
+lerma.sonrie: Una herencia. De una tía de Lugo.
+@inc lerma_sabe
+-> lerma
+
+== lerma:neg_lerma
+if camisa_quemada
+-> lerma.camisa
+endif
+lerma.sonrie: Salgo favorecido. ...¿Eso? Me la prestó Anselmo. Me tiré el vino encima, qué torpe.
+vera*: En la cena no se ha tirado el vino nadie.
+@inc lerma_sabe
+-> lerma
+
+== lerma:recibo
+lerma.vacio: Caridad. Una chica sin trabajo.
+if k_actriz
+vera: Una de madres e hijas. Con una sola frase.
+lerma.enfado: ...La chica habla demasiado para el papel que tenía.
+else
+vera: ¿Qué obra era?
+lerma.enfado: Una de madres.
+endif
+@inc lerma_sabe
+@set lerma_peligro
+@trust lerma -2
+-> lerma
+
+== lerma:cloral
+lerma.vacio~: ¿Dos tercios? Ese frasco es nuevo. ...Cualquiera puede abrir mi maletín, Vera. Usted acaba de hacerlo.
+@inc lerma_sabe
+-> lerma
+
+== lerma:panuelo
+-> lerma.acusa
+
+== lerma:anonimo
+lerma.triste: «Falta una niña.» Pobre Anselmo. Me los enseñó. Le dije que los tirara.
+@inc lerma_sabe
+-> lerma
+
+== lerma:parte
+-> lerma.orden
+
+== eladio
+@hub eladio
+@music eladio
+if act==1
+if !coartada && !eladio_sola
+eladio.enfado: Usted. Todos estaban con alguien a última hora menos usted y el buzo. Empiece a hablar.
+vera: Estaba dando un paseo.
+eladio: Eso es lo que dicen todos los culpables. Y todos los que pasean.
+@set eladio_sola
+@trust eladio -1
+else
+eladio: Rápido, que estoy de servicio.
+endif
+endif
+if act==2
+if preso=='vera'
+eladio.duda: Usted está encerrada en la bodega.
+vera: Sí.
+eladio: ...Bien. Que no la vea nadie.
+else
+if eladio_vigila
+eladio: Tengo al doctor vigilado. No sale de la consulta sin que yo lo sepa.
+else
+eladio.duda: No me gusta el ruido que hace el agua. ¿Qué quiere?
+endif
+endif
+endif
+if act==3
+if muertos>0
+eladio.vacio: Otro muerto. Y yo sentado en la escalera.
+else
+eladio.triste: Pregunte. Ya qué más da.
+endif
+endif
+? {act==1} ¿A quién piensa encerrar? -> eladio.quien
+? {act==1} ¿Dónde estaba cada uno cuando murió? -> eladio.buzo
+? {act==1 && has('neg_eladio')} En su llavero falta la 17. -> eladio.llave17
+? {act>=1 && act<3 && carta_quemada} «Tú el primero, que fuiste el del candado.» -> eladio.carta
+? {act==2 && sin_cuerpo} El muerto no está en la biblioteca. -> eladio.cuerpo
+? {act==2 && camara_quitada} Devuélvame la cámara. -> eladio.camara
+? {act==2 && (cafe_finge || cafe_bebido) && !eladio_vigila && !eladio_aviso} El doctor ha intentado drogarme. -> eladio.droga
+? {act==3 && !eladio_confiesa} ¿Por qué no abrió la puerta? -> eladio.cadena
+? {act==3 && k_encierro && !k_julian} ¿Quién era el hombre de la butaca? -> eladio.quien_es
+? {act==3 && !lerma_tabaco} El doctor dice que estuvo con usted toda la hora. -> eladio.coartada
+@endhub
+
+== eladio.quien
+eladio: Al que menos falta haga. Así funciona: uno abajo y los demás se tranquilizan.
+vera.duda: ¿Aunque sea inocente?
+eladio.duda: Usted no ha hecho muchas guardias, ¿verdad?
+-> eladio
+
+== eladio.buzo
+eladio: Con la campana, a las doce menos veinte: Irene y el doctor, en el salón. El cura, en la capilla. Reme y la chica, en la cocina. Yo, haciendo la ronda. El buzo, fuera, y volvió chorreando.
+@set eladio_buzo
+vera: ¿Y una hora antes?
+eladio: ¿Una hora antes de qué? ...Yo, fumando en la puerta. Con Baltasar.
+@set eladio_dice
+if hora_candela
+vera*: A mí me consta que a las once pasadas entró en la cocina y se lavó las manos. Dos veces.
+endif
+vera*: Todos tienen coartada *para la campana*. Si es que murió con la campana.
+-> eladio
+
+== eladio.llave17
+> Se lleva la mano al cinturón, donde ya no lleva nada.
+eladio.miedo: Usted qué va a saber de llaves.
+vera: Nada. Por eso pregunto.
+eladio.vacio: Se me cayó al agua.
+@set eladio_doctor
+@trust eladio 1
+-> eladio
+
+== eladio.cuerpo
+eladio.enfado: ¿Cómo que no está? Los muertos están donde los dejas. Es lo único bueno que tienen.
+> Sube. Baja. Está blanco.
+eladio.miedo: La alfombra está mojada hasta la estantería. ...¿Quién ha tocado eso?
+if lift
+@set eladio_duda
+@trust eladio 1
+eladio.duda: Si cabe un muerto para irse, cabe un muerto para venir.
+endif
+-> eladio
+
+== eladio.camara
+if trust.eladio>=0
+eladio: Tenga. Y a mí no me apunte.
+@unset camara_quitada
+else
+eladio.enfado: Cuando amanezca.
+endif
+-> eladio
+
+== eladio.carta
+eladio.miedo: ...
+eladio.enfado: Eso no es mío.
+vera: Estaba en la chimenea del salón. Le quemaba los dedos y la sacó.
+eladio.vacio: Todos los octubres me llega una igual. No la firma nadie. No hace falta. Somos cuatro.
+@set eladio_doctor
+@set sabe_cuatro
+@trust eladio 1
+-> eladio
+
+== eladio.coartada
+> Saca un cigarrillo. Lo mira. No lo enciende.
+eladio.vacio: Me pidió que dijera eso. «Para no asustar a Irene», me dijo. Estuvo conmigo hasta las diez y media. Luego se fue a por tabaco.
+vera: El doctor no fuma.
+eladio.triste: No. ...No fuma.
+@set lerma_tabaco
+@trust eladio 1
+-> eladio
+
+== eladio.quien_es
+> Mira hacia arriba, hacia la escalera. Irene está sentada en el último peldaño, con los pies juntos.
+eladio.vacio: Esa pregunta no es para mí. *Es para ella.*
+@set eladio_ella
+-> eladio
+
+== eladio.droga
+if has('panuelo')
+-> eladio:panuelo
+endif
+eladio.duda: ¿Tiene pruebas?
+vera: Me he despertado en mi cama con los zapatos puestos.
+eladio: Eso no es una prueba, es una mala noche. ...No beba nada más. Y no se quede a solas con él.
+@set eladio_aviso
+@trust eladio 1
+-> eladio
+
+== eladio:panuelo
+@t 4
+> Se lo lleva a la nariz y aparta la cara.
+eladio.enfado: Cloral. En el cuartel lo usábamos con los caballos. ¿De dónde ha salido esto?
+vera: Del café del doctor. Cree que me lo bebí. El vaso de don Anselmo huele igual.
+> Se queda callado. Se le ve echar cuentas de quince años.
+eladio.vacio: Me dijo que había sido el corazón. Y yo lo apunté. *Yo siempre lo apunto.*
+eladio: Se acabó. No voy a perderlo de vista.
+@set eladio_vigila
+@set eladio_duda
+@trust eladio 2
+-> eladio
+
+== eladio.cadena
+> Se quita el tricornio. Sin él parece un señor cualquiera en la cola de un banco.
+eladio.triste: Me dijeron: «Que no salgan hasta mañana, que hay que hablar con ellos». Yo puse un candado. Solo un candado. *Del agua no me dijo nadie nada.*
+eladio.triste: Oí la campana desde la mesa. Me levanté. Y alguien me dijo: «Siéntese, Eladio, que se le enfría». *Y me senté.* Hasta las tres.
+vera: ¿Quién?
+eladio.vacio: ¿Qué más da? Podía haberlo dicho cualquiera. Yo me senté.
+@set eladio_confiesa
+@set sabe_tres
+@set sabe_cadena
+@set peso
+@trust eladio 2
+? Póngase de pie esta noche. Delante de todos. -> eladio.pie
+? No tiene perdón. -> eladio.no
+
+== eladio.pie
+@set eladio_aliado
+eladio: ...A sus órdenes.
+vera*: No se lo dice a una fotógrafa. No sé a quién se lo dice.
+-> fin
+
+== eladio.no
+eladio.vacio: Ya lo sé. Por eso no lo pido.
+-> fin
+
+== eladio:_
+eladio.duda: Eso no es una prueba. Eso es una cosa.
+-> eladio
+
+== eladio:lazo
+eladio.duda: Le ataron los zapatos... Entonces no se vistió él. Lo vistieron *después*.
+@trust eladio 1
+@set eladio_duda
+-> eladio
+
+== eladio:agua
+eladio.duda: Ahogado. Pero la alfombra está seca.
+eladio: El doctor me ha dicho que el corazón.
+vera: ¿Y usted qué ve?
+eladio.vacio: ...Agua.
+@set eladio_duda
+@trust eladio 1
+-> eladio
+
+== eladio:nota
+eladio: Una despedida. Pues ya está. Caso cerrado y a dormir.
+if has('tira')
+vera: Le falta la mitad. La mitad estaba en la caldera.
+eladio.duda: ...Me cago en la mar.
+@set eladio_duda
+@trust eladio 1
+endif
+-> eladio
+
+== eladio:tira
+eladio.miedo: «Quién hizo la llamada.» ...Eso no lo sabíamos todos. *Eso yo no lo sabía.*
+@set eladio_llamada
+@trust eladio 1
+-> eladio
+
+== eladio:montacargas
+eladio.duda: Entonces la puerta cerrada no vale para nada. Pudo ser cualquiera.
+eladio: No está mal, fotógrafa. No está mal.
+@trust eladio 1
+@set eladio_duda
+-> eladio
+
+== eladio:reloj
+eladio: Las 22:41. ...A esa hora yo estaba en la puerta. Con Baltasar.
+> Lo dice otra vez, más bajo, como quien prueba un puente con el pie.
+eladio.duda: Con Baltasar.
+if act>=2
+-> eladio.coartada
+endif
+@set eladio_duda
+-> eladio
+
+== eladio:cadena
+eladio.miedo!: ¡¿De dónde ha sacado eso?!
+> Lee el número grabado en el candado. *17*.
+if act<3
+eladio.vacio: Aquí no. Aquí no me haga hablar.
+@set sabe_cadena
+@set eladio_doctor
+@trust eladio 1
+-> eladio
+endif
+-> eladio.cadena
+
+== eladio:neg_eladio
+if act==3
+-> eladio.cadena
+endif
+-> eladio.llave17
+
+== eladio:cena
+eladio.vacio: Tire eso.
+if cena_entera
+eladio.triste: ...Mire dónde tengo el cuchillo. La campana ya sonaba. Mire dónde tengo el cuchillo.
+@set peso
+@trust eladio 1
+endif
+-> eladio
+
+== eladio:parte
+eladio.miedo: Las once y cinco. A mí me dijeron que la orden la había dado el ingeniero.
+eladio.enfado: Pero el ingeniero a esa hora...
+> No termina la frase. Se ha dado cuenta de que la estaba diciendo en voz alta.
+@trust eladio 1
+@set eladio_doctor
+@set sabe_motivo49a
+-> eladio
+
+== eladio:nueve
+eladio.triste: Guárdeselo.
+> No mira los nombres. Se los sabe.
+-> eladio
+
+== eladio:tonico
+> Lo huele con cara de no querer olerlo.
+eladio.duda: Huele a botiquín. Lo hizo Baltasar, lo subió la chica y se lo dio la hija. Elija usted.
+-> eladio
+
+== eladio:cloral
+eladio.enfado: Cloral. Dos tercios. Con eso duermes a un caballo.
+@set eladio_duda
+@set eladio_vigila
+@trust eladio 1
+eladio: Yo tomo quince gotas de eso. *Quince.* No lo voy a perder de vista.
+-> eladio
+
+== eladio:firmas
+eladio.miedo: ...Eso es viejo. Eso es de antes de que usted naciera.
+vera: Nací en el 43.
+eladio.vacio: Entonces es de un poco después.
+@set eladio_doctor
+-> eladio
+
+== celso
+@hub celso
+@music celso
+if act==1
+celso: ¿Vera? Sí. Las botas. Siéntese.
+endif
+if act==2
+celso.miedo: Suena el agua en los tubos. ¿Verdad que suena? Dígame que no soy yo.
+endif
+if act==3
+if muertos>0
+celso.triste: Me han dicho que hay otro muerto. No me han dicho que lo sienten.
+else
+celso.triste: Han subido las sillas de los nueve. No sé quién. Yo no he oído pasos.
+endif
+endif
+? {act==1} ¿Qué les iba a decir don Anselmo? -> celso.confeso
+? {act>=1 && la_oimos && !k_encierro} «La oímos.» Lo rayó usted en el confesionario. -> celso.oimos
+? {act>=1 && libro_cena} «Que Dios perdone a los que cenábamos.» -> celso.cenabamos
+? {act>=1 && celso_llave && !llave_sacristia} Eso que lleva al cuello. -> celso.llave
+? {act>=2 && !celso_cuenta} En el vestíbulo iba a decir algo y se calló. -> celso.encerrados
+? {act>=1 && oido_montacargas && !celso_vio} El montacargas que sonó a las once. -> celso.lift
+? {act>=1 && has('neg_celso') && !celso_ve} Usted no está ciego. -> celso.ojos
+? {act>=1 && celso_ve && !celso_vio} ¿Qué vio pasar por la puerta a las once? -> celso.vio
+? {act>=2 && sabe_llamada && !k_orden && trust.celso>=2} ¿Quién llamó a la presa? -> celso.llamada
+? {act==3} ¿Lo contará todo esta noche? -> celso.contara
+@endhub
+
+== celso.confeso
+celso.triste: Lo que me dijo en confesión no se lo puedo decir. Pero le diré lo que me dijo en el pasillo: «Padre, ¿usted cree que se puede *devolver un nombre*?».
+vera.duda: ¿Un nombre?
+celso.miedo: Eso le dije yo: ¿un nombre? Y él me dijo: «Dos, si me da tiempo».
+@set celso_nombre
+-> celso
+
+== celso.oimos
+celso.miedo: Con la uña, sí. Se supone que el que se confiesa es el de enfrente.
+celso.vacio: La campana. Estábamos cenando y tocaba la campana. No a misa, no a fuego. La tocaban *mal*, muy deprisa, para que alguien fuera a abrir. Hasta las tres. *A las tres paró.* Alguien contó un chiste. Yo me reí. *Me reí*, hija.
+vera: ¿A abrir qué?
+> Se da cuenta de lo que acaba de decir. Se levanta y se pone a encender velas que ya están encendidas.
+@set celso_cuenta
+@set sabe_encierro
+@set sabe_tres
+@set sabe_cena
+@set peso
+@trust celso 1
+-> celso
+
+== celso.cenabamos
+celso.triste: No se pide perdón por cenar. Ya lo sé. Es lo que pone, ¿no? Es lo único que supe poner.
+vera: ¿Quiénes cenaban?
+celso: Éramos cuatro. Siempre hemos sido cuatro.
+@set sabe_cuatro
+@set sabe_cena
+-> celso
+
+== celso.llave
+if trust.celso>=1
+> Se la saca de la sotana. Es una llave de hierro, pulida de tanto apretarla.
+celso.triste: La otra, la grande, la di. Me la pidieron por favor. Esta es la de *la sacristía*, y nadie me la ha pedido nunca. Qué raro, ¿no? Que nadie me la haya pedido nunca.
+celso: Llévesela. A mí me pesa.
+@set llave_sacristia
+@set sabe_llavecelso
+@item La llave de la sacristía de la iglesia hundida.
+else
+celso.miedo: Es mía. Es lo único que es mío.
+endif
+-> celso
+
+== celso.encerrados
+if k_encierro
+celso.miedo: Que estaban dentro. Que yo di la llave. «Que no salgan todavía, padre, que hay que hablar con ellos.» *Todavía.* Llevo quince años con esa palabra.
+@set sabe_llavecelso
+@set celso_cuenta
+@trust celso 1
+else
+celso.miedo: Iba a decir que no quisieron marcharse. Y no me ha salido.
+vera: Le ha salido miles de veces.
+celso.triste: Pues hoy no me ha salido. Será la edad.
+@set celso_atasco
+@trust celso 1
+endif
+-> celso
+
+== celso.lift
+celso: Subió despacio, con mucho peso. Y al rato bajó deprisa.
+vera: ¿Oyó a alguien?
+celso.vacio: Dos respiraciones. Una rezaba.
+@set celso_mujer
+@set celso_dos
+-> celso
+
+== celso.ojos
+> Se queda muy quieto. Luego, por primera vez en toda la noche, me mira. Tiene los ojos grises.
+celso.vacio: Bultos. Luces. Lo bastante para no tropezar. Me quedé ciego de verdad tres días. Al cuarto me volvió la vista y me dio vergüenza.
+celso.miedo: A un ciego nadie le pregunta qué ha visto. ¿Usted sabe el descanso que es eso?
+@set celso_ve
+@trust celso 1
+-> celso
+
+== celso.vio
+celso.triste: Alguien con una manta por la cabeza. Y detrás, un hombre en mangas de camisa. Una camisa muy blanca. *Empapada.* Le sujetaba la puerta, muy atento, como en un baile.
+if k_lerma
+vera: Era Lerma.
+else
+vera: ¿Quién era?
+endif
+celso.vacio: Un bulto, hija. Le he dicho que veo bultos.
+> Pero aprieta la llave. Y no me vuelve a mirar.
+@set celso_vio
+@set celso_dos
+@trust celso 1
+-> celso
+
+== celso.llamada
+celso.miedo: Yo estaba al lado, sujetándole el abrigo. Habló con voz de otro. Dijo: «Cierren ya, que no queda nadie». Colgó y me dio las gracias por el abrigo.
+if k_orden
+vera: Lerma.
+else
+vera: ¿Quién, padre?
+endif
+celso.vacio: *Baltasar.* Siempre me da las gracias.
+@set sabe_orden
+@set testigo_lerma
+@set celso_cuenta
+@trust celso 1
+-> celso
+
+== celso.contara
+if trust.celso>=2
+celso.sonrie: Ya me acuerdo de cómo empieza. Empieza: «Yo, Celso».
+@set celso_aliado
+else
+celso.triste: Pregúntemelo cuando haya gente. Si me levanto, me levanto.
+endif
+-> celso
+
+== celso:_
+celso: Descríbamelo... No, no me dice nada. Lo siento.
+-> celso
+
+== celso:nueve
+> Le leo los nombres. Los repite conmigo, medio tono más bajo.
+celso.triste: En ese orden estaban sentados. Me lo sé porque los conté antes de irme.
+vera: ¿Antes de irse de dónde?
+> No contesta. Se le ha acabado la vela.
+@trust celso 1
+@set celso_conto
+-> celso
+
+== celso:foto
+celso.triste: ¿Dos niños con bufanda roja? Los mellizos de Remedios. Los bauticé con la misma agua, para ahorrar.
+celso: Una vez, borracho, Anselmo me preguntó cuántos creía yo que eran. Le dije que nueve. Se echó a llorar y me dijo: «Cuente mejor».
+@set celso_mellizos
+@set sabe_ocho
+@trust celso 1
+-> celso
+
+== celso:nana
+celso.sonrie: Esa la cantaba Remedios en el lavadero. La inventó para su niña, que no se dormía. ¿Y usted de qué la sabe?
+@set celso_nana
+-> celso
+
+== celso:labor
+> Toca el punto con dos dedos.
+celso: Remedios. Teje al revés, porque es zurda. ...*Lo mismo que eso que lleva usted en la cámara.* La rozo cuando pasa a mi lado.
+@set celso_correa
+@trust celso 1
+-> celso
+
+== celso:correa
+> Pasa los dedos por la correa como quien lee.
+celso.duda: Esto es de Remedios. No hay dos mujeres en el mundo que tejan tan mal y tan bien. ¿Cómo ha llegado a usted?
+@set celso_correa
+@trust celso 1
+-> celso
+
+== celso:capataz
+if k_julian
+celso.miedo: Lo supe por la voz a los cinco minutos. Los demás decidieron acostumbrarse. Se acostumbra uno a todo en una semana, ¿sabe usted? Es horrible lo poco que se tarda.
+@set celso_julian
+-> celso
+endif
+celso.miedo: ¿Una foto? Yo no veo, hija. Enséñesela a Irene.
+-> celso
+
+== celso:cadena
+> Le pongo la cadena en las manos. La suelta como si quemara.
+celso.miedo!: ¡No! No, no, no.
+@set celso_cuenta
+-> celso
+
+== celso:cena
+if cena_entera
+> Le describo la foto. Cuando llego al abrigo, levanta una mano.
+celso.vacio: No era mío. Yo no tenía abrigo. *Se lo sujetaba a alguien.* Mientras hablaba por teléfono.
+if sabe_llamada
+-> celso.llamada
+endif
+@set celso_abrigo
+@trust celso 1
+-> celso
+endif
+celso.miedo: Eso estaba en mi misal. Uno guarda las cosas donde nadie le busca.
+-> celso
+
+== celso:parte
+if trust.celso>=1
+-> celso.llamada
+endif
+celso.vacio: No me lea eso.
+-> celso
+
+== celso:neg_celso
+-> celso.ojos
+
+== celso:panuelo
+celso.triste: Almendra. Treinta gotas, todos los noviembres, «para los nervios». Duermo dos días. Siempre pensé que era amable.
+celso.miedo: Noviembre es cuando me dan ganas de hablar.
+@set celso_cuenta
+@trust celso 1
+-> celso
+
+== celso:recetario
+celso.triste: Treinta. ¿A los demás les pone menos? ...Será que a mí se me nota más.
+@trust celso 1
+-> celso
+
+== celso:recibo
+celso.duda: ¿Una actriz? Entonces, cuando Remedios vino a darme las gracias porque Dios le había devuelto a su hija... Ay, hija. Ay.
+@set reme_cree
+@trust celso 1
+-> celso
+
+== irene
+@hub irene
+@music irene
+if act==1
+> Revuelve cajones con mucha calma. Ha llorado y se ha retocado encima.
+irene.duda: Si viene a darme el pésame, déjelo en la mesita.
+endif
+if act==2
+if preso=='irene'
+irene.enfado: Dígale al sargento que las paredes sudan y que me debe unos zapatos.
+else
+irene: Sube el agua, baja el precio. ¿Qué me trae?
+endif
+endif
+if act==3
+if irene_rota
+irene.vacio: Tenía el pelo mojado. Siempre tenía el pelo mojado. Le dije que un día se iba a resfriar.
+else
+irene.triste: He dejado de fumar. A las cuatro de la mañana. Me parecía de mala educación morirme con prisa.
+endif
+endif
+? {act==1} ¿Qué busca? -> irene.busca
+? {act==1} ¿Dónde estaba usted a última hora? -> irene.donde
+? {act>=1 && irene_recuerdo && !pipa} «Olía distinto.» ¿A qué olía antes? -> irene.tabaco
+? {act==1} ¿Qué hay entre usted y Tomás? -> irene.tomas
+? {act>=1 && (k_julian || has('capataz') || eladio_ella) && !irene_aliada} Ese hombre no era su padre. -> irene.padre
+? {act>=1 && has('neg_irene') && !irene_gotas} ¿Qué lleva en el pañuelo? -> irene.gotas
+? {act>=1 && !llave_despacho && !llave_maestra && trust.irene>=1} El despacho de su padre está cerrado. -> irene.llave
+? {act==3 && has('anillo') && !irene_anillo} He encontrado a su padre. -> irene.anillo
+? {act>=2 && visto_compuerta && !llave_presa} Quiero abrir las compuertas y vaciar el lago. -> irene.compuertas
+@endhub
+
+== irene.busca
+irene: Un papel firmado. Lo que sea. La venta vence el lunes.
+vera: Su padre está ahí al lado. Muerto.
+irene.vacio: Ya lo sé. Por eso busco un papel.
+vera*: O es muy fría o está buscando cualquier cosa para no sentarse.
+-> irene
+
+== irene.donde
+irene: Tocando el piano.
+if irene_sale
+vera: Salió. A las once menos cuarto. A por tabaco, y volvió sin tabaco.
+irene.triste: ...Subí. Quería decirle una cosa antes de las doce. Llamé a la puerta. No contestó. Pensé que no quería abrirme.
+vera*: A las once menos cuarto llamó a la puerta y no contestó nadie. *¿O ya no había nadie?*
+@set irene_subio
+@trust irene 1
+else
+irene.duda: Pregunte por ahí si se oía. Cuando paro, se nota mucho.
+@set irene_para
+endif
+-> irene
+
+== irene.tabaco
+irene.triste: A pipa. A lana mojada y a pipa. Y en Navidad me abrazó y olía a jabón de afeitar. Me dijeron que había dejado de fumar, por el disgusto.
+irene: Hay una pipa en una cajita, en su despacho. Nunca lo vi encenderla. La limpiaba.
+@trust irene 1
+@set pipa
+-> irene
+
+== irene.tomas
+irene.sonrie: Que baja al lago a buscarme una cosa que he perdido. Y que cuando sube, tiembla, y yo le pongo una manta. Llámelo como quiera.
+@set irene_tomas
+@trust irene 1
+-> irene
+
+== irene.padre
+if k_julian
+irene.vacio: No.
+irene.triste: Hace seis meses encontré la foto. Me pasé un día entero mirándole las manos en la mesa. Partía el pan como un albañil.
+irene: Y luego me pasó la mermelada, porque sabe que me gusta la de naranja. ¿Qué hace una con eso? Dígamelo usted, que está en el ramo.
+@set irene_sabe
+@set irene_aliada
+@trust irene 1
+vera: ¿Y el ingeniero?
+irene: Por eso le pago a Tomás. Para que lo busque. No para vengarme. Para enterrarlo.
+-> irene
+endif
+irene.vacio: ...¿Quién se lo ha dicho?
+vera: Usted. Ahora.
+> Se sienta en el borde de la cama. Tarda en volver.
+irene.triste: Era bueno conmigo. Me enseñó a nadar en una piscina, porque el lago le daba miedo. En el tocador hay una foto. Mírela y dígame que estoy loca. Se lo agradecería mucho.
+@set irene_permiso_foto
+@set irene_sabe
+@trust irene 1
+-> irene
+
+== irene.gotas
+> Abre el pañuelo. Un frasquito de farmacia, casi vacío.
+irene.triste: Son para dormir. Son mías. Desde agosto le echaba tres en el tónico, todas las noches. Solo tres. Para que descansara, y para que no me oyera hablar por teléfono con los de la compañía.
+irene.miedo: Hoy también. Y hoy se lo ha bebido entero. *¿Con tres gotas se muere un hombre?*
+vera*: Lleva toda la noche creyendo que ha sido ella.
+@set irene_gotas
+@trust irene 2
+-> irene
+
+== irene.llave
+irene.duda: Tenga. Yo ya he entrado, y he salido con menos familia de la que tenía.
+@set llave_despacho
+@item La llave del despacho de don Anselmo.
+-> irene
+
+== irene.anillo
+> Le doy el anillo. A. Q., 1944. Se lo pone en el pulgar. Le queda grande. Lo gira.
+irene.triste: Hola, papá.
+> Se va a la ventana y se queda ahí un buen rato, de espaldas, siendo hija de alguien.
+@set irene_anillo
+@set irene_aliada
+@set irene_sabe
+@trust irene 3
+-> fin
+
+== irene.compuertas
+if trust.irene>=2
+irene.sonrie: Se quedaría esto sin valor. Un hotel vacío, una presa rota y un apellido prestado. Ábralas. Aquí tiene la llave.
+@set llave_presa
+@item La llave de las compuertas de la presa.
+@set irene_permiso
+else
+irene.enfado: Es lo único que tengo. Encuéntreme algo mejor y hablamos.
+endif
+-> irene
+
+== irene:_
+irene: Encantador. ¿Y eso qué demuestra?
+-> irene
+
+== irene:carta
+irene.duda: El 25 de octubre. Ese día quemó sus zapatos en el jardín. Los únicos cómodos. Dijo que iba a dejar de andar.
+-> irene
+
+== irene:nota
+> La lee de pie. La lee otra vez. La deja en la mesa y la alisa.
+irene.vacio: Así que era eso.
+if has('tira')
+vera: Está cortada, Irene. No se despedía de nadie. Le han quitado el resto.
+irene.triste: ...Gracias. No sabe usted lo que acaba de hacer. Gracias.
+@trust irene 2
+else
+irene.triste: Ni una línea para mí. Qué propio de papá.
+endif
+-> irene
+
+== irene:testamento
+irene.vacio: «A Irene, que no me debe nada, le dejo la verdad.»
+irene.sonrie: Podía haberme dejado un piso.
+irene.triste: ...Gracias por enseñármelo. Otro lo habría vendido.
+@trust irene 2
+@set irene_aliada
+@set irene_sabe
+-> irene
+
+== irene:capataz
+-> irene.padre
+
+== irene:firmas
+irene.enfado: ¿Cree que las he hecho yo? Mire el papel. Está amarillo. Tiene quince años.
+irene.vacio: Papá firmaba distinto antes del 49. Tengo una carta suya del colegio. *La «Q» es de otra persona.*
+@set irene_firma
+@set irene_sabe
+@trust irene 1
+-> irene
+
+== irene:neg_irene
+-> irene.gotas
+
+== irene:anillo
+-> irene.anillo
+
+== irene:libreta
+irene.duda: J. Trescientas doce mil. ...Con eso se arregla un hotel. Llevo toda la vida viviendo en el dinero de esa gente.
+@trust irene 1
+-> irene
+
+== irene:recibo
+irene.enfado: «Representación.» Ya decía yo que la chica planchaba como una actriz. ¿Sabe Reme esto? Porque Reme la mira como si...
+irene.vacio: Oh. Oh, no.
+@set reme_cree
+@trust irene 1
+-> irene
+
+== irene:cinta
+> La escucha de pie. En «un golpe» cierra los ojos. En «me llamo Julián Roca» los abre.
+irene.vacio: Membrillo. No lo ha vuelto a probar. Yo creía que le sentaba mal.
+@trust irene 1
+@set irene_aliada
+@set irene_sabe
+-> irene
+
+== irene:cloral
+if irene_gotas
+irene.miedo: ¿Dos tercios? ¿De un frasco entero? Entonces no fueron mis tres gotas. *Entonces no he sido yo.*
+> Se echa a reír y no puede parar, y no es risa.
+@trust irene 2
+else
+irene.duda: Lo que nos da a todos. A mí, veinte.
+endif
+-> irene
+
+== irene:panuelo
+irene.duda: ¿Cloral? Siempre dije que su café era imbebible.
+irene.enfado: Espere. Cada noche papá fingía beberse el tónico. *Hoy se lo bebió.* Lo vimos todos.
+@set eladio_duda
+@trust irene 1
+-> irene
+
+== tomas
+@hub tomas
+@music tomas
+if act==1
+> Tiene el pelo mojado y las manos moradas.
+tomas: Ya sé. Yo soy el que no estaba.
+endif
+if act==2
+if preso=='tomas'
+tomas.vacio: Hay un palmo de agua. Hace media hora había medio.
+else
+tomas: El agua entra por la vieja acequia. La taparon mal. Todo lo taparon mal.
+endif
+endif
+if act==3
+if tomas_herido
+tomas.triste: Me han cosido con hilo de tender. Pregunte rápido.
+else
+tomas.duda: La presa cruje. Eso es malo.
+endif
+endif
+? {act==1} ¿Dónde estaba a las doce menos veinte? -> tomas.donde
+? {act>=1 && !tomas_maleta} «La gente se agarra a las paredes.» -> tomas.paredes
+? {act==1 && (tomas_martillo || visto_tomas) && !tomas_campana} ¿Para qué era el martillo? -> tomas.martillo
+? {act>=1 && tomas_campana} ¿Cuántas veces tocó? -> tomas.ocho
+? {act>=1 && tomas_maleta && k_encierro} A su padre lo encerraron. -> tomas.padre
+? {act>=2 && tomas_libre && !tomas_herido && !buceo && (trust.tomas>=2 || has('nueve'))} Quiero bajar a la iglesia. -> tomas.bajar
+? {act>=1 && irene_tomas} Irene le paga por buscar a alguien. -> tomas.irene
+? {act==3 && !compuertas && tomas_libre && !tomas_herido} Ayúdeme a abrir las compuertas. -> tomas.compuertas
+@endhub
+
+== tomas.donde
+tomas.duda: Abajo.
+vera: ¿Abajo del muelle?
+tomas: Abajo del todo.
+vera: ¿Haciendo qué?
+tomas.enfado: Un encargo.
+vera*: Un hombre muerto con agua del lago dentro. Y otro que vuelve chorreando y no dice de dónde.
+@set tomas_abajo
+-> tomas
+
+== tomas.paredes
+> Deja el cabo. Es la primera vez que lo veo con las manos quietas.
+tomas.enfado: Mi padre era Fermín, el campanero. *Tenía la maleta hecha.* Al lado de la puerta, desde el domingo. Me había comprado zapatos para Madrid.
+tomas.vacio: Nadie que se agarre a una pared se compra zapatos.
+@set tomas_maleta
+@trust tomas 1
+-> tomas
+
+== tomas.martillo
+tomas.triste: Me lo pidió él. «Baje a la iglesia y toque la campana con el martillo, Tomás. Nueve veces. Que la oigan otra vez antes de que yo hable.»
+vera: ¿Y no le pareció raro?
+tomas: Me pareció justo.
+@set tomas_campana
+@trust tomas 1
+-> tomas
+
+== tomas.ocho
+tomas.vacio: Ocho.
+vera: Sonaron nueve.
+tomas.miedo: Ocho. A la novena no me llegó el aire. Solté el martillo y subí.
+> El lago hace *ploc* contra los pilotes. Ninguno de los dos mira hacia el campanario.
+@set tomas_ocho
+@trust tomas 1
+-> tomas
+
+== tomas.padre
+tomas.vacio: ...
+tomas: He llegado once veces a la puerta de esa iglesia. Tiene *una cadena por fuera*. Siempre me doy la vuelta. Ya sabía por qué. Es distinto cuando te lo dicen.
+@set sabe_cadena_puerta
+@trust tomas 2
+-> tomas
+
+== tomas.irene
+tomas.sonrie: Me paga por buscar. Lo de encontrar no lo hemos hablado.
+@trust tomas 1
+-> tomas
+
+== tomas.bajar
+tomas.duda: Hay dos trajes. Uno era de mi padre.
+tomas.triste: Son treinta metros. Tiene aire para cuatro minutos. Si entra en la iglesia, no toque nada que esté sentado.
+? Vamos. -> buceo.inicio
++ Todavía no. -> tomas
+
+== tomas.compuertas
+tomas.triste: Llevo toda la vida odiando esa agua. «Ayúdeme», dice.
+tomas.sonrie: Vaya a la presa. Yo llevo el martillo.
+@set tomas_compuerta
+@move tomas presa
+-> tomas
+
+== tomas:_
+tomas: No.
+> Es una respuesta completa.
+-> tomas
+
+== tomas:nueve
+> Pone el dedo en «Fermín Arrieta». Lo deja ahí.
+tomas.triste: El campanero. Tocaba tan mal que los perros se iban del pueblo.
+tomas: ...Si quiere bajar, bajo con usted.
+@trust tomas 2
+-> tomas
+
+== tomas:foto
+tomas.triste: Mateo. Me robaba higos. Iba siempre con su hermana, que no hablaba, solo miraba. *Como usted.*
+@trust tomas 1
+@set tomas_hermana
+-> tomas
+
+== tomas:testamento
+tomas.vacio: «A las familias de los ocho.» Eran nueve.
+> Cuenta con los dedos. Vuelve a contar.
+tomas.duda: ¿Quién lleva quince años poniendo un plato de más?
+@trust tomas 1
+-> tomas
+
+== tomas:neg_tomas
+if !tomas_campana
+-> tomas.martillo
+endif
+tomas: Verdín. Ya se lo dije.
+-> tomas
+
+== tomas:tira
+tomas.duda: ¿Qué llamada?
+vera: No lo sé todavía.
+tomas.vacio: Yo vi apagarse las luces del pueblo desde el monte. Todas a la vez. Pensé: «Ya duermen».
+@trust tomas 1
+-> tomas
+
+== tomas:parte
+tomas.enfado: A las once y cinco. Yo estaba en el monte. Vi apagarse las luces del pueblo y pensé: «Ya duermen».
+if k_orden
+tomas.vacio: El doctor. Me ha dado la mano todos los años.
+endif
+@trust tomas 1
+-> tomas
+
+== tomas:cadena
+tomas.vacio: Sí. Esa es.
+-> tomas
+
+== tomas:lata
+> Lee el papel muy despacio, a la luz del farol. Es la letra de Justa. Pero él pone el dedo debajo de otra cosa: una mancha redonda, de cera.
+tomas.triste: Eso es del cabo de mi padre. Le sujetaría la vela.
+@set peso
+@trust tomas 2
+-> tomas
+
+== tomas:panuelo
+tomas.enfado: ¿El médico?
+> Deja lo que tiene en las manos. Las manos se le quedan cerradas.
+tomas: Quédese donde yo la vea.
+@trust tomas 1
+-> tomas
+
+== candela
+@hub candela
+@music candela
+if act==1
+candela.miedo: Ay, qué susto. Yo no he visto nada, ¿eh? Yo estaba en la cocina, con la bandeja.
+endif
+if act==2
+if preso=='candela'
+candela.miedo: ¡Señorita! Aquí hay ratas y las ratas se están yendo. ¡Las ratas se están *yendo*!
+else
+candela.miedo: No me deje sola. Antes me miraban y ahora no me miran. *Eso es peor.*
+endif
+endif
+if act==3
+if reme_confiesa || k_reme
+candela.triste: Ha sido Reme, ¿verdad? Y ha sido por mí. Por lo que yo le dije.
+else
+candela.triste: Yo solo quería un papel con texto.
+endif
+endif
+? {act==1} Llevas una bufanda roja muy bonita. -> candela.bufanda
+? {act==1} El vaso del tónico lo subiste tú. -> candela.vaso
+? {act>=1 && !candela_confiesa} ¿De qué tienes miedo? -> candela.miedo
+? {act>=1 && (candela_copia || programa_teatro || has('neg_candela')) && !candela_media && !candela_confiesa} Tú no eres doncella. -> candela.actriz
+? {act>=1 && candela_media && !candela_confiesa && (has('recibo') || has('panuelo') || trust.candela>=2)} Te has tocado la bufanda al decirlo. -> candela.verdad
+? {act==2 && preso!='candela' && !candela_oculta} Escóndete en mi cuarto y no abras a nadie. -> candela.esconder
+? {act>=1 && trust.candela>=2 && !llave_maestra} ¿Sabes abrir un cajón? -> candela.llave
+? {act==3 && candela_confiesa} ¿Repetirías eso delante de todos? -> candela.testigo
+@endhub
+
+== candela.bufanda
+> Se la lleva a la mejilla, como en las fotos.
+candela.sonrie: Es de cuando era niña. Me la hizo mi madre.
+if k_actriz || has('neg_candela')
+vera*: Ciento noventa y cinco pesetas de madre.
+else
+vera*: Huele a tienda. *¿Por qué mentir con una bufanda?*
+endif
+@clue bufanda
+-> candela
+
+== candela.vaso
+candela.miedo: Yo lo subo todas las noches. Lo dejé un momentito en el pasillo, en la consola, porque me llamó Reme. Diez minutos. Cuando volví estaba igual.
+vera: ¿Pasó alguien?
+candela.duda: Es un pasillo, señorita. Pasó todo el mundo.
+@set vaso_pasillo
+-> candela
+
+== candela.miedo
+candela.duda: De los finales. En las comedias, cuando ya no hace falta un personaje, sale por la izquierda. ¿Y si a mí ya no me necesitan?
+vera: ¿Quién no te necesita?
+candela.miedo~: Nadie. Es una manera de hablar.
+@set candela_nerviosa
+@trust candela 1
+-> candela
+
+== candela.actriz
+@music tension2
+candela.miedo: ¿Yo? Yo friego...
+> Le sostengo la mirada. La bufanda, las manos, la bufanda.
+candela.triste: Me llamo Candela Montes. Soy actriz. De las que salen en el tercer acto con una bandeja. Me pagan por estar aquí y por... por ser cariñosa con Reme.
+vera: ¿Quién te paga?
+> Se toca la bufanda.
+candela.duda: El señor. Don Anselmo. Que en paz descanse.
+if has('recibo')
+vera*: Se ha tocado la bufanda. *Y el recibo no estaba en el cajón de don Anselmo.*
+else
+vera*: Se ha tocado la bufanda. *Siempre que se toca la bufanda, la siguiente palabra es mentira.*
+endif
+@set candela_media
+@set programa_teatro
+@trust candela 1
+-> candela
+
+== candela.verdad
+@music tension2
+candela.miedo: Ay, Dios.
+candela.triste: Me da el pan sin corteza porque dice que de pequeña no me gustaba. Y a mí la corteza me encanta. Me la como a escondidas.
+vera: Candela.
+candela.triste: Soy *Blanca*. Su hija, la que se ahogó. Ese es el papel. Tres mil pesetas. No me contrató el señor: *me contrató el doctor*. Me dijo que era una obra de caridad. Que una hija de mentira era mejor que ninguna.
+@set candela_confiesa
+@set testigo_lerma_c
+@set reme_cree
+@clue_ded actriz
+@trust candela 1
+? ¿Qué tenías que decirle a Reme? -> candela.decir
+? ¿Y te lo creíste? -> candela.creer
+
+== candela.decir
+candela.triste: Una frase. «Madre, yo vi quién cerraba la puerta. Era don Anselmo.» Me la hizo repetir hasta que me salió con lágrimas.
+candela.miedo: Reme se quedó muy quieta. Me hizo un caldo. Y a las pocas semanas, pues... esto.
+vera*: Una madre, una frase y un nombre. *Así se carga una pistola sin tocarla.*
+@set lerma_guion
+-> candela.fin
+
+== candela.creer
+candela.triste: Los tres primeros días. Luego Reme me enseñó a hacer el nudo de los zapatos de cuando era niña, y me fui a vomitar.
+candela: Y lo peor era la frase. «Madre, yo vi quién cerraba la puerta. Era don Anselmo.» Me la hizo ensayar. Decía que faltaba verdad.
+vera*: Una madre, una frase y un nombre. *Así se carga una pistola sin tocarla.*
+@set lerma_guion
+-> candela.fin
+
+== candela.fin
+candela.triste: Los anónimos los mandé yo. «Falta una niña.» Quería que el señor se diera cuenta y me echara. No me echó. Se sentó en la escalera a llorar.
+-> candela
+
+== candela.esconder
+candela.duda: ¿En su cuarto?
+vera: Echa la llave. Si oyes a alguien amable, no abras.
+candela.triste: Usted es la primera que me manda esconderme, y no salir a escena.
+@set candela_oculta
+@move candela cuarto_vera
+@trust candela 1
+-> fin
+
+== candela.llave
+> Se saca una horquilla del pelo. Luego lo piensa mejor y se saca una llave del escote.
+candela.sonrie: Se la quité a Reme el primer día. Por si la función salía mal.
+@set llave_maestra
+@item La llave maestra del balneario.
+-> candela
+
+== candela.testigo
+if trust.candela>=2
+candela.sonrie: ¿Con todos mirando? Señorita, eso es lo único que sé hacer.
+@set candela_aliada
+else
+candela.miedo: No sé. Me quedo en blanco cuando es verdad.
+endif
+-> candela
+
+== candela:_
+candela: Uy, no, eso no lo toco, que trae mala suerte.
+-> candela
+
+== candela:recibo
+if candela_confiesa
+candela.triste: Ya se lo he contado. No me lo lea en alto.
+-> candela
+endif
+candela.miedo: ¿Dónde estaba eso?
+vera: En el cajón del doctor. Con la factura de la luz.
+@set candela_media
+-> candela.verdad
+
+== candela:neg_candela
+if candela_confiesa
+candela.sonrie: Ciento noventa y cinco. Me la descontó del sueldo.
+-> candela
+endif
+candela.miedo: La etiqueta. *¡La etiqueta!* Dos meses con la etiqueta puesta.
+@set candela_nerviosa
+-> candela.actriz
+
+== candela:anonimo
+if candela_confiesa
+candela.triste: Soy malísima delincuente.
+-> candela
+endif
+candela.triste: Me dejé las tijeras encima de la revista. Soy malísima delincuente.
+if candela_media
+-> candela.verdad
+endif
+-> candela.actriz
+
+== candela:bufanda
+candela.miedo: ¿Qué le pasa a la bufanda? Es roja. Las bufandas son rojas.
+-> candela
+
+== candela:labor
+> Compara los dos puntos. El suyo es perfecto. El otro está vivo.
+candela.triste: ...No se parecen en nada, ¿verdad? Y ella dijo que sí. Las puso juntas y dijo que sí.
+@trust candela 1
+@set reme_cree
+@set programa_teatro
+-> candela
+
+== candela:foto
+candela.duda: Esa no soy yo.
+> Lo ha dicho antes de pensarlo.
+vera*: Nadie le ha preguntado si era ella.
+@set programa_teatro
+-> candela
+
+== candela:tonico
+-> candela.vaso
+
+== candela:cloral
+candela.miedo: Una vez me dio unas gotas para dormir. Me desperté en martes.
+@trust candela 1
+-> candela
+
+== candela:panuelo
+candela.miedo: Huele como lo que me dio a mí. Me desperté en martes.
+> Me coge de la manga.
+candela.miedo~: Si ha querido dormirla a usted, que no sabe nada... ¿qué va a hacer conmigo, que me sé el texto?
+@set candela_nerviosa
+@trust candela 1
+if candela_media && !candela_confiesa
+-> candela.verdad
+endif
+-> candela
