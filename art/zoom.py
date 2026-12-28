@@ -40,6 +40,12 @@ def piano_(): pass
 def chimenea():
     for i in range(4): o = box(.8 + i * .13, 6.33 - (i % 2) * .05, .075 + i * .004, .17, .12, .003, mat('pp', .92), 0, .5 * i); o.rotation_euler[0] = .2 * (i % 3)
     lines(.95, 6.30, .092, .1, .06, 4, .4)
+@zoom('salon', (1.02, 5.86, .02), (.90, 5.28, .74), 40)
+def brasa():
+    q = random.Random(8); ash = mat('ash', .20); [ellipsoid(1.02 + q.uniform(-.34, .34), 5.98 + q.uniform(-.06, .14), .004, .025 + q.random() * .05, .02 + q.random() * .035, .005 + q.random() * .010, ash, 12) for _ in range(34)]
+    r = .13; sheet_(1.02, 5.86, .020, .36, .17, r); text('...si uno habla, caemos los cuatro.\nTú el primero, que fuiste\nel del candado.', 1.018, 5.893, .0245, .0225, None, (0, 0, r), font=SANS)
+    [box(1.02 + math.cos(r) * (i - 9) * .0200 - math.sin(r) * .086, 5.86 + math.sin(r) * (i - 9) * .0200 + math.cos(r) * .086, .0205, .021, .012 + .018 * (i * 5 % 4) / 3, .005, mat('char', .02), 0, r) for i in range(19)]
+    [box(1.02 + math.cos(r) * .181 - math.sin(r) * (i - 3) * .021, 5.86 + math.sin(r) * .181 + math.cos(r) * (i - 3) * .021, .0205, .010 + .014 * (i * 3 % 4) / 3, .022, .005, mat('char', .02), 0, r) for i in range(8)]
 @zoom('cocina', (.95, 3.05, 1.0), (.55, 1.95, 1.55), 46)
 def hatillo(): pass
 @zoom('cocina', (-2.9, 5.95, 1.06), (-2.45, 4.85, 1.78), 44)
@@ -299,7 +305,9 @@ def _(p):
     v = at(.02, 1.06); g = group(lambda: (tube([(0, 0, -.16), (0, 0, .10)], .011, mat('hf', .5), 10), box(0, 0, .10, .17, .055, .062, mat('hh', .3, rough=.3), .006), [ellipsoid(.078 + random.Random(i).uniform(-.030, .006), -.029 + random.Random(i + 9).uniform(-.003, .003), .106 + random.Random(i + 5).random() * .050, .013, .006, .012, RD(), 10) for i in range(20)]), .03, v.y - .045, 1.09); g.rotation_euler = (0, .45, 0)
 @negative(7, 'candela', (0, 0, 1.36), (0, -1.55, 1.42), 56, 'miedo')
 def _(p):
-    v = at(.055, 1.33); box(.085, v.y - .02, 1.215, .10, .003, .105, mat('pp', .92), .001, 0); tube([(.075, v.y - .018, 1.317), (.066, v.y - .012, 1.345)], .0014, mat('cut', .03), 5); text('nueva\n195 pts', .085, v.y - .0225, 1.278, .026, RD(), (pi / 2, 0, 0), deep=.0006)
+    # A half-moon under the face powder, on the same cheek where Vera wears her plaster
+    cx, cz = .038, 1.398; a = [at(cx + math.cos(t) * .0075, cz + math.sin(t) * .0125) for t in np.linspace(-1.9, 1.9, 13)]
+    tube([(v.x, v.y - .004, v.z) for v in a], .0052, RD(), 8, taper=lambda t: .18 + math.sin(min(1, max(0, t)) * pi) * 1.0)
 @negative(8, 'mateo', (0, 0, 1.02), (0, -1.9, 1.10), 52, 'vacio', headk=.16)
 def _(p): [lathe(.0 + q * .11 - .2, -.16 - (q % 2) * .02, .74 - (q * 7 % 3) * .06, [(.001, -.03), (.010, -.008), (.011, .0), (.007, .008), (.001, .014)], mat('dropn', .9, rough=.1), 10) for q in range(5)]
 def wall_set(): box(0, 30, -.02, 60, 60, .02, mat('floorw', .12, 'stone', .6, .05)); world(.07); return {}

@@ -47,11 +47,11 @@ candela.duda: Y ponen nueve platos de más. Por nueve vecinos que se quedaron ah
 @inc frase
 candela.miedo: Pero este año el señor ha dicho que *a las doce tiene que decirles una cosa*. No ha dicho cuál. Y se les ha quitado el hambre de golpe.
 @set sabe_anuncio
-candela: La espera arriba, en la biblioteca. Pero me ha dejado un recado: que antes *conozca a los siete* que hay en la casa. Y que los retrate, si se dejan. «Que los mire bien, que para eso la he hecho venir.»
+candela: La espera arriba, en la biblioteca. Pero me ha dejado un recado: que antes *conozca a los siete* que hay en la casa. «Que los mire bien, que para eso la he hecho venir.»
+candela.duda: Y nada de fotos todavía. Quiere una sola, *a las doce*, con todos delante. Hasta entonces, la cámara tapada.
 > Me da una lista escrita con letra temblona. Siete nombres. El primero es el suyo.
 @met candela
 > Muévete con WASD o las flechas. *E* para hablar, examinar y cruzar puertas. En el cuaderno (*Q*) se apunta lo que vas encontrando.
-> *F* dispara el flash. Gasta una bombilla y llevas doce. Sirve para dos cosas: *retratar* a la gente, y *ver lo que a simple vista no se ve*. Cuando haya algo escondido cerca, el flash empezará a zumbar.
 -> fin
 
 == p.candela
@@ -452,7 +452,7 @@ anselmo.triste: Orgullosa. ...Está bien.
 @music cena
 @sfx clock
 > A las diez nos sentamos a cenar. Nueve platos vacíos, con su vela, y nosotros al fondo, como si fuéramos las sobras.
-> Los repaso, que es lo que hago con la gente cuando no me hablan. *Irene* no come. *Eladio* corta la carne en trozos muy pequeños y no se los lleva a la boca. *Celso* reza. *Reme* sirve. *Tomás* mira el reloj. *Lerma* llena las copas de todos menos la suya. *Candela* me guiña un ojo y se le cae una bandeja.
+> Los repaso, que es lo que hago con la gente cuando no me hablan. *Irene* no come, y mira a Tomás cuando cree que nadie la ve. *Eladio* corta la carne en trozos muy pequeños y no se los lleva a la boca. *Celso* reza. *Reme* sirve. *Tomás* mira el reloj. *Lerma* llena las copas de todos menos la suya. *Candela* me guiña un ojo y se le cae una bandeja.
 > Don Anselmo se pone de pie.
 anselmo: Quince años brindando por ellos. Esta noche, a las doce, arriba, en la biblioteca. Es un minuto. Llevo quince años ensayándolo y dura un minuto.
 > Nadie contesta. Se oye masticar a alguien que ya no tiene nada en la boca.
@@ -632,6 +632,8 @@ eladio: A la una y media los quiero a todos en el vestíbulo. Para entonces habr
 > Me quedo la última, con el muerto. Pienso mejor con ellos.
 vera*: A ver. Quería hacerles una foto a las doce, mientras escuchaban. A las doce menos veinte está muerto, sentado y peinado. El que sale movido en la foto es él.
 vera*: ¿Qué iba a decir? ¿Y quién de los siete no quería oírlo?
-@goal Tienes hasta la 01:30. Cada charla y cada hallazgo cuestan minutos. Las preguntas que te vayas haciendo están en el cuaderno: *las respuestas las pones tú*.
+> Destapo la cámara. Quería a los siete en una sola foto. Pues van a ser *siete fotos*, de una en una. Y las revelo en mi cuarto.
+> *F* dispara el flash. Gasta una bombilla y llevas doce. Sirve para dos cosas: *retratar* a la gente cuando hablas con ella, y *ver lo que a simple vista no se ve*. Cuando haya algo escondido cerca, el flash empezará a zumbar.
+@goal Tienes hasta la 01:30. Cada charla y cada hallazgo cuestan minutos. En el cuaderno se van abriendo preguntas: *contéstalas cuando puedas demostrarlo*.
 @tick
 -> fin

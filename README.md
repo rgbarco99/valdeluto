@@ -20,7 +20,7 @@ Desde ahí, la noche depende de lo que explores, de a quién creas y de lo que d
 - **Interroga** a los siete en escenas de diálogo a modo de viñeta. Lo que preguntas, lo que enseñas y lo que callas cambia lo que te cuentan.
 - **Administra el tiempo:** cada conversación y cada registro cuestan minutos, y no da tiempo a todo.
 - **Usa el flash:** enseña cosas que a simple vista no se ven, pero las bombillas se acaban.
-- **Piensa:** en el cuaderno se unen pruebas y se responden preguntas. El juego no te dice cuál de tus respuestas falla.
+- **Piensa:** las preguntas del cuaderno se abren según lo que vas descubriendo, y cada respuesta hay que sostenerla con una prueba. Probar suerte cuesta tiempo.
 
 | Acción | Teclado | Táctil |
 |---|---|---|
@@ -43,9 +43,9 @@ La idea, la dirección creativa y las pruebas son de Rubén García Barco. El c�
 
 - **Ilustraciones.** No salen de un generador de imágenes. Los escenarios, los objetos y los personajes son modelos 3D que se construyen con scripts de Blender. Un entintador propio lee la profundidad, las normales y la luz de cada render, y dibuja encima la línea, el rayado y la trama. Vera es la excepción: está dibujada en 2D con trazos vectoriales y pasa por el mismo entintador.
 - **Sensación de profundidad.** Cada escena lleva su mapa de profundidad, y el juego lo usa para mover los planos con paralaje.
-- **Historia.** Está escrita en archivos de texto con un lenguaje propio de condiciones, opciones y efectos. Un compilador los convierte en los 415 nodos del juego y avisa si algo apunta a una pista, una sala o una imagen que no existe.
+- **Historia.** Está escrita en archivos de texto con un lenguaje propio de condiciones, opciones y efectos. Un compilador los convierte en los 419 nodos del juego y avisa si algo apunta a una pista, una sala o una imagen que no existe.
 - **Música y sonido.** No hay archivos de audio: todo se sintetiza en el momento con Web Audio, y la música cambia con lo que ocurre.
-- **Pruebas.** Unos scripts juegan noches completas para comprobar que se llega a los ocho finales, cruzan todas las puertas y verifican que se puede llegar a cada objeto.
+- **Pruebas.** Unos scripts juegan noches completas para comprobar que se llega a los ocho finales, cruzan todas las puertas y verifican que se puede llegar a cada objeto. Otro escucha partidas al azar para comprobar que nadie sabe ni dice algo antes de tiempo.
 
 ## Tecnologías
 
@@ -85,6 +85,7 @@ python3 build/assets.py         # mapas y caras -> src/assets.js
 
 # Pruebas (Python + Playwright; CHROME es opcional y apunta a tu Chrome)
 python3 build/t_paths.py all    # los ocho finales
+python3 build/t_order.py 20     # nadie sabe nada antes de tiempo
 python3 build/t_doors.py        # todas las puertas
 node build/t_reach.mjs          # todo es alcanzable
 ```

@@ -26,7 +26,8 @@ irene.sonrie: Y a ella tampoco la vio nadie en la última hora, sargento. Se lo 
 endif
 @timer 30
 ? A Tomás. Volvió empapado. -> jun.tomas
-? A Candela. No es quien dice ser. -> jun.candela
+? {candela_miente || candela_copia || programa_teatro || candela_media} A Candela. No es quien dice ser. -> jun.candela
+? {!candela_miente && !candela_copia && !programa_teatro && !candela_media} A Candela. Subió el vaso. -> jun.candela
 ? A Irene. Es la que hereda. -> jun.irene
 ? {knows('subido') || eladio_duda || has('montacargas')} A nadie. La puerta cerrada no significa nada. -> jun.nadie
 ? Enciérreme a mí. -> jun.vera
@@ -75,7 +76,11 @@ tomas.enfado: Si le pasa algo, sargento, no va a hacer falta que venga ningún j
 == jun.nadie
 @set preso nadie
 @trust eladio 1
-vera: A don Anselmo lo subieron muerto por el montacargas. Cualquiera pudo salir de esa biblioteca sin tocar la puerta. Si encierra a uno, se equivocará, y el que lo hizo dormirá de maravilla.
+if has('montacargas')
+vera: Detrás de la estantería hay un montacargas. Cualquiera pudo salir de esa biblioteca sin tocar la puerta. Si encierra a uno, se equivocará, y el que lo hizo dormirá de maravilla.
+else
+vera: El doctor dice que el corazón, y usted ha visto lo que yo. Ni siquiera sabemos de qué ha muerto. Si encierra a uno, se equivocará, y el que lo hizo dormirá de maravilla.
+endif
 eladio.duda: ...
 lerma.vacio: Qué observadora.
 eladio: Nadie, entonces. Pero que nadie se quede solo.
@@ -401,7 +406,11 @@ reme.vacio: Dos veces. *Se me ha ahogado dos veces.*
 if k_actriz
 vera*: Lloraba a una actriz. Y no sabe que lo era.
 else
+if sabe_mellizos
+vera*: *¿Dos veces?* La primera fue Blanca, en el 49. ¿Y la segunda?
+else
 vera*: *¿Dos veces?* ¿Cuántas hijas ha tenido esta mujer?
+endif
 endif
 > El doctor le pone una manta por encima. Tiene los zapatos mojados.
 @set reme_rota
@@ -424,7 +433,11 @@ eladio.miedo: ...¿Quién ha encendido las velas?
 @bg hall
 eladio.vacio: *La puse yo.* La cadena.
 if k_cadena || has('cadena')
+if has('cadena')
 vera: Ya lo sé, sargento. Lleva su número.
+else
+vera: Ya lo sé, sargento. Usted fue el del candado.
+endif
 eladio.triste: Entonces déjeme decirlo.
 else
 vera: ¿Qué cadena?
@@ -454,7 +467,11 @@ vera: ¿Hablar de qué? ¿Qué habían hecho?
 eladio.vacio: Nada. Habían *visto*.
 > Mira hacia el comedor. Hacia la cabecera.
 if k_julian
+if sabe_motivo49 || has('anillo')
 vera: Habían visto a Julián Roca matar al ingeniero. Y el que está sentado ahí es Julián Roca.
+else
+vera: Lo que le pasó al ingeniero. Porque el que está sentado ahí no es Anselmo Quiroga. *Es Julián Roca.*
+endif
 eladio.vacio: ...Un golpe. En la sacristía. Por el dinero de las casas, que faltaba la mitad. A la semana ya le llamábamos don Anselmo. No crea que costó.
 @set sabe_motivo49
 @set sabe_falta
@@ -592,7 +609,9 @@ endif
 @set sabe_superviviente
 @set peso
 @clue cuerpos
+if sabe_mellizos || has('foto')
 vera*: Hola, Mateo.
+endif
 -> fin
 
 == b.soga

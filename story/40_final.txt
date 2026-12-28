@@ -5,7 +5,7 @@
 @sfx clock
 > Las cinco. Alguien ha subido las nueve sillas. Están pegadas a la pared, vacías, como un jurado.
 if muertos==0
-> Estamos todos. Contando al muerto, somos ocho.
+> Estamos todos. Contando al muerto, somos *nueve*.
 else
 > Falta uno. Nadie dice cuál. Todos miran al suelo en el mismo sitio.
 endif
@@ -14,10 +14,14 @@ if compuertas
 endif
 eladio: Antes de que amanezca hay que decidir qué se le dice al juez.
 > Han traído a don Anselmo del comedor y lo han vuelto a sentar en su butaca. Gotea.
+if k_julian && !sabe_motivo49 && !has('anillo')
+vera*: El muerto se llamaba *Julián Roca* y llevaba quince años con el nombre de otro. Nueve personas vieron algo, y las encerraron en una iglesia. Esta noche lo iba a decir en voz alta. *Y alguien de aquí no quiso oírlo.*
+else
 if k_julian
 vera*: El muerto se llamaba *Julián Roca*. Mató al ingeniero y se quedó con su silla. Nueve personas lo vieron y las encerraron en una iglesia. Esta noche lo iba a decir en voz alta. *Y alguien de aquí no quiso oírlo.*
 else
 vera*: Encerraron a nueve personas en una iglesia y entró el agua. Esta noche él iba a decirlo en voz alta. No sé quién era este hombre, no del todo. *Pero sé que alguien de aquí no quiso oírlo.*
+endif
 endif
 if reme_confiesa
 eladio.vacio: Culpable tenemos. Remedios ha confesado. Fotógrafa, retrate, firme el acta y se acabó.
@@ -47,7 +51,11 @@ vera*: Tiene razón, y me lo dice con pena. Me falta el cómo. Y se me nota.
 
 == as.agua
 lerma.triste: ¿Ahogado aquí, con la alfombra seca y la puerta cerrada? ¿Y cómo se hace eso?
+if has('montacargas')
+vera*: Sé por dónde lo sacaron. No sé de dónde lo traían. No encontré el sitio.
+else
 vera*: Sé el qué, pero no el cómo. No encontré por dónde entró ni por dónde salió.
+endif
 @set as_debil
 -> as.quien
 
@@ -121,7 +129,7 @@ endif
 if prometi_reme
 reme.triste: Le dije que no prometiera.
 endif
-if knows('mano')
+if knows('mano') || knows('calzo')
 vera: El nudo de los zapatos del muerto es el nudo de su delantal.
 endif
 if k_yo && reme_sabe
@@ -203,9 +211,10 @@ vera: Los demás creían que había sido él. Esta noche iba a decirles quién h
 @set sabe_motivo_lerma
 lerma.vacio: Digamos que sí. Digamos que un vaso. ¿Y quién llenó la bañera, Vera? Yo no fui. Dígalo. Ande. Dígalo en voz alta.
 > Reme me mira. No me pide nada. Eso es lo peor.
-? Reme. Una madre a la que usted engañó. -> as.verdad
+? {(k_reme || knows('calzo')) && k_actriz} Reme. Una madre a la que usted engañó. -> as.verdad
+? {(k_reme || knows('calzo')) && !k_actriz} Reme. Y usted se lo puso en las manos. -> as.verdad
 ? Usted. Usted solo. -> as.miento
-? {!knows('mano')} No lo sé. -> as.nose
+? {!k_reme} No lo sé. -> as.nose
 
 == as.nose
 lerma.sonrie: No lo sabe. Bueno. Ya es algo que quede algo.

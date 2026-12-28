@@ -119,7 +119,8 @@ vera*: Un montacargas de la ropa. La puerta estaba cerrada por dentro, sí. *Per
 == o.lift.arriba
 @zoom hueco
 > El montacargas. Quepo si me encojo.
-+ Bajar a los baños. -> o.lift.baja
++ {lift_usado} Bajar a los baños. -> o.lift.baja
++ {!lift_usado} Meterme dentro y bajar, a ver adónde va. -> o.lift.baja
 + Dejarlo. -> fin
 
 == o.lift.baja
@@ -130,6 +131,12 @@ if act==3
 endif
 @fade
 @goto banos 1.9 8.2
+if !lift_usado
+@set lift_usado
+@bg banos
+> Pasa un piso sin pararse. Huele a caldo. Luego huele a agua. Salgo a gatas en *los baños del sótano*.
+vera*: De la biblioteca al sótano sin que te vea nadie. Y del sótano a la biblioteca.
+endif
 -> fin
 
 == o.lift.abajo
@@ -137,6 +144,7 @@ endif
 if !lift
 > Una portezuela de madera. Dentro, cuerdas y oscuridad. Meto la cabeza y miro hacia arriba: una raya de luz de vela y olor a libro viejo.
 vera*: Eso de arriba es la *biblioteca*.
+@set lift_usado
 @clue montacargas
 @set lift
 endif
@@ -144,6 +152,7 @@ endif
 + Dejarlo. -> fin
 
 == o.lift.sube
+@set lift_usado
 @sfx creak
 @fade
 @goto biblioteca 3.0 6.7
@@ -157,7 +166,7 @@ if !sin_cuerpo
 @music tension2
 > La butaca está vacía.
 > El cojín, empapado. Y desde las patas hasta la estantería, un rastro ancho y brillante, como si hubiera pasado un caracol enorme.
-vera*: Los muertos no se levantan. *Alguien se lo ha llevado mientras el sargento nos tenía en fila.* ¿Quién roba un cadáver que ya hemos visto todos?
+vera*: Los muertos no se levantan. *Alguien se lo ha llevado en cuanto el sargento ha roto la fila.* ¿Quién roba un cadáver que ya hemos visto todos?
 @set robo_cuerpo
 else
 > Sigue vacía. No sé qué esperaba.
@@ -184,6 +193,7 @@ endif
 -> fin
 
 == o.banera
+@set vio_banera
 if act>=2
 @bg banos
 > El agua ha subido hasta el borde. La bañera es ahora un agujero dentro de otro.
@@ -227,6 +237,9 @@ endif
 
 == o.caldera
 @zoom caldera
+if act>=2
+> El agua se ha quedado a un palmo de la boca de la caldera. Llego a tiempo.
+endif
 > En la ceniza, un puño de camisa a medio quemar y una tira de papel. Se lee la última línea:
 >> «...por eso esta noche voy a decir quién hizo la llamada.»
 if has('nota')
@@ -265,14 +278,18 @@ endif
 
 == o.lift.cocina
 @zoom lift_cocina
-> El montacargas de la ropa. Pasa por aquí sin pararse: une el sótano con el primer piso.
 if act>=2 && robo_cuerpo
+> El montacargas de la ropa.
 vera*: La portezuela está mojada. *Por aquí ha salido algo pesado.*
 @set cuerpo_cocina
-else
-vera*: Tiene la cuerda gastada, y no de subir sábanas.
+-> fin
 endif
-@set oido_montacargas
+if has('montacargas')
+> La portezuela del montacargas. Por aquí pasa sin pararse, entre el sótano y la biblioteca.
+vera*: Tiene la cuerda gastada, y no de subir sábanas.
+else
+> El montacargas de la ropa. Pasa por detrás de la pared sin pararse. No sé de dónde viene ni adónde va.
+endif
 -> fin
 
 == o.costurero
@@ -417,6 +434,10 @@ if has('lamina')
 endif
 -> o.lamina
 endif
+if act==0
+> Tres cubetas, una bombilla roja y una cuerda de tender. He montado el laboratorio antes de deshacer la maleta. Para cuando haya algo que revelar.
+-> fin
+endif
 > Las cubetas están listas. Me faltan retratos que revelar.
 vera*: El flash no es amable. Saca lo que la gente lleva encima y no sabe que se ve.
 -> fin
@@ -486,11 +507,11 @@ if ret_candela && !r_candela
 @zoom neg_candela
 @set r_candela
 @clue neg_candela
-> *Candela.* De la bufanda le cuelga una etiqueta: «Nueva, 195 ptas.»
+> *Candela.* En la mejilla, donde más polvos se había echado, sale una marca pequeña. Una *media luna*.
 if k_actriz
-vera*: Atrezo.
+vera*: Pintada. Hasta eso le mandó pintarse.
 else
-vera*: Pues será de su madre, pero su madre no le quitó el precio.
+vera*: Me llevo la mano a la tirita. *Es la misma marca.* No una parecida: la misma, en la misma mejilla. ¿Por qué se la tapa ella?
 endif
 endif
 @zoom revelado
@@ -502,7 +523,7 @@ endif
 
 == o.lamina
 @zoom revelado
-> Siete negativos en la cuerda. Los siete que me pidió don Anselmo. Saco la hoja de contactos, los pongo en fila y cuento.
+> Siete negativos en la cuerda. Los siete que iban a salir en la foto de las doce. Saco la hoja de contactos, los pongo en fila y cuento.
 > Cuento otra vez.
 @zoom lamina
 @sfx sting
@@ -515,7 +536,6 @@ else
 vera*: Yo no he retratado a ningún niño. Y sin embargo me duele la mano derecha, como si alguien me la acabara de soltar.
 endif
 @clue lamina
-@clue recuerdo
 -> fin
 
 == o.sobre
@@ -619,7 +639,7 @@ endif
 @zoom libromuertos
 > El libro de difuntos de la parroquia. La última página es del *1 de noviembre de 1949*. Nueve nombres y una frase al lado, con letra de quien no se fía de su letra:
 >> «Que Dios perdone a los que cenábamos.»
-if k_encierro
+if sabe_tres
 vera*: Los oyeron. Mientras cenaban, los oyeron.
 else
 vera*: No «que Dios los tenga en su gloria». *Que perdone a los que cenábamos.* ¿Qué tiene de malo cenar?
@@ -670,12 +690,12 @@ endif
 
 == o.capataz
 @zoom capataz
-> Una foto clavada en la pared de la caseta. Abajo, a máquina: «El ingeniero, el capataz y su cuadrilla, septiembre de 1949». Nadie ha apuntado quién es quién.
+> Una foto clavada en la pared de la caseta. Abajo, a máquina: «Anselmo Quiroga, ingeniero; Julián Roca, capataz, y su cuadrilla. Septiembre de 1949». Nadie ha apuntado quién es quién.
 > A un lado, los dos que llevan chaqueta: uno delgado, con gafas y pipa. Otro de bigote negro. Los demás son boinas.
 if k_julian
 vera*: El de la pipa, el ingeniero. El del bigote, Julián Roca.
 else
-vera*: Al del bigote lo reconozco: *esta noche estaba sentado en una butaca.* Don Anselmo, de joven. Entonces el de la pipa será el capataz. Pues tiene unas manos finísimas, para ser capataz.
+vera*: Al del bigote lo reconozco: *esta noche estaba sentado en una butaca.* Don Anselmo, de joven. Entonces el de la pipa será Roca, el capataz. Pues tiene unas manos finísimas, para ser capataz.
 endif
 @clue capataz
 -> fin
@@ -883,7 +903,7 @@ if irene_libre && here('irene')
 irene.enfado: Los cajones de una señora no se abren sin permiso.
 -> fin
 endif
-> En el tocador de Irene está la página que falta del álbum. La cuadrilla, y debajo, a tinta: «De izda. a dcha.: el ingeniero Quiroga, el capataz Roca y su cuadrilla».
+> En el tocador de Irene está la página que falta del álbum. La cuadrilla, y debajo, a tinta: «De izda. a dcha.: el ingeniero Anselmo Quiroga, el capataz Julián Roca y su cuadrilla».
 > Irene ha rodeado dos caras con lápiz. «*¿Cuál de los dos?*»
 if k_julian
 vera*: Ella también lo sabía.
@@ -901,7 +921,7 @@ endif
 >> «P. Celso, 30. Srta. Irene, 20. Sgto. Fuentes, 15. D. Anselmo: no quiere.»
 >> «31 oct. Frasco nuevo.»
 if k_sedado
-vera*: Y dos días después, a don Anselmo le tocó la dosis de todos.
+vera*: Y al día siguiente, a don Anselmo le tocó la dosis de todos.
 else
 vera*: Media casa toma lo mismo para dormir. *Media casa tiene un frasco en la mesilla.*
 endif
@@ -977,13 +997,16 @@ endif
 
 == o.chimenea
 @zoom chimenea
-> En las brasas quedan trozos de una carta. Se lee: «...si uno habla, caemos los cuatro. Tú el primero, que fuiste *el del candado*».
+> Alguien ha quemado papeles, con prisa y mal.
+@zoom brasa
+> Queda un trozo de carta. Se lee: «...si uno habla, caemos los cuatro. Tú el primero, que fuiste *el del candado*».
 if k_cadena
 vera*: Para el sargento, entonces.
 else
 vera*: «Los cuatro.» Sin firma. Y un candado.
 endif
 @set carta_quemada
+@clue brasa
 if !trozo_e
 -> o.trozo.e
 endif

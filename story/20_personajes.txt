@@ -34,7 +34,7 @@ endif
 ? {act>=2 && vistas_cosas} Las cosas de los platos las guardaba usted. -> reme.cosas
 ? {act>=2 && trust.reme>=2 && !llave_maestra} Necesito entrar en sitios cerrados. -> reme.llave
 ? {act>=2 && trust.reme>=2 && vive('candela') && !reme_actriz} Quiere usted mucho a Candela. -> reme.candela
-? {act==3 && k_reme && !reme_confiesa && !reme_confesion} Los zapatos de don Anselmo los ató usted. -> reme.zapatos
+? {act==3 && (k_reme || knows('calzo')) && !reme_confiesa && !reme_confesion} Los zapatos de don Anselmo los ató usted. -> reme.zapatos
 ? {act==3 && k_yo && !reme_sabe} Tengo que enseñarle la correa de mi cámara. -> reme.reconoce
 ? {act==3 && k_actriz && !reme_actriz} Candela no es su hija. -> reme.actriz
 ? {act==3 && reme_confiesa && !reme_confesion} ¿Por qué lo hizo? -> reme.porque
@@ -42,6 +42,7 @@ endif
 
 == reme.donde
 reme: Sirviendo el café en el salón. Pregunte a quien quiera.
+@set reme_dice
 if hora_irene
 vera*: Yo estaba en el salón. No hubo café.
 @set reme_nerviosa
@@ -165,7 +166,11 @@ reme.triste: Abre todo lo de esta casa. Que no la vean con ella.
 == reme.zapatos
 > No se sorprende. Cierra el misal.
 reme.vacio: No sé hacerlo de otra manera. Me di cuenta después y pensé: «Por ahí te van a coger, Remedios». Y me dio igual.
+if has('agua') || k_como
 vera: Lo ahogó usted.
+else
+vera: Lo mató usted.
+endif
 reme.vacio: En la bañera de abajo. Con agua del lago. Quería que fuera *la misma agua*.
 @set reme_confesion
 @clue_ded mano
@@ -184,7 +189,7 @@ vera: ¿Quién le dijo que fue él?
 reme.triste: Mi hija. *Mi Blanca volvió*, señorita. En septiembre, con una bufanda roja. Me dijo: «Madre, yo vi quién cerraba la puerta. Era don Anselmo».
 vera: Candela.
 endif
-reme.triste: No lo sabía nadie más que el doctor. Le pedí consejo. Me dijo que a un hombre así no lo iba a juzgar ningún juez. Y que esa noche *le pondría algo en el vaso para que no sufriera*. Vino a avisarme a la cocina cuando ya estaba dormido. Hasta me ayudó con las piernas.
+reme.triste: No lo sabía nadie más que el doctor. Le pedí consejo. Me dijo que a un hombre así no lo iba a juzgar ningún juez. Y que esa noche *le pondría algo en el vaso para que no sufriera*. Vino a avisarme a la escalera de atrás cuando ya estaba dormido. Hasta me ayudó con las piernas.
 if candela_confiesa || k_actriz
 vera*: Y su hija es una actriz que cobra tres mil pesetas. No se lo puedo decir así.
 else
@@ -386,7 +391,11 @@ endif
 
 == reme:bufanda
 reme.sonrie: La traía ella puesta. En septiembre. Es la que yo le hice, ¿sabe usted?
+if k_actriz
 vera*: No lo es. Es de tienda. Pero la mira como se mira una estufa en enero.
+else
+vera*: Huele a tienda. Pero ella la mira como se mira una estufa en enero.
+endif
 @set reme_cree
 -> reme
 
@@ -599,7 +608,11 @@ lerma.vacio~: Una más. Qué más da una más.
 @zoom maletin
 > Un frasco de *cloral*, para dormir. La etiqueta es de anteayer. Faltan dos tercios.
 @clue cloral
+if has('tonico')
 vera*: ¿Cuánto lleva mi pañuelo? ¿Y cuánto llevaba aquel vaso?
+else
+vera*: ¿Cuánto lleva mi pañuelo? ¿Y dónde está el resto?
+endif
 -> lerma.finge.huir
 
 == lerma.finge.huir
@@ -618,7 +631,11 @@ lerma.miedo: ...
 
 == lerma.acusa
 if cafe_finge
+if has('tonico')
 vera: Su café ha acabado en mi pañuelo. Huele igual que el vaso de don Anselmo.
+else
+vera: Su café ha acabado en mi pañuelo. Y no huele a café.
+endif
 else
 vera: Llevaba algo ese café.
 endif
@@ -653,7 +670,15 @@ lerma.sonrie: Se me mojó la mía. Le hice compañía a un amigo, y se me mojó.
 
 == lerma.careo
 @music tension3
-vera: Usted durmió a don Anselmo con el tónico. Le pagó a una actriz para que Reme creyera que era su hija. Y le escribió la frase. *Usted fabricó un asesinato y dejó que lo hiciera otra.*
+if k_sedado
+vera: Usted durmió a don Anselmo con el tónico. Y le pagó a una actriz para que Reme creyera que era su hija.
+else
+vera: Usted le pagó a una actriz para que Reme creyera que era su hija.
+endif
+if lerma_guion
+vera: Y le escribió la frase: «Era don Anselmo».
+endif
+vera: *Usted fabricó un asesinato y dejó que lo hiciera otra persona.*
 lerma.vacio: Siéntese.
 lerma: No la voy a insultar negándolo. Es usted la única persona interesante que ha venido a esta casa en quince años.
 ? ¿Por qué? -> lerma.careo.por
@@ -669,10 +694,14 @@ lerma.sonrie: Se lo expliqué con mucha calma. No atendió a razones. Y yo no ib
 lerma.sonrie: Yo no he tocado a nadie. Ni hoy ni entonces. Entonces hice una llamada. Hoy he preparado un vaso. Nadie va a la cárcel por una llamada y un vaso.
 @set sabe_orden
 lerma.vacio: Además, *si caigo yo, cae Remedios*. Y a su edad, en la cárcel, no se dura.
+@set lerma_trato
+if !k_reme
+vera*: *Remedios.* Me lo acaba de decir él, sin levantar la voz. Fue ella quien lo ahogó.
+@clue_ded mano
+endif
 if k_yo
 lerma.sonrie~: Se le parece mucho, por cierto. En la barbilla. Sería una pena quedarse huérfana dos veces.
 endif
-@set lerma_trato
 ? Trato hecho. No diré nada de usted. -> lerma.trato.si
 ? No. -> lerma.trato.no
 ? {!k_yo} ¿Y por qué iba a importarme a mí Remedios? -> lerma.trato.que
@@ -722,7 +751,7 @@ endif
 
 == lerma:montacargas
 lerma: ¿Detrás de la estantería? Quince inviernos leyendo en esa butaca y no lo sabía.
-if oido_montacargas
+if hora_celso || celso_dos
 vera*: El cura lo oye desde la capilla. Él no lo sabía.
 endif
 @inc lerma_sabe
@@ -852,6 +881,7 @@ endif
 endif
 ? {act==1} ¿A quién piensa encerrar? -> eladio.quien
 ? {act==1} ¿Dónde estaba cada uno cuando murió? -> eladio.buzo
+? {act>=1 && act<3 && (has('reloj') || irene_subio) && !eladio_dice} ¿Y dónde estaba usted a las once menos veinte? -> eladio.antes
 ? {act==1 && has('neg_eladio')} En su llavero falta la 17. -> eladio.llave17
 ? {act>=1 && act<3 && carta_quemada} «Tú el primero, que fuiste el del candado.» -> eladio.carta
 ? {act==2 && sin_cuerpo} El muerto no está en la biblioteca. -> eladio.cuerpo
@@ -859,7 +889,8 @@ endif
 ? {act==2 && (cafe_finge || cafe_bebido) && !eladio_vigila && !eladio_aviso} El doctor ha intentado drogarme. -> eladio.droga
 ? {act==3 && !eladio_confiesa} ¿Por qué no abrió la puerta? -> eladio.cadena
 ? {act==3 && k_encierro && !k_julian} ¿Quién era el hombre de la butaca? -> eladio.quien_es
-? {act==3 && !lerma_tabaco} El doctor dice que estuvo con usted toda la hora. -> eladio.coartada
+? {act==3 && !lerma_tabaco && (lerma_coartada || eladio_dice)} ¿De verdad estuvo el doctor con usted toda la hora? -> eladio.coartada
+? {act==3 && !lerma_tabaco && !lerma_coartada && !eladio_dice} ¿Dónde estuvo el doctor antes de la campana? -> eladio.coartada
 @endhub
 
 == eladio.quien
@@ -871,13 +902,20 @@ eladio.duda: Usted no ha hecho muchas guardias, ¿verdad?
 == eladio.buzo
 eladio: Con la campana, a las doce menos veinte: Irene y el doctor, en el salón. El cura, en la capilla. Reme y la chica, en la cocina. Yo, haciendo la ronda. El buzo, fuera, y volvió chorreando.
 @set eladio_buzo
-vera: ¿Y una hora antes?
-eladio: ¿Una hora antes de qué? ...Yo, fumando en la puerta. Con Baltasar.
+if has('reloj') || irene_subio
+vera*: Todos tienen coartada *para la campana*. Y a mí la que me hace falta es la de una hora antes.
+else
+vera*: Todos tienen coartada *para la campana*. Qué bien les ha venido la campana.
+endif
+-> eladio
+
+== eladio.antes
+eladio: ¿A las once menos veinte? ¿Y eso a qué viene? ...Fumando en la puerta. Con Baltasar.
 @set eladio_dice
 if hora_candela
 vera*: A mí me consta que a las once pasadas entró en la cocina y se lavó las manos. Dos veces.
 endif
-vera*: Todos tienen coartada *para la campana*. Si es que murió con la campana.
+vera*: Ha contestado antes de acordarse.
 -> eladio
 
 == eladio.llave17
@@ -913,6 +951,7 @@ endif
 eladio.miedo: ...
 eladio.enfado: Eso no es mío.
 vera: Estaba en la chimenea del salón. Le quemaba los dedos y la sacó.
+@set eladio_brasa
 eladio.vacio: Todos los octubres me llega una igual. No la firma nadie. No hace falta. Somos cuatro.
 @set eladio_doctor
 @set sabe_cuatro
@@ -921,7 +960,12 @@ eladio.vacio: Todos los octubres me llega una igual. No la firma nadie. No hace 
 
 == eladio.coartada
 > Saca un cigarrillo. Lo mira. No lo enciende.
-eladio.vacio: Me pidió que dijera eso. «Para no asustar a Irene», me dijo. Estuvo conmigo hasta las diez y media. Luego se fue a por tabaco.
+if lerma_coartada || eladio_dice
+eladio.vacio: Me pidió que dijera eso. «Para no asustar a Irene», me dijo.
+else
+eladio.vacio: Me pidió que dijera que fumando conmigo. «Para no asustar a Irene», me dijo.
+endif
+eladio.vacio: Estuvo conmigo hasta las diez y media. Luego se fue a por tabaco.
 vera: El doctor no fuma.
 eladio.triste: No. ...No fuma.
 @set lerma_tabaco
@@ -949,7 +993,11 @@ eladio: Eso no es una prueba, es una mala noche. ...No beba nada más. Y no se q
 @t 4
 > Se lo lleva a la nariz y aparta la cara.
 eladio.enfado: Cloral. En el cuartel lo usábamos con los caballos. ¿De dónde ha salido esto?
+if has('tonico')
 vera: Del café del doctor. Cree que me lo bebí. El vaso de don Anselmo huele igual.
+else
+vera: Del café del doctor. Cree que me lo bebí.
+endif
 > Se queda callado. Se le ve echar cuentas de quince años.
 eladio.vacio: Me dijo que había sido el corazón. Y yo lo apunté. *Yo siempre lo apunto.*
 eladio: Se acabó. No voy a perderlo de vista.
@@ -1024,7 +1072,14 @@ eladio: No está mal, fotógrafa. No está mal.
 @set eladio_duda
 -> eladio
 
+== eladio:brasa
+if act==3
+-> eladio.cadena
+endif
+-> eladio.carta
+
 == eladio:reloj
+@set eladio_dice
 eladio: Las 22:41. ...A esa hora yo estaba en la puerta. Con Baltasar.
 > Lo dice otra vez, más bajo, como quien prueba un puente con el pie.
 eladio.duda: Con Baltasar.
@@ -1116,9 +1171,11 @@ endif
 ? {act>=1 && libro_cena} «Que Dios perdone a los que cenábamos.» -> celso.cenabamos
 ? {act>=1 && celso_llave && !llave_sacristia} Eso que lleva al cuello. -> celso.llave
 ? {act>=2 && !celso_cuenta} En el vestíbulo iba a decir algo y se calló. -> celso.encerrados
-? {act>=1 && oido_montacargas && !celso_vio} El montacargas que sonó a las once. -> celso.lift
+? {act>=1 && hora_celso && !celso_vio} El montacargas que sonó a las once. -> celso.lift
+? {act>=1 && !hora_celso && has('montacargas') && !celso_vio} ¿Desde aquí se oye el montacargas de la ropa? -> celso.lift
 ? {act>=1 && has('neg_celso') && !celso_ve} Usted no está ciego. -> celso.ojos
-? {act>=1 && celso_ve && !celso_vio} ¿Qué vio pasar por la puerta a las once? -> celso.vio
+? {act>=1 && celso_ve && !celso_vio && (hora_celso || celso_dos)} ¿Qué vio pasar por la puerta a las once? -> celso.vio
+? {act>=1 && celso_ve && !celso_vio && !hora_celso && !celso_dos} ¿Y qué ha visto esta noche? -> celso.vio
 ? {act>=2 && sabe_llamada && !k_orden && trust.celso>=2} ¿Quién llamó a la presa? -> celso.llamada
 ? {act==3} ¿Lo contará todo esta noche? -> celso.contara
 @endhub
@@ -1180,7 +1237,11 @@ endif
 -> celso
 
 == celso.lift
+if hora_celso
 celso: Subió despacio, con mucho peso. Y al rato bajó deprisa.
+else
+celso.duda: Todo. Hacia las once subió despacio, con mucho peso. Y al rato bajó deprisa.
+endif
 vera: ¿Oyó a alguien?
 celso.vacio: Dos respiraciones. Una rezaba.
 @set celso_mujer
@@ -1196,7 +1257,7 @@ celso.miedo: A un ciego nadie le pregunta qué ha visto. ¿Usted sabe el descans
 -> celso
 
 == celso.vio
-celso.triste: Alguien con una manta por la cabeza. Y detrás, un hombre en mangas de camisa. Una camisa muy blanca. *Empapada.* Le sujetaba la puerta, muy atento, como en un baile.
+celso.triste: Hacia las once pasó alguien con una manta por la cabeza. Y detrás, un hombre en mangas de camisa. Una camisa muy blanca. *Empapada.* Le sujetaba la puerta, muy atento, como en un baile.
 if k_lerma
 vera: Era Lerma.
 else
@@ -1262,6 +1323,7 @@ celso.sonrie: Esa la cantaba Remedios en el lavadero. La inventó para su niña,
 > Toca el punto con dos dedos.
 celso: Remedios. Teje al revés, porque es zurda. ...*Lo mismo que eso que lleva usted en la cámara.* La rozo cuando pasa a mi lado.
 @set celso_correa
+@clue_ded tejido
 @trust celso 1
 -> celso
 
@@ -1269,6 +1331,7 @@ celso: Remedios. Teje al revés, porque es zurda. ...*Lo mismo que eso que lleva
 > Pasa los dedos por la correa como quien lee.
 celso.duda: Esto es de Remedios. No hay dos mujeres en el mundo que tejan tan mal y tan bien. ¿Cómo ha llegado a usted?
 @set celso_correa
+@clue_ded tejido
 @trust celso 1
 -> celso
 
@@ -1354,7 +1417,8 @@ endif
 ? {act==1} ¿Dónde estaba usted a última hora? -> irene.donde
 ? {act>=1 && irene_recuerdo && !pipa} «Olía distinto.» ¿A qué olía antes? -> irene.tabaco
 ? {act==1} ¿Qué hay entre usted y Tomás? -> irene.tomas
-? {act>=1 && (k_julian || has('capataz') || eladio_ella) && !irene_aliada} Ese hombre no era su padre. -> irene.padre
+? {act>=1 && (k_julian || eladio_ella) && !irene_aliada} Ese hombre no era su padre. -> irene.padre
+? {act>=1 && has('capataz') && !k_julian && !eladio_ella && !irene_sabe} En esta foto, ¿cuál es su padre? -> irene.cual
 ? {act>=1 && has('neg_irene') && !irene_gotas} ¿Qué lleva en el pañuelo? -> irene.gotas
 ? {act>=1 && !llave_despacho && !llave_maestra && trust.irene>=1} El despacho de su padre está cerrado. -> irene.llave
 ? {act==3 && has('anillo') && !irene_anillo} He encontrado a su padre. -> irene.anillo
@@ -1409,7 +1473,17 @@ irene: Por eso le pago a Tomás. Para que lo busque. No para vengarme. Para ente
 endif
 irene.vacio: ...¿Quién se lo ha dicho?
 vera: Usted. Ahora.
-> Se sienta en el borde de la cama. Tarda en volver.
+-> irene.padre2
+
+== irene.cual
+> Mira la foto de la cuadrilla. Es una pregunta fácil. Tarda demasiado.
+irene.duda: El del bigote. Claro. ¿Quién va a ser?
+vera: Ha tenido que pensárselo.
+irene.vacio: ...
+-> irene.padre2
+
+== irene.padre2
+> Se sienta. Tarda en volver.
 irene.triste: Era bueno conmigo. Me enseñó a nadar en una piscina, porque el lago le daba miedo. En el tocador hay una foto. Mírela y dígame que estoy loca. Se lo agradecería mucho.
 @set irene_permiso_foto
 @set irene_sabe
@@ -1482,7 +1556,10 @@ irene.triste: ...Gracias por enseñármelo. Otro lo habría vendido.
 -> irene
 
 == irene:capataz
+if k_julian || irene_sabe
 -> irene.padre
+endif
+-> irene.cual
 
 == irene:firmas
 irene.enfado: ¿Cree que las he hecho yo? Mire el papel. Está amarillo. Tiene quince años.
@@ -1696,6 +1773,7 @@ tomas: Quédese donde yo la vea.
 @music candela
 if act==1
 candela.miedo: Ay, qué susto. Yo no he visto nada, ¿eh? Yo estaba en la cocina, con la bandeja.
+@set candela_dice
 endif
 if act==2
 if preso=='candela'
@@ -1714,7 +1792,7 @@ endif
 ? {act==1} Llevas una bufanda roja muy bonita. -> candela.bufanda
 ? {act==1} El vaso del tónico lo subiste tú. -> candela.vaso
 ? {act>=1 && !candela_confiesa} ¿De qué tienes miedo? -> candela.miedo
-? {act>=1 && (candela_copia || programa_teatro || has('neg_candela')) && !candela_media && !candela_confiesa} Tú no eres doncella. -> candela.actriz
+? {act>=1 && (candela_copia || programa_teatro) && !candela_media && !candela_confiesa} Tú no eres doncella. -> candela.actriz
 ? {act>=1 && candela_media && !candela_confiesa && (has('recibo') || has('panuelo') || trust.candela>=2)} Te has tocado la bufanda al decirlo. -> candela.verdad
 ? {act==2 && preso!='candela' && !candela_oculta} Escóndete en mi cuarto y no abras a nadie. -> candela.esconder
 ? {act>=1 && trust.candela>=2 && !llave_maestra} ¿Sabes abrir un cajón? -> candela.llave
@@ -1724,8 +1802,8 @@ endif
 == candela.bufanda
 > Se la lleva a la mejilla, como en las fotos.
 candela.sonrie: Es de cuando era niña. Me la hizo mi madre.
-if k_actriz || has('neg_candela')
-vera*: Ciento noventa y cinco pesetas de madre.
+if k_actriz
+vera*: De su madre, no. De la función.
 else
 vera*: Huele a tienda. *¿Por qué mentir con una bufanda?*
 endif
@@ -1771,6 +1849,8 @@ candela.miedo: Ay, Dios.
 candela.triste: Me da el pan sin corteza porque dice que de pequeña no me gustaba. Y a mí la corteza me encanta. Me la como a escondidas.
 vera: Candela.
 candela.triste: Soy *Blanca*. Su hija, la que se ahogó. Ese es el papel. Tres mil pesetas. No me contrató el señor: *me contrató el doctor*. Me dijo que era una obra de caridad. Que una hija de mentira era mejor que ninguna.
+candela.triste: Hasta la marca de la cara es pintada. «Como un mordisco», me dijo. Y polvos encima, para que no la viera nadie más que ella.
+@set sabe_mellizos
 @set candela_confiesa
 @set testigo_lerma_c
 @set reme_cree
@@ -1838,12 +1918,22 @@ vera: En el cajón del doctor. Con la factura de la luz.
 
 == candela:neg_candela
 if candela_confiesa
-candela.sonrie: Ciento noventa y cinco. Me la descontó del sueldo.
+candela.sonrie: Colorete y corcho quemado. Me salía mejor cada día.
 -> candela
 endif
-candela.miedo: La etiqueta. *¡La etiqueta!* Dos meses con la etiqueta puesta.
+candela.miedo: ¿Eso? Nada. De pequeña. Me mordió un perro.
 @set candela_nerviosa
+if reme_marca
+vera: ¿Un perro? ¿No fue una cabra?
+candela.miedo: ...Una cabra. Eso. Una cabra.
+vera*: *Se le ha olvidado el texto.*
+if candela_media
+-> candela.verdad
+endif
 -> candela.actriz
+endif
+vera*: Yo no sé quién me hizo la mía, y ella ha tenido que pensárselo.
+-> candela
 
 == candela:anonimo
 if candela_confiesa

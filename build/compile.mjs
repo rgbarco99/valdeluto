@@ -2,7 +2,7 @@
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm";
 const sRoot = path.resolve(import.meta.dirname, ".."), oCtx = {}; vm.createContext(oCtx);
 vm.runInContext(fs.readFileSync(sRoot + "/src/data.js", "utf8") + ";this.D={CAST,ROOMS,CLUES,DEDUCTIONS,ENDINGS,WHERE,EPILOGUE,MISSED,FACTS,WHO,QUESTIONS}", oCtx);
-const D = oCtx.D, aErrors = [], mNodes = {}, mUsedFlags = new Map(), mSetFlags = new Set(["act", "t", "met", "muertos", "preso", "enc_tomas", "enc_candela", "enc_irene", "enc_nadie", "enc_vera", "lo_como", "lo_49", "lo_quien", ..."encierro julian actriz reme yo como orden sedado lerma dinero cadena super".split(" ").map((k) => "k_" + k)]);
+const D = oCtx.D, aErrors = [], mNodes = {}, mUsedFlags = new Map(), mSetFlags = new Set(["act", "t", "met", "muertos", "preso", "enc_tomas", "enc_candela", "enc_irene", "enc_nadie", "enc_vera", ..."encierro julian actriz reme yo como orden sedado lerma dinero cadena super".split(" ").map((k) => "k_" + k), ...D.QUESTIONS.flatMap((b) => b[1]).map((q) => "q_" + q.id)]);
 const mFaces = { vera: "n duda triste miedo sonrie enfado", reme: "n triste miedo vacio sonrie enfado", lerma: "n sonrie triste vacio enfado miedo", eladio: "n enfado duda triste miedo vacio", celso: "n sonrie triste miedo vacio duda", irene: "n sonrie duda vacio miedo triste enfado", tomas: "n triste duda enfado sonrie miedo vacio", candela: "n sonrie duda miedo triste", anselmo: "n sonrie triste miedo vacio", mateo: "n sonrie vacio" };
 const aCg = "titulo camino cuerpo campana nino foto fotoentera recuerdo lerma_pozo amanecer retrato retrato3 mesa carcel orilla reja_tomas reja_candela cofia escafandra negro portada cena49 mesa10".split(" ");
 const aZoom = [...fs.readFileSync(sRoot + "/art/zoom.py", "utf8").matchAll(/@zoom\([^\n]*\ndef (\w+)\(/g)].map((m) => m[1]).concat("trozo1 trozo2 trozo3 trozo4 lamina misal neg_reme neg_lerma neg_eladio neg_celso neg_irene neg_tomas neg_candela".split(" "));
@@ -51,7 +51,12 @@ const walk = (n, a) => a.forEach((o) => { if (o[0] === "if") { walk(n, o[2]); wa
 Object.entries(mNodes).forEach(([n, a]) => walk(n, a));
 const aFacts = D.FACTS.map(([id, sec, q, v, a, h]) => [id, sec, q, fn(v), a.map(([w, t]) => [fn(w), t]), h]), mWho = Object.fromEntries(Object.entries(D.WHO).map(([k, [n, l]]) => [k, [n, l.map(([w, t]) => [fn(w), t])]]));
 const aClueNotes = Object.fromEntries(Object.entries(D.CLUES).filter(([, q]) => q.length > 2).map(([k, q]) => [k, q.slice(2).map(([w, t]) => [fn(w), t])]));
-const aQuest = D.QUESTIONS.map(([n, f, l]) => l.map((q) => fn(q[2])));
+const when = (s) => (s ? fn(s) : 0), mReq = Object.fromEntries(Object.entries(D.DEDUCTIONS).filter(([, q]) => q[3]).map(([k, q]) => [k, fn(q[3])]));
+const mQuest = Object.fromEntries(D.QUESTIONS.flatMap((b) => b[1]).map((q) => {
+  if (!q.opts.some((o) => o[0] === q.ok)) err("question " + q.id, "the right answer is not among the options"); if (q.ded && !D.DEDUCTIONS[q.ded]) err("question " + q.id, "unknown deduction " + q.ded); q.proof.forEach(([k]) => { if (!D.CLUES[k]) err("question " + q.id, "unknown clue " + k); });
+  return [q.id, { when: fn(q.when), auto: fn(q.auto || "false"), opts: q.opts.map((o) => when(o[2])), proof: q.proof.map(([k, c]) => [k, when(c)]), told: q.told.map(([c, t]) => [fn(c), t]) }];
+}));
+for (const [k, q] of Object.entries(D.DEDUCTIONS)) q[2].forEach((p) => p.forEach((c) => { if (!D.CLUES[c]) err("deduction " + k, "unknown clue " + c); }));
 const aEpi = D.EPILOGUE.map(([q, t]) => [fn(q), t]), aMiss = D.MISSED.map(([q, t]) => [fn(q), t]);
 // Rooms: compile their conditions as well
 const mRoomConds = {};
@@ -63,5 +68,5 @@ for (const k of mUsedFlags.keys()) if (!mSetFlags.has(k)) err("flags", "read but
 
 if (aErrors.length) { console.log(aErrors.join("\n")); process.exitCode = 1; }
 const ser = (v) => v && v.__fn ? v.__fn : Array.isArray(v) ? `[${v.map(ser).join(",")}]` : typeof v === "object" && v ? `{${Object.entries(v).map(([k, q]) => JSON.stringify(k) + ":" + ser(q)).join(",\n")}}` : JSON.stringify(v);
-fs.writeFileSync(sRoot + "/src/story.js", `// story.js — Generated from story/*.txt by build/compile.mjs. F reads a flag, T a trust value.\n"use strict";\nconst makeStory = ({ F, T, has, knows, vive, here }) => ({\nnodes: ${ser(mNodes)},\nconds: ${ser(mRoomConds)},\nepilogue: ${ser(aEpi)},\nmissed: ${ser(aMiss)},\nfacts: ${ser(aFacts)},\nwho: ${ser(mWho)},\nnotes: ${ser(aClueNotes)},\nquest: ${ser(aQuest)}\n});\n`);
+fs.writeFileSync(sRoot + "/src/story.js", `// story.js — Generated from story/*.txt by build/compile.mjs. F reads a flag, T a trust value.\n"use strict";\nconst makeStory = ({ F, T, has, knows, vive, here }) => ({\nnodes: ${ser(mNodes)},\nconds: ${ser(mRoomConds)},\nepilogue: ${ser(aEpi)},\nmissed: ${ser(aMiss)},\nfacts: ${ser(aFacts)},\nwho: ${ser(mWho)},\nnotes: ${ser(aClueNotes)},\nquest: ${ser(mQuest)},\ndedreq: ${ser(mReq)}\n});\n`);
 console.log("nodes", Object.keys(mNodes).length, "errors", aErrors.length);
